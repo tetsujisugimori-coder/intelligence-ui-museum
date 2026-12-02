@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>基本部品図鑑 | Intelligence UI Museum</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ進む</a>
+  <header class="masthead">
+    <div class="wrap brand">
+      <span>INTELLIGENCE UI MUSEUM <span class="tag">研究</span></span>
+      <a href="../../../apps/v11/index.html">展示室へ <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="hero">
+      <p class="kicker">RESEARCH / R2-A</p>
+      <h1>基本部品図鑑</h1>
+      <p class="lead">UI Component Library</p>
+      <p>展示を構成する基本部品を、R1の観測記録から探せます。件数は、部品が観測された固有展示の数です。</p>
+    </header>
+    <noscript><p class="notice">図鑑にはJavaScriptが必要です。<a href="../r1/catalog/">R1カタログ</a>は直接確認できます。</p></noscript>
+    <p id="load-status" class="notice" data-state="loading" role="status" aria-live="polite">R1カタログを読み込み中…</p>
+    <section id="summary" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title" class="visually-hidden">カタログ概要</h2>
+      <dl class="metrics">
+        <div><dt>基本部品の定義</dt><dd data-stat="basic-definitions"></dd></div>
+        <div><dt>観測済みの部品</dt><dd data-stat="basic-observed"></dd></div>
+        <div><dt>観測0件の部品</dt><dd data-stat="basic-zero"></dd></div>
+        <div><dt>対象展示</dt><dd data-stat="exhibits"></dd></div>
+      </dl>
+      <dl class="metadata">
+        <div><dt>カタログ版</dt><dd data-stat="version"></dd></div>
+        <div><dt>展示観測の基準コミット</dt><dd><code data-stat="baseline"></code></dd></div>
+        <div><dt>カタログ更新日（JST）</dt><dd data-stat="updated"></dd></div>
+      </dl>
+    </section>
+    <section id="list" aria-labelledby="list-title" hidden>
+      <div class="section-head">
+        <h2 id="list-title" tabindex="-1">基本部品の一覧</h2>
+        <p>観測0件は、この台帳内で観測記録がないという意味です。製品での利用可否や未実装の判定ではありません。</p>
+      </div>
+      <form id="filters" role="search" aria-label="基本部品を探す">
+        <label>部品名・ID<input id="query" type="search" placeholder="例：Button" autocomplete="off"></label>
+        <label>観測状態<select id="observation">
+          <option value="all">すべて</option><option value="observed">観測済み</option><option value="zero">観測0件</option>
+        </select></label>
+        <label>並べ替え<select id="sort">
+          <option value="usage">利用展示数順</option><option value="name">名称順</option>
+        </select></label>
+        <button id="clear" type="reset">条件を解除</button>
+      </form>
+      <p id="result-status" role="status" aria-live="polite"></p>
+      <p id="no-results" class="notice" hidden>検索結果は0件です。条件を変更するか、解除してください。</p>
+      <ul id="components" class="cards" aria-label="基本部品"></ul>
+    </section>
+    <section id="detail" aria-labelledby="detail-title" hidden>
+      <a id="list-back" class="back" href="./index.html">← 一覧へ戻る</a>
+      <div id="detail-body"></div>
+    </section>
+    <footer>
+      R1は展示教材のソース観測と研究上の分類です。公式仕様、実際の観測、教材の独自実装、研究上の仮説は同一ではありません。このページはChatGPTの公式内部部品・機能・網羅性を示しません。
+      <a href="./README.md">図鑑の設計と出典</a>
+    </footer>
+  </main>
+</body>
+</html>

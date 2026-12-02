@@ -1,0 +1,60 @@
+:root{font-family:system-ui,sans-serif;color-scheme:dark;--bg:#101726;--panel:#182336;--input:#121b2c;--text:#eef2ff;--muted:#bcc9e0;--line:#526787;--accent:#a5d8ff;--focus:#ffcf89;--chip:#253b56;--error:#ffb6ac;background:var(--bg);color:var(--text)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--input:#f8faff;--text:#17233c;--muted:#45556f;--line:#8190aa;--accent:#165799;--focus:#863b00;--chip:#dae9f9;--error:#9a2b28}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{overflow-wrap:anywhere}
+body{margin:0;line-height:1.65}
+.wrap{max-width:72rem;margin:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+.masthead{border-bottom:1px solid var(--line)}
+.brand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;padding-block:1rem}
+.brand>span{font-size:.8rem;letter-spacing:.1em;font-weight:750}
+a{color:var(--accent);text-underline-offset:.19em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:1rem;background:var(--panel);padding:.5rem .8rem;z-index:1;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.hero{padding-block:2rem 1rem}
+.hero p{margin:.3rem 0}
+.kicker{color:var(--accent);font-size:.8rem;font-weight:750;letter-spacing:.16em}
+h1,h2,h3{line-height:1.22}
+h1{margin:.17em 0;font-size:clamp(2rem,6vw,3.5rem)}
+.lead{font-size:1.2rem;color:var(--muted)}
+.notice{border:1px solid var(--line);background:var(--panel);border-radius:.55rem;padding:.65rem .85rem}
+.notice[data-state=error]{border-color:var(--error);color:var(--error)}
+.metrics,.metadata{display:grid;gap:.55rem;padding:0}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+.metrics>div,.metadata>div,.card,.detail-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:.7rem .95rem}
+.metrics dt,.metadata dt,.card small{color:var(--muted);font-size:.88rem}
+dd{margin:0}
+.metrics dd{font-size:1.65rem;font-weight:750;line-height:1.3}
+.metadata{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto)}
+.metadata code{font-size:.83rem;word-break:break-all}
+.section-head{margin-block:2rem .7rem}
+.section-head h2,.section-head p{margin:.4rem 0}
+.section-head p,footer,.muted{color:var(--muted)}
+#filters{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr) auto;gap:.7rem;align-items:end}
+#filters label{font-size:.9rem}
+input,select,button{font:inherit;max-width:100%;min-height:2.7rem;border:1px solid var(--line);border-radius:.45rem;color:var(--text);background:var(--input);padding:.35rem .6rem}
+input,select{display:block;width:100%;min-width:0}
+button{background:var(--chip);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:.35rem}
+.card h3{margin:.1rem 0}
+.card .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.tag{display:inline-block;padding:.05em .55em;border-radius:.35rem;background:var(--chip);color:var(--text);font-size:.78rem;font-weight:650}
+.back{display:inline-block;margin-block:.7rem}
+.detail-panel{margin-block:.75rem}
+.detail-panel h2,.detail-panel h3{margin:.3em 0}
+.detail-panel p{margin:.5em 0}
+#detail-exhibits{padding-left:1.4em}
+#detail-exhibits>li{margin-bottom:.5em}
+details{margin:.3em 0;padding:.3em .55em;border:1px solid var(--line);border-radius:.4rem}
+summary{cursor:pointer}
+.facts{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:.4em .65em}
+.facts dt{font-weight:650}
+footer{margin-top:2rem;padding-block:1.2rem 2rem;border-top:1px solid var(--line);font-size:.88rem}
+footer a{display:inline-block}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:42rem){#filters,.metadata{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#filters label:first-child,.metadata>div:nth-child(2){grid-column:1/-1}}
+@media(max-width:25rem){.facts{grid-template-columns:minmax(0,1fr);gap:.16em}.facts dd{margin-bottom:.3em}}
+/* Native select has an intrinsic label width in WebKit's zoomed layout. */
+@media(max-width:31rem){#filters{grid-template-columns:minmax(0,1fr)}#filters button{justify-self:start}}
