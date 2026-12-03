@@ -37,3 +37,15 @@ summary{cursor:pointer}
 #detail ul{padding-inline-start:1.4em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .filters-inner>label{min-width:0;max-width:100%}
+header.wrap{padding-bottom:0}
+header h1{margin-block:.4em}
+header p{margin-block:.55em}
+header .eyebrow{margin-top:1rem}
+#status{margin:.3rem 0 .85rem}
+@media(min-width:840px){
+  #app{display:grid;grid-template-columns:minmax(13rem,17rem) minmax(0,1fr);gap:.85rem;align-items:start}
+  #app>.panel{margin-bottom:0}
+  #app>.panel:last-child{grid-column:2}
+  .filters-inner{align-items:stretch;flex-direction:column}
+  .filters-inner select{width:100%}
+}

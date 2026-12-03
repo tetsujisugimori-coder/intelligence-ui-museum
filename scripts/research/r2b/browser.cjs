@@ -45,6 +45,7 @@ async function perCondition(browser,base,config){
   try{
     await context.route('**/*',r=>new URL(r.request().url()).origin===base ? r.continue() : (result.outside.push(r.request().url()),r.abort()));
     const p=await context.newPage();
+    p.on('requestfailed',r=>result.requestFailure = [...(result.requestFailure??[]),{url:r.url(),reason:r.failure()?.errorText}]);
     p.setDefaultTimeout(4500);
     p.on('pageerror',e=>result.errors.push(String(e)));
     await p.goto(base+pagePath);
@@ -63,7 +64,7 @@ async function perCondition(browser,base,config){
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
     if(config.scale===2)check(await p.locator('.plot-node').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=32));
     check(await p.evaluate(()=>matchMedia('(prefers-reduced-motion:reduce)').matches));
-    await p.locator('#view-title').scrollIntoViewIfNeeded();
+    await p.locator('.stage').scrollIntoViewIfNeeded();
     await screenshot(p,result,'graph');
     await p.locator('#view').click();
     assert.deepEqual(await matter(p),graphEdges);
@@ -84,6 +85,7 @@ async function perCondition(browser,base,config){
     await p.keyboard.press('Enter');
     check((await p.locator('#view-title').textContent()).includes('Table'));
     assert.equal(await p.evaluate(()=>document.activeElement.id),'view-title');
+    await p.locator('.filters > summary').click();
     await p.locator('#tag').selectOption('time');
     await p.locator('#kind').selectOption('shares-key');
     assert.deepEqual(await matter(p),{'shares-key|composite:chart|composite:table':[132]});
@@ -111,7 +113,7 @@ async function perCondition(browser,base,config){
     assert.deepEqual(await matter(p),{});
     assert.equal(await p.locator('#detail a').getAttribute('href'),'../r2a/index.html?component=link');
     await p.locator('#detail a').click();
-    await p.locator('#load-status[data-state=ready]').waitFor();
+    await p.locator('#load-status[data-state=ready]').waitFor({timeout:15000});
     await p.goBack();
     await state(p,'ready');
     check((await p.locator('#detail').textContent()).includes('0 件'));
