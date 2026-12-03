@@ -1,0 +1,88 @@
+name: Research R2-B composition graph
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'docs/research/r2b/**'
+      - 'scripts/research/r2b/**'
+      - '.github/workflows/research-r2b.yml'
+permissions:
+  contents: read
+jobs:
+  r2b:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    env:
+      EVIDENCE_DIR: .work/r2b-evidence
+      PYTHONDONTWRITEBYTECODE: '1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_MODULE: ${{ github.workspace }}/.work/r2b-testdeps/node_modules/playwright
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record fixed checkout and verify only permitted additions
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE_DIR"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          {
+            git rev-parse HEAD 'HEAD^{tree}'
+            printf 'PR base %s\nrun %s attempt %s\n' "$EXPECTED_BASE" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            node --version
+            python3 --version
+          } > "$EVIDENCE_DIR/execution.txt"
+          git diff --name-status "$EXPECTED_BASE...HEAD" | tee "$EVIDENCE_DIR/scope.log"
+          test -z "$(awk -F '\t' '$1 != "A" || $2 !~ /^(docs\/research\/r2b\/|scripts\/research\/r2b\/|\.github\/workflows\/research-r2b\.yml$)/' "$EVIDENCE_DIR/scope.log")"
+      - name: Install existing pinned test dependency without lockfile changes
+        run: |
+          set -euo pipefail
+          mkdir .work/r2b-testdeps
+          cp apps/v11/package.json apps/v11/package-lock.json .work/r2b-testdeps/
+          (cd .work/r2b-testdeps; npm ci --ignore-scripts --no-audit --no-fund) 2>&1 | tee "$EVIDENCE_DIR/install.log"
+      - name: Independent R1 aggregation, R2 contracts and existing museum regression
+        run: |
+          set -euo pipefail
+          python3 scripts/research/r2a/independent_oracle.py | tee "$EVIDENCE_DIR/independent-r1.json"
+          python3 scripts/research/r2b/oracle.py > "$EVIDENCE_DIR/independent-r2b.json"
+          node --test scripts/research/r2b/contract.test.mjs | tee "$EVIDENCE_DIR/r2b-contract.log"
+          node --test scripts/research/r2a/contract.test.cjs | tee "$EVIDENCE_DIR/r2a-contract.log"
+          python3 apps/v11/verify.py | tee "$EVIDENCE_DIR/legacy-v11.log"
+          python3 scripts/verify-migration.py | tee "$EVIDENCE_DIR/migration.log"
+          python3 scripts/research/r1/catalog.py | tee "$EVIDENCE_DIR/r1-catalog.json"
+          python3 scripts/research/r1/test_catalog.py -v 2>&1 | tee "$EVIDENCE_DIR/legacy-r1-tests.log"
+      - name: Strict pinned Chromium and WebKit matrix
+        run: |
+          set -euo pipefail
+          test -z "${LOCAL_ENGINE:-}${PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS:-}${CHROMIUM_EXECUTABLE:-}"
+          node scripts/research/r2b/browser.cjs | tee "$EVIDENCE_DIR/browser.log"
+          EVIDENCE_DIR="$EVIDENCE_DIR/r2a-regression" node scripts/research/r2a/browser.cjs | tee "$EVIDENCE_DIR/r2a-browser.log"
+      - name: Original evidence manifest
+        if: always()
+        run: |
+          set -euo pipefail
+          test -d "$EVIDENCE_DIR"
+          (cd "$EVIDENCE_DIR"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > "$EVIDENCE_DIR/SHA256SUMS"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-r2b-${{ github.event.pull_request.head.sha }}-attempt-${{ github.run_attempt }}
+          path: .work/r2b-evidence/
+          if-no-files-found: error
+          retention-days: 30
