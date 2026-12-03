@@ -85,6 +85,7 @@ async function perCondition(browser,base,config){
     await p.keyboard.press('Enter');
     check((await p.locator('#view-title').textContent()).includes('Table'));
     assert.equal(await p.evaluate(()=>document.activeElement.id),'view-title');
+    await screenshot(p,result,'reverse');
     await p.locator('.filters > summary').click();
     await p.locator('#tag').selectOption('time');
     await p.locator('#kind').selectOption('shares-key');
@@ -135,10 +136,12 @@ async function perCondition(browser,base,config){
     assert.equal(await existing.locator('#tag').inputValue(),'time');
     await existing.close();
     result.steps.push('11-category overview, isolated node, R2-A and existing exhibit round trips');
-    await p.route('**/001-028.jsonl',r=>r.fulfill({status:200,body:'{"corrupted":true}'}));
-    await p.reload();
-    await state(p,'error');
-    check(!(await p.locator('#app').isVisible()));
+    const corrupt=await context.newPage();
+    await corrupt.route('**/001-028.jsonl',r=>r.fulfill({status:200,body:'{"corrupted":true}'}));
+    await corrupt.goto(base+pagePath);
+    await state(corrupt,'error');
+    check(!(await corrupt.locator('#app').isVisible()));
+    await corrupt.close();
     result.steps.push('tampered source rejected without graph');
     assert.deepEqual(result.errors,[]);
     assert.deepEqual(result.outside,[]);
