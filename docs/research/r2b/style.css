@@ -36,3 +36,4 @@ summary{cursor:pointer}
 .groups ul{padding-inline-start:1.3em}
 #detail ul{padding-inline-start:1.4em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.filters-inner>label{min-width:0;max-width:100%}

@@ -142,8 +142,9 @@ function plot(result) {
   const scale = active.zoom / 100;
   const groups = [0,1,2].map(depth => result.nodes.filter(n => n.distance === depth)).filter(g => g.length);
   const unit = root * scale;
-  const w = 11.4 * unit, h = 4.2 * unit, stepX = 15.5 * unit, stepY = 5.45 * unit;
-  const pad = unit, longest = Math.max(1,...groups.map(g=>g.length));
+  const compact = document.documentElement.clientWidth <= 560;
+  const w = (compact ? 8 : 11.4) * unit, h = 4.2 * unit, stepX = (compact ? 10.2 : 15.5) * unit, stepY = 5.45 * unit;
+  const pad = (compact ? .55 : 1) * unit, longest = Math.max(1,...groups.map(g=>g.length));
   const width = 2*pad + (groups.length-1)*stepX + w, height = 2*pad + (longest-1)*stepY + h;
   const stage = el('div',undefined,{class:'stage',tabindex:'0',role:'region','aria-label':'周辺グラフ。必要に応じてスクロールできます'});
   const plane = el('div',undefined,{class:'plane',style:`width:${width}px;height:${height}px`});
