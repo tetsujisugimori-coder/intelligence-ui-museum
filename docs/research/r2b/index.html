@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI構成関係図鑑 | Intelligence UI Museum</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./page.mjs"></script>
+</head>
+<body>
+<header class="wrap">
+  <nav aria-label="研究ナビゲーション"><a href="../r2a/index.html">R2-A 基本部品図鑑</a> <a href="../../../apps/v11/index.html">既存展示室</a></nav>
+  <p class="eyebrow">INTELLIGENCE UI MUSEUM / R2-B</p>
+  <h1>UI構成関係図鑑</h1>
+  <p>部品から展示へ、展示から部品へ。選んだ項目の周りをたどって、UIの組み合わせと根拠を確認できます。</p>
+  <p class="muted">R1は教材の観察記録です。ChatGPT内蔵部品・非公開仕様の一覧ではありません。同じ展示に現れるだけでは、データ連携や互換性の根拠になりません。</p>
+</header>
+<main class="wrap">
+  <p id="status" role="status" data-state="loading">R1正本を読み込み、照合しています。</p>
+  <div id="app" hidden>
+    <section class="panel" aria-labelledby="find-title">
+      <h2 id="find-title">探索の起点</h2>
+      <div class="tools"><button id="back" type="button">前の選択へ</button><button id="overall" type="button" aria-pressed="false">全体表示</button></div>
+      <label for="query">部品名・展示名・IDで中心を検索</label>
+      <input type="search" id="query" placeholder="例：Table、132、basic:button" maxlength="100">
+      <div id="matches" class="matches"></div>
+      <details class="filters" open><summary>表示を絞り込む</summary>
+        <div class="filters-inner">
+          <label>部品 <select id="part"><option value="">すべて</option><option value="basic">基本</option><option value="composite">複合型</option></select></label>
+          <label>展示分類 <select id="category"><option value="">すべて</option></select></label>
+          <label>Visualize <select id="tag"><option value="">すべて</option></select></label>
+          <label>関係 <select id="kind"><option value="">すべて</option><option value="uses">uses · 利用</option><option value="contains">contains · 包含</option><option value="shares-key">shares-key · 共有キー</option></select></label>
+          <button id="reset" type="button">絞り込みを解除</button>
+        </div>
+      </details>
+    </section>
+    <section class="panel" aria-labelledby="view-title">
+      <h2 id="view-title" tabindex="-1">周辺関係</h2>
+      <div id="local-controls">
+        <div class="tools"><label>階層 <select id="depth"><option>1</option><option>2</option></select></label><button id="view" type="button">一覧へ</button><button id="expand" type="button">次を展開</button><button id="collapse" type="button">折り畳む</button></div>
+        <div class="tools" id="zoom"><button id="smaller" type="button" aria-label="グラフを縮小">縮小</button><button id="larger" type="button" aria-label="グラフを拡大">拡大</button><output id="zoom-value"></output></div>
+      </div>
+      <p id="count" role="status"></p>
+      <p id="legend" class="muted">実線 uses（利用）／破線 contains（包含）／点線 shares-key（共有キー）。矢印はR1の元→先です。</p>
+      <div id="projection"></div>
+    </section>
+    <section class="panel" aria-labelledby="detail-title">
+      <h2 id="detail-title" tabindex="-1">詳細・根拠</h2>
+      <div id="detail"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
