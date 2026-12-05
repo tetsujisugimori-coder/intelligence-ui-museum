@@ -7,10 +7,15 @@ const el = (tag, value) => {
   if (value !== undefined) node.textContent = value;
   return node;
 };
+const directions = {
+  ArrowUp: [-1, 0], ArrowDown: [1, 0],
+  ArrowLeft: [0, -1], ArrowRight: [0, 1],
+};
 
 async function start() {
   const {catalog, index} = await loadCatalog();
   const exhibits = exhibitUses(catalog.rows);
+  const matrix = byId('matrix');
   const parts = ['basic', 'composite'].flatMap(level =>
     Object.keys(index.components[level]).sort().map(id => level + ':' + id));
   const label = key => {
@@ -25,6 +30,7 @@ async function start() {
   }
 
   let scope = [];
+  let position = [0, 1];
   const checkboxes = new Map();
   for (const id of parts) {
     const field = el('input');
@@ -70,6 +76,7 @@ async function start() {
     byId('status').textContent = '対象 ' + scope.length + ' / ' + exhibits.length + ' 展示';
     const counts = pairCounts(scope);
     const table = el('table');
+    table.setAttribute('aria-describedby', 'matrix-help');
     table.append(el('caption', '組み合わせごとの展示件数'));
     const head = table.createTHead().insertRow();
     head.append(el('th', '部品'));
@@ -79,12 +86,12 @@ async function start() {
       head.append(cell);
     }
     const rows = table.createTBody();
-    for (const first of parts) {
+    for (const [rowIndex, first] of parts.entries()) {
       const row = rows.insertRow();
       const name = el('th', label(first));
       name.scope = 'row';
       row.append(name);
-      for (const second of parts) {
+      for (const [columnIndex, second] of parts.entries()) {
         const cell = row.insertCell();
         if (first === second) {
           cell.textContent = '—';
@@ -93,6 +100,7 @@ async function start() {
         const count = counts.get(pairKey(first, second)) ?? 0;
         const button = el('button', count);
         button.type = 'button';
+        button.tabIndex = position[0] === rowIndex && position[1] === columnIndex ? 0 : -1;
         button.dataset.seen = String(count > 0);
         button.setAttribute('aria-label', label(first) + ' と ' + label(second) + '、' + count + ' 件');
         button.addEventListener('click', () => {
@@ -103,7 +111,56 @@ async function start() {
         cell.append(button);
       }
     }
-    byId('matrix').replaceChildren(table);
+    const buttonAt = (row, column) => rows.rows[row]?.cells[column + 1]?.firstElementChild;
+    table.addEventListener('focusin', event => {
+      const button = event.target;
+      if (button.tagName !== 'BUTTON') return;
+      const row = button.closest('tr');
+      const column = button.parentElement.cellIndex;
+      if (button.tabIndex !== 0) {
+        const previous = buttonAt(...position);
+        if (previous) previous.tabIndex = -1;
+        button.tabIndex = 0;
+        position = [row.sectionRowIndex, column - 1];
+      }
+
+      // Native focus scrolling can leave the cell under a sticky heading.
+      requestAnimationFrame(() => {
+        if (document.activeElement !== button) return;
+        const cell = button.getBoundingClientRect();
+        const rowHeading = row.cells[0].getBoundingClientRect();
+        const columnHeading = head.cells[column].getBoundingClientRect();
+        const outlineMargin = 5;
+        const visibleLeft = rowHeading.right + outlineMargin;
+        const visibleRight = matrix.getBoundingClientRect().left + matrix.clientWidth - outlineMargin;
+        if (cell.left < visibleLeft) {
+          matrix.scrollLeft -= Math.ceil(visibleLeft - cell.left);
+        } else if (cell.right > visibleRight) {
+          matrix.scrollLeft += Math.ceil(cell.right - visibleRight);
+        }
+        if (cell.top < columnHeading.bottom + outlineMargin) {
+          matrix.scrollTop -= Math.ceil(columnHeading.bottom + outlineMargin - cell.top);
+        }
+      });
+    });
+    table.addEventListener('keydown', event => {
+      if (!Object.hasOwn(directions, event.key)
+        || event.target.tagName !== 'BUTTON'
+        || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const [rowStep, columnStep] = directions[event.key];
+      let [row, column] = position;
+      do {
+        row += rowStep;
+        column += columnStep;
+        const button = buttonAt(row, column);
+        if (button) {
+          button.focus();
+          return;
+        }
+      } while (row >= 0 && row < parts.length && column >= 0 && column < parts.length);
+    });
+    matrix.replaceChildren(table);
     showEvidence();
   }
 
@@ -111,6 +168,10 @@ async function start() {
     for (const field of checkboxes.values()) field.checked = false;
     showEvidence();
     checkboxes.values().next().value.focus();
+  });
+  byId('skip-matrix').addEventListener('click', event => {
+    event.preventDefault();
+    byId('selection-title').focus();
   });
   byId('category').addEventListener('change', render);
   byId('visualize').addEventListener('change', render);
