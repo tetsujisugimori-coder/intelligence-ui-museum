@@ -17,7 +17,37 @@ async function check(browser, url, width, theme, scale) {
     await page.goto(url);
     await page.locator('#app').waitFor();
     if (scale === 2) await page.addStyleTag({content:'html {font-size:200%}'});
+    const matrix = page.locator('#matrix');
+    const tabCell = matrix.locator('button[tabindex="0"]');
+    const focusedCell = () => matrix.locator('button:focus').evaluate(button => [
+      button.closest('tr').sectionRowIndex, button.parentElement.cellIndex - 1,
+    ]);
+    assert.equal(await tabCell.count(), 1);
+    await page.locator('#skip-matrix').focus();
+    await page.keyboard.press('Tab');
+    assert.deepEqual(await focusedCell(), [0, 1]);
+    await page.keyboard.press('ArrowLeft');
+    assert.deepEqual(await focusedCell(), [0, 1]);
+    await page.keyboard.press('ArrowDown');
+    assert.deepEqual(await focusedCell(), [2, 1]);
+    await page.keyboard.press('ArrowRight');
+    assert.deepEqual(await focusedCell(), [2, 3]);
+    await page.keyboard.press('ArrowUp');
+    assert.deepEqual(await focusedCell(), [1, 3]);
+    await page.keyboard.press('ArrowLeft');
+    assert.deepEqual(await focusedCell(), [1, 2]);
+    assert.equal(await tabCell.count(), 1);
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('#choices input').first().evaluate(input => document.activeElement === input));
+    await page.keyboard.press('Shift+Tab');
+    assert.deepEqual(await focusedCell(), [1, 2]);
+    await page.locator('#skip-matrix').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'selection-title');
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('#choices input').first().evaluate(input => document.activeElement === input));
     await page.getByRole('button',{name:'基本 button と 基本 text、',exact:false}).focus();
+    const anchor = await focusedCell();
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'selection-title');
     const rows = await page.locator('#evidence li').count();
@@ -30,6 +60,10 @@ async function check(browser, url, width, theme, scale) {
     assert.equal(await checked.count(),3);
     await page.locator('#visualize').selectOption('time');
     assert.match(await page.locator('#status').textContent(), /対象 [0-9]+ \/ 171 展示/);
+    assert.equal(await tabCell.count(), 1);
+    await page.locator('#skip-matrix').focus();
+    await page.keyboard.press('Tab');
+    assert.deepEqual(await focusedCell(), anchor);
     await page.getByRole('button',{name:'選択を解除'}).click();
     assert.equal(await checked.count(),0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
