@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI選択理由研究室</title>
+<style>
+:root{color-scheme:light dark;font:100%/1.6 system-ui}
+body{margin:auto;max-width:65rem;padding:1rem}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem}
+h1,h2,h3{line-height:1.25}
+select,button{max-width:100%;font:inherit}
+.comparison{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+section{border:1px solid GrayText;border-radius:.6rem;padding:1rem;min-width:0;overflow-wrap:anywhere}
+li{margin-block:.65rem}
+:focus-visible{outline:3px solid Highlight;outline-offset:3px}
+</style>
+<header><h1>UI選択理由研究室</h1>
+<p>架空の依頼で一つの条件を変え、文章・単一UI・複合UIの選択理由を比較します。判定は固定の模擬規則で行います。</p></header>
+<main>
+<label for="case">変更する条件</label><select id="case"></select>
+<p id="change" role="status"></p>
+<div class="comparison">
+<section aria-labelledby="before-title"><h2 id="before-title">変更前</h2><div id="before"></div></section>
+<section aria-labelledby="after-title"><h2 id="after-title">変更後</h2><div id="after"></div></section>
+</div>
+<section aria-labelledby="simulation"><h2 id="simulation">操作イベントと再評価</h2>
+<button type="button" id="event">模擬イベントを記録</button>
+<button type="button" id="reevaluate" disabled>変更後の条件で再評価</button>
+<p id="event-output" role="status">記録なし</p><p id="result" role="status">再評価なし</p>
+</section>
+</main>
+<script type="module" src="./room.mjs"></script>
+</html>
