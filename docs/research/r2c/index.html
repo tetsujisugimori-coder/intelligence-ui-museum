@@ -10,12 +10,12 @@ h1,h2{line-height:1.2}
 section,fieldset{margin-block:1.25rem;border:1px solid GrayText;border-radius:.65rem;padding:1rem;min-inline-size:0}
 fieldset label{display:inline-flex;align-items:center;gap:.35rem;margin:.25rem .8rem .25rem 0}
 select,button,input{font:inherit}select{max-inline-size:100%}
-.scroll{overflow:auto;max-block-size:34rem}
+.scroll{overflow:auto;max-block-size:34rem;scroll-padding-block-start:3rem;scroll-padding-inline-start:min(9rem,40vw)}
 table{border-collapse:separate;border-spacing:0}
 td,th{padding:.25rem;text-align:center;border-bottom:1px solid GrayText;white-space:nowrap}
 thead th,tbody th{position:sticky;background:Canvas}
 thead th{top:0;z-index:2}
-tbody th{left:0;text-align:left;z-index:1}
+tbody th{left:0;text-align:left;z-index:1;max-inline-size:min(8rem,35vw);white-space:normal;overflow-wrap:anywhere}
 thead th:first-child{left:0;z-index:3}
 td button{min-inline-size:2.6em;min-block-size:2.2em}
 td button[data-seen=true]{background:color-mix(in srgb, Highlight 18%, Canvas);color:CanvasText}
@@ -33,8 +33,9 @@ li{margin-block:.35rem}
 <label>可視化タグ <select id="visualize"><option value="">すべて</option></select></label>
 </section>
 <section aria-labelledby="matrix-title"><h2 id="matrix-title">2部品の共起</h2>
-<p>件数を選ぶと、該当する展示と資料上の根拠が表示されます。</p>
-<div id="matrix" class="scroll" tabindex="0" role="region" aria-labelledby="matrix-title"></div></section>
+<p id="matrix-help">矢印キーで件数のセルを移動し、Enterまたはスペースで根拠を表示します。Tabで行列を出ます。</p>
+<p><a id="skip-matrix" href="#selection-title">行列を飛ばして部品を選ぶ</a></p>
+<div id="matrix" class="scroll" role="region" aria-labelledby="matrix-title"></div></section>
 <section aria-labelledby="selection-title"><h2 id="selection-title" tabindex="-1">組み合わせの根拠</h2>
 <fieldset id="choices"><legend>2部品以上を選択</legend></fieldset>
 <button id="clear" type="button">選択を解除</button>
