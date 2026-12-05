@@ -1,0 +1,142 @@
+id,name,exhibit_function_family,operation_evidence,observed_parts,subtype_candidate,judgment,source
+22,Password,編集・入力,表示切替を押す,basic:button;basic:text;basic:text-input,パスワードの可視切替,操作亜型候補,001-028.jsonl#L22;apps/v11/index.html#L119
+23,Search,編集・入力,検索欄を編集,basic:status-text;basic:text;basic:text-input,検索語編集,操作亜型候補,001-028.jsonl#L23;apps/v11/index.html#L119
+25,Hover,開示・ウィンドウ,ホバー・フォーカス・押下,basic:button;basic:text;composite:card,,展示機能のみ・部品亜型は保留,001-028.jsonl#L25;apps/v11/index.html#L119
+26,Expandable,開示・ウィンドウ,開閉見出しを操作,basic:summary;basic:text;composite:disclosure,単一セクション開閉,操作亜型候補,001-028.jsonl#L26;apps/v11/index.html#L119
+27,Status,状態・進行表示,段階を進める,basic:button;basic:text,,展示機能のみ・部品亜型は保留,001-028.jsonl#L27;apps/v11/index.html#L119
+28,Selectable,選択・確定,候補を選び確定,basic:badge;basic:button;basic:radio;basic:text;composite:card,,展示機能のみ・部品亜型は保留,001-028.jsonl#L28;apps/v11/index.html#L119
+29,Metric,表示・データ探索,＋10万円を押す,basic:button;basic:text;composite:card,,展示機能のみ・部品亜型は保留,029-056.jsonl#L1;apps/v11/index.html#L119
+30,Profile,開示・ウィンドウ,開閉見出しを操作,basic:summary;basic:text;composite:card;composite:disclosure,,展示機能のみ・部品亜型は保留,029-056.jsonl#L2;apps/v11/index.html#L119
+31,Flip,開示・ウィンドウ,裏面を見る/表に戻る,basic:button;basic:text;composite:card,,展示機能のみ・部品亜型は保留,029-056.jsonl#L3;apps/v11/index.html#L119
+32,Detail,開示・ウィンドウ,開閉見出しを操作,basic:summary;basic:text;composite:disclosure,,展示機能のみ・部品亜型は保留,029-056.jsonl#L4;apps/v11/index.html#L119
+33,Tabs,ページ・空間移動,押下、左右/Home/Endで移動,basic:button;basic:text;composite:tab-list,タブ選択,操作亜型候補,029-056.jsonl#L5;apps/v11/index.html#L119
+34,Breadcrumbs,ページ・空間移動,階層ボタンを押す,basic:button;basic:text,階層位置への移動,操作亜型候補,029-056.jsonl#L6;apps/v11/index.html#L119
+35,Pagination,ページ・空間移動,前/次へ,basic:button;basic:text,前後ページ移動,操作亜型候補,029-056.jsonl#L7;apps/v11/index.html#L119
+36,Accordion,開示・ウィンドウ,開閉見出しを操作,basic:summary;basic:text;composite:disclosure,複数セクション開閉,操作亜型候補,029-056.jsonl#L8;apps/v11/index.html#L119
+37,Segmented,選択・確定,区分のボタンを押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L9;apps/v11/index.html#L119
+38,Menu,開示・ウィンドウ,開閉と候補選択,basic:button;basic:summary;basic:text;composite:disclosure,,展示機能のみ・部品亜型は保留,029-056.jsonl#L10;apps/v11/index.html#L119
+39,Sidebar,開示・ウィンドウ,開く・閉じる・Esc,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L11;apps/v11/index.html#L119
+40,Stepper,ページ・空間移動,工程を前後へ操作,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L12;apps/v11/index.html#L119
+41,Toast,状態・進行表示,通知を表示する,basic:button;basic:text,一時通知,操作亜型候補,029-056.jsonl#L13;apps/v11/index.html#L119
+42,Modal,開示・ウィンドウ,開く・閉じる・Esc,basic:button;basic:text,モーダル開閉,操作亜型候補,029-056.jsonl#L14;apps/v11/index.html#L119
+43,Success,状態・進行表示,表示切替ボタンを押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L15;apps/v11/index.html#L119
+44,Warning,状態・進行表示,表示切替ボタンを押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L16;apps/v11/index.html#L119
+45,Error,状態・進行表示,表示切替ボタンを押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L17;apps/v11/index.html#L119
+46,Validation,編集・入力,入力欄を編集,basic:status-text;basic:text;basic:text-input,,展示機能のみ・部品亜型は保留,029-056.jsonl#L18;apps/v11/index.html#L119
+48,Confirmation,選択・確定,確認して許可・取消,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L20;apps/v11/index.html#L119
+49,Progress,状態・進行表示,進める,basic:button;basic:progress-control;basic:status-text;basic:text,進捗値の更新,操作亜型候補,029-056.jsonl#L21;apps/v11/index.html#L119
+50,Table,表示・データ探索,入れ替えを実行,basic:button;basic:text;composite:table,,展示機能のみ・部品亜型は保留,029-056.jsonl#L22;apps/v11/index.html#L119
+51,Timeline,表示・データ探索,工程を追加,basic:button;basic:text;composite:list;composite:timeline,,展示機能のみ・部品亜型は保留,029-056.jsonl#L23;apps/v11/index.html#L119
+52,Rating,選択・確定,評価ボタンを選ぶ,basic:button;basic:text,段階評価の選択,操作亜型候補,029-056.jsonl#L24;apps/v11/index.html#L119
+53,Tags,表示・データ探索,追加・個別削除,basic:badge;basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L25;apps/v11/index.html#L119
+54,Stat,表示・データ探索,10件追加を押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L26;apps/v11/index.html#L119
+55,Meter,表示・データ探索,範囲値を変更,basic:progress-control;basic:slider;basic:status-text;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L27;apps/v11/index.html#L119
+56,Tree,開示・ウィンドウ,開閉見出しを操作,basic:summary;basic:text;composite:disclosure;composite:list,階層ノード開閉,操作亜型候補,029-056.jsonl#L28;apps/v11/index.html#L119
+57,Fade,動き・ジェスチャー,再生、停止、再開,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L1;apps/v11/index.html#L119
+58,Pulse,動き・ジェスチャー,再生、停止、再開,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L2;apps/v11/index.html#L119
+59,Hover lift,動き・ジェスチャー,ホバー・フォーカス・押下,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L3;apps/v11/index.html#L119
+60,Scale,動き・ジェスチャー,再生、停止、再開,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L4;apps/v11/index.html#L119
+61,Slide,動き・ジェスチャー,再生、停止、再開,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L5;apps/v11/index.html#L119
+63,Dots,状態・進行表示,再生、停止、再開,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L7;apps/v11/index.html#L119
+65,Progress indicator,状態・進行表示,開始→途中停止又は完了,basic:button;basic:progress-control;basic:status-text;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L9;apps/v11/index.html#L119
+66,Streaming text,状態・進行表示,開始、停止、模擬失敗,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L10;apps/v11/index.html#L119
+67,Thinking indicator,状態・進行表示,再生・停止,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L11;apps/v11/index.html#L119
+68,Tool status,状態・進行表示,段階送りと模擬故障,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L12;apps/v11/index.html#L119
+69,Citation,開示・ウィンドウ,出典を開閉,basic:button;basic:text,出典の開示,操作亜型候補,057-084.jsonl#L13;apps/v11/index.html#L119
+70,Prompt chips,選択・確定,候補を選ぶ,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L14;apps/v11/index.html#L119
+71,Regenerate,状態変更・手続き,再生成ボタンを押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L15;apps/v11/index.html#L119
+72,Ripple,動き・ジェスチャー,タップ又はボタン押下,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L16;apps/v11/index.html#L119
+73,Long press,動き・ジェスチャー,Space/Enter又はポインターで押し続ける,basic:button;basic:text,長押し入力,操作亜型候補,057-084.jsonl#L17;apps/v11/index.html#L119
+74,Drag reorder,動き・ジェスチャー,ドラッグ又は矢印,basic:button;basic:text,項目並べ替え,操作亜型候補,057-084.jsonl#L18;apps/v11/index.html#L119
+75,Swipe,ページ・空間移動,横スワイプ又は左右キー,basic:button;basic:text;composite:carousel,,展示機能のみ・部品亜型は保留,057-084.jsonl#L19;apps/v11/index.html#L119
+76,Shake,動き・ジェスチャー,揺れを開始/停止,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L20;apps/v11/index.html#L119
+77,Confetti,動き・ジェスチャー,祝う/停止操作,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L21;apps/v11/index.html#L119
+78,Spring,動き・ジェスチャー,跳ねるを押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L22;apps/v11/index.html#L119
+79,Carousel,ページ・空間移動,前/次を押す,basic:button;basic:status-text;basic:text;composite:carousel,,展示機能のみ・部品亜型は保留,057-084.jsonl#L23;apps/v11/index.html#L119
+80,Morph,動き・ジェスチャー,形を変える/停止,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L24;apps/v11/index.html#L119
+81,Spotlight,動き・ジェスチャー,触れる又は矢印,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L25;apps/v11/index.html#L119
+83,SDK TagInput,編集・入力,Enter又は追加・個別削除,basic:button;basic:text;basic:text-input;composite:form,,展示機能のみ・部品亜型は保留,057-084.jsonl#L27;apps/v11/index.html#L87
+84,SDK SegmentedControl,選択・確定,区分ボタンを押す,basic:button;basic:text;composite:group,,展示機能のみ・部品亜型は保留,057-084.jsonl#L28;apps/v11/index.html#L87
+86,SDK Alert,状態・進行表示,通知を表示・閉じる,basic:button;basic:status-text;basic:text,閉じられる通知,操作亜型候補,085-112.jsonl#L2;apps/v11/index.html#L87
+87,SDK CodeBlock,表示・データ探索,コードをコピー,basic:button;basic:text;composite:code-panel,,展示機能のみ・部品亜型は保留,085-112.jsonl#L3;apps/v11/index.html#L87
+89,ChatGPT Inline Carousel,ページ・空間移動,候補ボタンを押す,basic:button;basic:text;composite:carousel;composite:group,,展示機能のみ・部品亜型は保留,085-112.jsonl#L5;apps/v11/index.html#L87
+90,ChatGPT Fullscreen,開示・ウィンドウ,広い表示を開く、入力、閉じる,basic:button;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L6;apps/v11/index.html#L87
+91,ChatGPT Picture-in-Picture,開示・ウィンドウ,小窓を開閉,basic:button;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L7;apps/v11/index.html#L87
+92,ChatGPT Widget State,状態変更・手続き,加算・保存・復元,basic:button;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L8;apps/v11/index.html#L87
+93,ChatGPT Tool Approval,選択・確定,承認・拒否,basic:button;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L9;apps/v11/index.html#L87
+94,Command Palette,ページ・空間移動,検索、矢印、Enter、Esc,basic:button;basic:text,検索付きコマンド選択,操作亜型候補,085-112.jsonl#L10;apps/v11/index.html#L447
+96,Multi-select,選択・確定,複数選択、すべて解除,basic:button;basic:checkbox;basic:text;composite:group,個別複数選択,操作亜型候補,085-112.jsonl#L12;apps/v11/index.html#L447
+97,Resizable Panels,ページ・空間移動,ドラッグ、矢印、Home/End、初期化,basic:button;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L13;apps/v11/index.html#L447
+98,Virtual List,ページ・空間移動,スクロール、上下/Home/End、先頭/末尾,basic:button;basic:text;composite:list,仮想リスト移動,操作亜型候補,085-112.jsonl#L14;apps/v11/index.html#L447
+99,Context Menu,開示・ウィンドウ,右クリック、長押し、Shift+F10、明示ボタン,basic:button;basic:text,コンテキストメニュー,操作亜型候補,085-112.jsonl#L15;apps/v11/index.html#L447
+100,SDK DateRangePicker,編集・入力,日付を選び確定,basic:button;basic:date-time;basic:text,日付範囲確定,操作亜型候補,085-112.jsonl#L16;apps/v11/index.html#L447
+102,SDK ShimmerText,状態・進行表示,再生/一時停止,basic:button;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L18;apps/v11/index.html#L447
+103,SDK Markdown,表示・データ探索,編集、描画,basic:button;basic:multiline;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L19;apps/v11/index.html#L447
+104,SDK EmptyMessage,状態・進行表示,条件解除、空状態へ戻る,basic:button;basic:text;composite:list,,展示機能のみ・部品亜型は保留,085-112.jsonl#L20;apps/v11/index.html#L447
+105,SDK Transition,動き・ジェスチャー,開閉ボタンで切替,basic:button;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L21;apps/v11/index.html#L447
+106,Dual Range Slider,編集・入力,rangeを移動,basic:button;basic:slider;basic:status-text;basic:text,数値範囲の両端調整,操作亜型候補,085-112.jsonl#L22;apps/v11/index.html#L639
+107,OTP Input,編集・入力,入力/貼付/削除/矢印移動,basic:button;basic:text;basic:text-input;composite:group,コードの分割入力,操作亜型候補,085-112.jsonl#L23;apps/v11/index.html#L639
+108,Dropzone,編集・入力,ドロップ又はキーボードで選択,basic:button;basic:file-input;basic:text,ファイルのドロップ／選択,操作亜型候補,085-112.jsonl#L24;apps/v11/index.html#L639
+109,Inline Edit,編集・入力,編集、保存、取消、Escape,basic:button;basic:text;basic:text-input,インライン編集の確定と取消,操作亜型候補,085-112.jsonl#L25;apps/v11/index.html#L639
+110,Undo / Redo,状態変更・手続き,増減、戻す、やり直す,basic:button;basic:text,操作履歴の前後移動,操作亜型候補,085-112.jsonl#L26;apps/v11/index.html#L639
+111,Sortable Table,表示・データ探索,列見出しを押す,basic:button;basic:text;composite:table,列による表の順序変更,操作亜型候補,085-112.jsonl#L27;apps/v11/index.html#L639
+112,Bulk Selection,選択・確定,個別/全件・選択解除・確定,basic:button;basic:checkbox;basic:text,,展示機能のみ・部品亜型は保留,085-112.jsonl#L28;apps/v11/index.html#L639
+113,Scroll Spy,ページ・空間移動,内部スクロール又は目次ボタン,basic:button;basic:text,,展示機能のみ・部品亜型は保留,113-140.jsonl#L1;apps/v11/index.html#L639
+114,Form Wizard,状態変更・手続き,入力・次へ・戻る,basic:button;basic:text,,展示機能のみ・部品亜型は保留,113-140.jsonl#L2;apps/v11/index.html#L639
+115,Contrast Checker,表示・データ探索,色を変更,basic:color-picker;basic:text,,展示機能のみ・部品亜型は保留,113-140.jsonl#L3;apps/v11/index.html#L639
+116,AI Answer Diff,表示・データ探索,差分だけ表示を切替,basic:checkbox;basic:text,,展示機能のみ・部品亜型は保留,113-140.jsonl#L4;apps/v11/index.html#L639
+117,JSON Inspector,開示・ウィンドウ,階層開閉・値の選択,basic:text,,展示機能のみ・部品亜型は保留,113-140.jsonl#L5;apps/v11/index.html#L639
+118,Time Picker,編集・入力,時分増減・形式変更,basic:button;basic:date-time;basic:select;basic:status-text;basic:text,時刻値の調整,操作亜型候補,113-140.jsonl#L6;apps/v11/exhibits.js#L2
+119,Transfer List,選択・確定,選択・全移送・Undo,basic:button;basic:status-text;basic:text;composite:group,,展示機能のみ・部品亜型は保留,113-140.jsonl#L7;apps/v11/exhibits.js#L2
+120,Kanban Board,状態変更・手続き,ドラッグ又は移動ボタン・Undo,basic:button;basic:status-text;basic:text;composite:card,,展示機能のみ・部品亜型は保留,113-140.jsonl#L8;apps/v11/exhibits.js#L2
+121,Heatmap,表示・データ探索,サンプル・色強度変更、セル選択,basic:select;basic:slider;basic:status-text;basic:text;composite:chart,,展示機能のみ・部品亜型は保留,113-140.jsonl#L9;apps/v11/exhibits.js#L2
+122,Keyboard Shortcut Recorder,編集・入力,記録、代替入力、登録、解除、Esc,basic:button;basic:checkbox;basic:select;basic:status-text;basic:text;composite:group,,展示機能のみ・部品亜型は保留,113-140.jsonl#L10;apps/v11/exhibits.js#L2
+123,Notification Center,状態・進行表示,追加、既読、全既読、削除,basic:button;basic:status-text;basic:text;composite:list;composite:timeline,,展示機能のみ・部品亜型は保留,113-140.jsonl#L11;apps/v11/exhibits.js#L2
+124,Query Builder,表示・データ探索,条件・AND/OR変更、結果更新,basic:button;basic:status-text;basic:summary;basic:text;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L12;apps/v11/wave1.js#L47
+125,Permission Matrix,選択・確定,役割ごとの切替・Undo,basic:button;basic:status-text;basic:summary;basic:text;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L13;apps/v11/wave1.js#L47
+126,Pivot Table,表示・データ探索,軸・集計方式を選択,basic:button;basic:status-text;basic:summary;basic:text;composite:chart;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L14;apps/v11/wave1.js#L47
+127,Tree Grid,ページ・空間移動,展開・選択,basic:button;basic:status-text;basic:summary;basic:text;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L15;apps/v11/wave2.js#L43
+128,Visual Rule Editor,状態変更・手続き,条件を編集し判定,basic:button;basic:status-text;basic:summary;basic:text;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L16;apps/v11/wave2.js#L43
+129,Dependency Graph,表示・データ探索,辺の編集とノード選択,basic:button;basic:status-text;basic:summary;basic:text;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L17;apps/v11/wave2.js#L43
+130,Editable Data Grid,状態変更・手続き,セル編集、行確定・取消,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L18;apps/v11/wave3.js#L109
+131,Schema Form,編集・入力,値を変え出力確認,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L19;apps/v11/wave3.js#L109
+132,Gantt Editor,状態変更・手続き,タスクの日程を編集,basic:button;basic:status-text;basic:text;basic:text-input;composite:chart;composite:table;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L20;apps/v11/wave3.js#L109
+133,Calendar Scheduler,状態変更・手続き,枠を指定し予約,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L21;apps/v11/wave4.js#L16
+134,Faceted Search,表示・データ探索,絞り込み・解除,basic:button;basic:status-text;basic:text;composite:workbench,複数の絞り込み条件,操作亜型候補,113-140.jsonl#L22;apps/v11/wave4.js#L16
+135,Master–Detail Inspector,ページ・空間移動,対象選択・編集中の保存や破棄,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L23;apps/v11/wave4.js#L16
+136,Flow Canvas Editor,状態変更・手続き,位置移動・接続・Undo/Redo,basic:button;basic:select;basic:status-text;basic:text;composite:graphic;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L24;apps/v11/wave5.js#L13
+137,Semantic Zoom Explorer,ページ・空間移動,Overview/Group/Detail切替,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L25;apps/v11/wave5.js#L13
+138,Branching History Explorer,状態変更・手続き,過去選択・分岐,basic:button;basic:status-text;basic:text;composite:timeline;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L26;apps/v11/wave5.js#L13
+139,Linked Views Explorer,表示・データ探索,並べ替え・データ点/行を選択,basic:button;basic:checkbox;basic:select;basic:status-text;basic:text;composite:chart;composite:table;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L27;apps/v11/wave6.js#L20
+140,Conflict Resolution Editor,選択・確定,競合箇所選択・確定/取消,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,113-140.jsonl#L28;apps/v11/wave6.js#L20
+141,Provenance Explorer,表示・データ探索,記述/資料選択・追跡,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L1;apps/v11/wave6.js#L20
+142,Dependency Impact Explorer,表示・データ探索,ノードを選ぶ,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L2;apps/v11/wave7.js#L22
+143,What-if Scenario Workbench,AI判断・比較,比較値編集、計算,basic:button;basic:status-text;basic:text;composite:chart;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L3;apps/v11/wave7.js#L22
+144,Interaction Replay Timeline,状態変更・手続き,前後・任意時点・途中操作,basic:button;basic:status-text;basic:text;composite:timeline;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L4;apps/v11/wave7.js#L22
+145,Streaming Result Inspector,状態・進行表示,開始・再生・中断,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L5;apps/v11/wave8.js#L39
+146,Approval Gate Workbench,選択・確定,版変更、承認、実行,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L6;apps/v11/wave8.js#L39
+147,Partial Failure Recovery Console,状態変更・手続き,実行し失敗タスクだけ再試行,basic:button;basic:status-text;basic:text;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L7;apps/v11/wave8.js#L39
+148,Structured Output Validator,状態変更・手続き,入力/例変更、検証,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L8;apps/v11/wave9.js#L62
+149,Evidence Coverage Matrix,表示・データ探索,参照資料を選ぶ,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L9;apps/v11/wave9.js#L62
+150,Evaluation Rubric Comparator,AI判断・比較,重み・資料条件編集、比較,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L10;apps/v11/wave9.js#L62
+151,Context Budget Workbench,AI判断・比較,容量や優先順位を編集,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L11;apps/v11/wave10.js#L97
+152,Tool Call Inspector,AI判断・比較,条件変更、検査,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L12;apps/v11/wave10.js#L97
+153,Prompt Regression Comparator,AI判断・比較,比較条件を選び検査,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L13;apps/v11/wave10.js#L97
+154,Retrieval Ranking Explorer,AI判断・比較,検索語・重み変更,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L14;apps/v11/wave11.js#L72
+155,Memory Scope Inspector,AI判断・比較,会話/案件を設定して照合,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L15;apps/v11/wave11.js#L72
+156,Agent Handoff Inspector,AI判断・比較,票を編集し検証,basic:button;basic:status-text;basic:summary;basic:text;composite:code-panel;composite:disclosure;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L16;apps/v11/wave11.js#L72
+157,Uncertainty & Abstention Workbench,AI判断・比較,条件編集、判定,basic:button;basic:multiline;basic:select;basic:status-text;basic:text;composite:code-panel;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L17;apps/v11/wave12.js#L49
+158,Disclosure Boundary Inspector,AI判断・比較,条件を編集して確認,basic:button;basic:multiline;basic:select;basic:status-text;basic:text;composite:code-panel;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L18;apps/v11/wave12.js#L49
+159,Correction & Re-evaluation Studio,状態変更・手続き,訂正を編集し再評価,basic:button;basic:multiline;basic:select;basic:status-text;basic:text;composite:code-panel;composite:workbench,訂正を反映した再判定,操作亜型候補,141-168.jsonl#L19;apps/v11/wave12.js#L49
+160,Evidence Freshness Timeline,表示・データ探索,基準日変更、照合,basic:button;basic:select;basic:status-text;basic:text;basic:text-input;composite:list;composite:timeline;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L20;apps/v11/wave13.js#L85
+161,Repeated Output Consistency,AI判断・比較,比較条件変更,basic:button;basic:select;basic:status-text;basic:text;composite:list;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L21;apps/v11/wave13.js#L85
+162,Evaluation Slice Inspector,表示・データ探索,条件変更、比較,basic:button;basic:select;basic:status-text;basic:text;composite:list;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L22;apps/v11/wave13.js#L85
+163,Data Mapping Workbench,状態変更・手続き,マッピングを編集・表示,basic:button;basic:status-text;basic:text;composite:list;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L23;apps/v11/wave14-mapping.js#L140
+164,Parallel Join Visualizer,状態変更・手続き,方針/結果選択・開始・1件進行,basic:button;basic:select;basic:status-text;basic:text;composite:list;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L24;apps/v11/wave14-join.js#L60
+165,Variable Scope Inspector,状態変更・手続き,位置/範囲変更・変数を照合,basic:button;basic:select;basic:status-text;basic:text;basic:text-input;composite:list;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L25;apps/v11/wave14-scope.js#L61
+166,Event Trigger Inspector,状態変更・手続き,本文選択、条件編集、模擬受信・再配信,basic:button;basic:select;basic:status-text;basic:text;basic:text-input;composite:code-panel;composite:list;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L26;apps/v11/wave15.js#L174
+167,Retry & Backoff Simulator,状態変更・手続き,方針入力・固定例選択・実行,basic:button;basic:select;basic:status-text;basic:text;basic:text-input;composite:list;composite:timeline;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L27;apps/v11/wave15.js#L174
+168,Idempotency Workbench,状態変更・手続き,新規要求、結果紛失、完了/照合、再要求,basic:button;basic:select;basic:status-text;basic:text;basic:text-input;composite:list;composite:workbench,,展示機能のみ・部品亜型は保留,141-168.jsonl#L28;apps/v11/wave15.js#L174
+169,Error Routing Workbench,状態変更・手続き,障害分類／上限／経路／回復条件を選択し、経路を実行,basic:button;basic:select;basic:status-text;basic:text;composite:list;composite:timeline;composite:workbench,,展示機能のみ・部品亜型は保留,169-171.jsonl#L1;apps/v11/wave16.js#L106
+170,Compensation Flow Simulator,状態変更・手続き,前進処理の開始、完了した工程を逆順に指定して補償,basic:button;basic:select;basic:status-text;basic:text;composite:list;composite:timeline;composite:workbench,,展示機能のみ・部品亜型は保留,169-171.jsonl#L2;apps/v11/wave16.js#L106
+171,Dead Letter Queue Inspector,状態変更・手続き,検索・理由で絞り込み、対象を選択し再処理を開始、別操作で結果を確定,basic:button;basic:select;basic:status-text;basic:text;basic:text-input;composite:list;composite:timeline;composite:workbench,失敗項目の選択と再処理,操作亜型候補,169-171.jsonl#L3;apps/v11/wave16.js#L106
