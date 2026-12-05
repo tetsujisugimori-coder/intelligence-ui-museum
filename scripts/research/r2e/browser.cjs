@@ -33,6 +33,7 @@ async function check(browser, url, width, colorScheme, scale) {
   });
   const loc = id => page.locator('#' + id);
   const text = id => loc(id).textContent();
+  const fitsViewport = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   const count = (n, rev) => '送信 ' + n + ' 件、現在の更新番号 ' + rev;
   try {
     await page.goto(url);
@@ -77,19 +78,21 @@ async function check(browser, url, width, colorScheme, scale) {
       await loc(id).click();
       assert.ok((await text('comparison')).includes(code));
       assert.equal(await text('count'), count(1, 2));
+      assert.ok(await fitsViewport(), code + ' overflow');
     }
     for (const [value, code] of [['2','MISSING_FIELD'], ['3','INVALID_TYPE'], ['4','UNSUPPORTED_VERSION']]) {
       await loc('fixture').selectOption(value);
       assert.ok((await text('validation')).includes(code));
       assert.equal(await loc('budget').isDisabled(), true);
       assert.equal(await loc('confirm').isDisabled(), true);
+      assert.ok(await fitsViewport(), code + ' overflow');
     }
     await loc('fixture').selectOption('1');
     assert.equal(await loc('budget').inputValue(), '0');
     assert.equal(await loc('alerts').isChecked(), false);
     assert.equal(await loc('note').inputValue(), '');
     assert.equal(await text('count'), count(0, 1));
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    assert.ok(await fitsViewport());
     assert.deepEqual(external, []);
     assert.deepEqual(errors, []);
   } finally {
