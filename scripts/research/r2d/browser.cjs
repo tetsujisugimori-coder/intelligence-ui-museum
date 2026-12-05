@@ -32,7 +32,8 @@ async function main() {
         try {
           await page.goto(origin+'/');
           await page.locator('#before li').first().waitFor();
-          if (scale===2) await page.addStyleTag({content:'html {font-size:200%}'});
+          if (scale===2) await page.addStyleTag({content:':root {font-size:200% !important}'});
+          assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), scale * 16 + 'px');
           assert.deepEqual(await page.locator('#before li').evaluateAll(rows=>rows.map(row=>row.dataset.state)),['select','reject','reject']);
           assert.deepEqual(await page.locator('#after li').evaluateAll(rows=>rows.map(row=>row.dataset.state)),['reject','select','reject']);
           await page.locator('#case').focus();
