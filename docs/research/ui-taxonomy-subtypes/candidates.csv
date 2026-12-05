@@ -31,7 +31,7 @@ id,name,exhibit_function_family,operation_evidence,observed_parts,subtype_candid
 53,Tags,表示・データ探索,追加・個別削除,basic:badge;basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L25;apps/v11/index.html#L119
 54,Stat,表示・データ探索,10件追加を押す,basic:button;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L26;apps/v11/index.html#L119
 55,Meter,表示・データ探索,範囲値を変更,basic:progress-control;basic:slider;basic:status-text;basic:text,,展示機能のみ・部品亜型は保留,029-056.jsonl#L27;apps/v11/index.html#L119
-56,Tree,開示・ウィンドウ,開閉見出しを操作,basic:summary;basic:text;composite:disclosure;composite:list,階層ノード開閉,操作亜型候補,029-056.jsonl#L28;apps/v11/index.html#L119
+56,Tree,開示・ウィンドウ,開閉見出しを操作,basic:summary;basic:text;composite:disclosure;composite:list,階層一覧の一括開閉,操作亜型候補,029-056.jsonl#L28;apps/v11/index.html#L119
 57,Fade,動き・ジェスチャー,再生、停止、再開,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L1;apps/v11/index.html#L119
 58,Pulse,動き・ジェスチャー,再生、停止、再開,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L2;apps/v11/index.html#L119
 59,Hover lift,動き・ジェスチャー,ホバー・フォーカス・押下,basic:button;basic:text,,展示機能のみ・部品亜型は保留,057-084.jsonl#L3;apps/v11/index.html#L119
