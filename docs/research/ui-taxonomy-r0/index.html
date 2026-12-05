@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intelligent UI 部品分類の比較研究</title><link rel="stylesheet" href="style.css"><script defer src="projection.js"></script><script defer src="ui.js"></script></head>
+<body>
+<header><p class="kicker">INTELLIGENCE UI MUSEUM ・ ISSUE #89</p><h1>部品は似ていても、役割は違う。</h1><p class="desc">171展示を保存したまま、操作契約を軸に20件を仮分類。これは資料調査用の比較表示です。R1や展示室の分類は変更していません。</p><ul id="counts" class="counts"></ul></header>
+<main>
+<h2>整理前と整理後</h2><p>同じ展示を一列ずつ比較します。色は補助表示です。左は既存の棚、右は研究用のファミリー・亜型。</p>
+<form role="search" class="controls"><label>名前・別名・展示ID <input id="search" value="" placeholder="例：押しボタン、Combobox"></label><label>ファミリー <select id="family"><option value="">すべて</option></select></label><label class="check"><input type="checkbox" id="all">未判定も含む全171展示</label><button type="button" id="reset">検索を解除</button></form>
+<p role="status" id="result-count"></p>
+<section id="results" aria-label="分類比較"></section>
+<section class="secondary"><h2>追加観測の候補</h2><ul id="candidates"></ul><h2>比較の出典</h2><ul id="sources"></ul><p>ChatGPTの製品実観測、内部部品総数、UI選択アルゴリズムは、この試行では未確認です。</p></section>
+</main></body></html>
