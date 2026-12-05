@@ -15,6 +15,7 @@ const directions = {
 async function start() {
   const {catalog, index} = await loadCatalog();
   const exhibits = exhibitUses(catalog.rows);
+  const matrix = byId('matrix');
   const parts = ['basic', 'composite'].flatMap(level =>
     Object.keys(index.components[level]).sort().map(id => level + ':' + id));
   const label = key => {
@@ -113,11 +114,34 @@ async function start() {
     const buttonAt = (row, column) => rows.rows[row]?.cells[column + 1]?.firstElementChild;
     table.addEventListener('focusin', event => {
       const button = event.target;
-      if (button.tagName !== 'BUTTON' || button.tabIndex === 0) return;
-      const previous = buttonAt(...position);
-      if (previous) previous.tabIndex = -1;
-      button.tabIndex = 0;
-      position = [button.closest('tr').sectionRowIndex, button.parentElement.cellIndex - 1];
+      if (button.tagName !== 'BUTTON') return;
+      const row = button.closest('tr');
+      const column = button.parentElement.cellIndex;
+      if (button.tabIndex !== 0) {
+        const previous = buttonAt(...position);
+        if (previous) previous.tabIndex = -1;
+        button.tabIndex = 0;
+        position = [row.sectionRowIndex, column - 1];
+      }
+
+      // Native focus scrolling can leave the cell under a sticky heading.
+      requestAnimationFrame(() => {
+        if (document.activeElement !== button) return;
+        const cell = button.getBoundingClientRect();
+        const rowHeading = row.cells[0].getBoundingClientRect();
+        const columnHeading = head.cells[column].getBoundingClientRect();
+        const outlineMargin = 5;
+        const visibleLeft = rowHeading.right + outlineMargin;
+        const visibleRight = matrix.getBoundingClientRect().left + matrix.clientWidth - outlineMargin;
+        if (cell.left < visibleLeft) {
+          matrix.scrollLeft -= Math.ceil(visibleLeft - cell.left);
+        } else if (cell.right > visibleRight) {
+          matrix.scrollLeft += Math.ceil(cell.right - visibleRight);
+        }
+        if (cell.top < columnHeading.bottom + outlineMargin) {
+          matrix.scrollTop -= Math.ceil(columnHeading.bottom + outlineMargin - cell.top);
+        }
+      });
     });
     table.addEventListener('keydown', event => {
       if (!Object.hasOwn(directions, event.key)
@@ -136,7 +160,7 @@ async function start() {
         }
       } while (row >= 0 && row < parts.length && column >= 0 && column < parts.length);
     });
-    byId('matrix').replaceChildren(table);
+    matrix.replaceChildren(table);
     showEvidence();
   }
 

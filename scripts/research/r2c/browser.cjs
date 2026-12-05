@@ -16,16 +16,24 @@ async function check(browser, url, width, theme, scale) {
   try {
     await page.goto(url);
     await page.locator('#app').waitFor();
-    if (scale === 2) await page.addStyleTag({content:'html {font-size:200%}'});
+    if (scale === 2) await page.addStyleTag({content:':root {font-size:200% !important}'});
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize), `${16 * scale}px`);
     const matrix = page.locator('#matrix');
     const tabCell = matrix.locator('button[tabindex="0"]');
     const focusedCell = () => matrix.locator('button:focus').evaluate(button => [
       button.closest('tr').sectionRowIndex, button.parentElement.cellIndex - 1,
     ]);
+    const expectVisibleFocus = message => page.locator('#matrix button:focus').evaluate(async button => {
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      const {left, right, top, bottom} = button.getBoundingClientRect();
+      return document.elementFromPoint((left + right) / 2, (top + bottom) / 2) === button;
+    }).then(visible => assert.ok(visible, message));
     assert.equal(await tabCell.count(), 1);
     await page.locator('#skip-matrix').focus();
     await page.keyboard.press('Tab');
     assert.deepEqual(await focusedCell(), [0, 1]);
+    await expectVisibleFocus('Tab enters at a visible cell');
     await page.keyboard.press('ArrowLeft');
     assert.deepEqual(await focusedCell(), [0, 1]);
     await page.keyboard.press('ArrowDown');
@@ -39,8 +47,18 @@ async function check(browser, url, width, theme, scale) {
     assert.equal(await tabCell.count(), 1);
     await page.keyboard.press('Tab');
     assert.ok(await page.locator('#choices input').first().evaluate(input => document.activeElement === input));
+    await matrix.evaluate(node => { node.scrollLeft = node.scrollWidth; });
     await page.keyboard.press('Shift+Tab');
     assert.deepEqual(await focusedCell(), [1, 2]);
+    await expectVisibleFocus('Shift+Tab restores a visible cell after scrolling');
+    await matrix.locator('tbody tr').last().locator('button').last().focus();
+    await page.keyboard.press('ArrowUp');
+    const [lastRow, lastColumn] = await focusedCell();
+    for (let column = lastColumn - 2; column >= 0; column--) {
+      await page.keyboard.press('ArrowLeft');
+      assert.deepEqual(await focusedCell(), [lastRow, column]);
+      await expectVisibleFocus(`ArrowLeft keeps row ${lastRow} column ${column} visible`);
+    }
     await page.locator('#skip-matrix').focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'selection-title');
@@ -62,8 +80,10 @@ async function check(browser, url, width, theme, scale) {
     assert.match(await page.locator('#status').textContent(), /対象 [0-9]+ \/ 171 展示/);
     assert.equal(await tabCell.count(), 1);
     await page.locator('#skip-matrix').focus();
+    await matrix.evaluate(node => { node.scrollLeft = node.scrollWidth; });
     await page.keyboard.press('Tab');
     assert.deepEqual(await focusedCell(), anchor);
+    await expectVisibleFocus('Tab restores a visible cell after filtering');
     await page.getByRole('button',{name:'選択を解除'}).click();
     assert.equal(await checked.count(),0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
