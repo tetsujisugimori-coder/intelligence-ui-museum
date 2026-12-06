@@ -54,6 +54,10 @@ async function check(browser, url, width, colorScheme, scale) {
     assert.match(await text('score'),/^NOT_APPLICABLE/);
     assert.match(await text('metrics'),/分母 0/);
     await loc('format').selectOption('interactive');
+    await loc('first').fill('70000');
+    await loc('second').fill('0');
+    await loc('second').press('Enter');
+    assert.match(await text('score'),/^NOT_TESTED/);
     await loc('limit').fill('0');
     await loc('preview').focus();
     await page.keyboard.down('Enter');
@@ -62,6 +66,9 @@ async function check(browser, url, width, colorScheme, scale) {
     assert.match(await text('state'),/確定 70,000円、プレビュー 0円.*送信 0件/);
     await loc('cancel').click();
     assert.match(await text('state'),/確定 70,000円、プレビュー なし.*送信 0件/);
+    await loc('second').press('Enter');
+    assert.match(await text('score'),/^PASS/);
+    assert.deepEqual(JSON.parse(await text('record')).viewOrder,['text','figure','interactive','figure','interactive']);
     await loc('limit').fill('60000');
     await loc('preview').click();
     assert.match(await text('state'),/該当 A、B/);

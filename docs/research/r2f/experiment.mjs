@@ -21,7 +21,7 @@ export function score(key, format, values) {
   return {status: matches === facts.length ? 'PASS' : matches ? 'PARTIAL' : 'FAIL',facts};
 }
 export const eligible = limit => fixture.filter(x=>x.amount !== null && x.amount <= limit).map(x=>x.id);
-export const start = () => ({committed:70000,draft:70000,preview:null,sent:0,operations:0});
+export const start = () => ({committed:70000,draft:70000,preview:null,sent:0,operations:0,cancelObserved:false});
 export function transition(state, action, value) {
   switch (action) {
     case 'edit':
@@ -33,7 +33,8 @@ export function transition(state, action, value) {
       return {...state,preview:state.draft,operations:state.operations+1};
     case 'cancel':
       if (state.draft === state.committed && state.preview === null) return state;
-      return {...state,draft:state.committed,preview:null,operations:state.operations+1};
+      return {...state,draft:state.committed,preview:null,operations:state.operations+1,
+        cancelObserved:state.cancelObserved || (state.preview === 0 && state.committed === 70000 && state.sent === 0)};
     case 'confirm':
       if (state.preview === null) return state;
       return {...state,committed:state.preview,preview:null,sent:state.sent+1,operations:state.operations+1};
