@@ -9,6 +9,8 @@
 - 最初にデスクトップのlocalhostとiPhoneのLAN URLで同じ固定版識別子を表示し、iPhoneでページ再読込を実施する。LANクライアント間隔離等でアクセスできなければ環境BLOCKEDとして記録する。HTTPSや認証を前提とする別案件は制約として記録し、別の配信試験にする。
 - 事前状態はSafari通常タブ・ページ拡大率100%・縦向き・VoiceOverオフとする。次に横向き、ページ拡大とOS文字サイズ、VoiceOverオンを一つずつ変更する。VoiceOverはスワイプとダブルタップで操作する。外付けキーボードがある場合、Tab/Shift+Tabも別条件で確認する。
 
+- IP-04（R2-C）は原票ハッシュ照合に Web Crypto を使います。iPhoneには信頼済みのLAN HTTPSで配信し、開始前に `window.isSecureContext` と `crypto.subtle` を確認します。いずれか条件を満たせないときはIP-04を環境BLOCKEDと記録します。PCのlocalhost HTTPで動くことだけで実機条件を満たしたとは扱いません。IP-05・IP-06用のLAN HTTPは別経路として記録します。
+
 ## 共通試験票
 
 | ID | 対象・操作 | 合格条件 |
