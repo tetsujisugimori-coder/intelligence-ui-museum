@@ -5,8 +5,10 @@ const {readFile} = require('node:fs/promises');
 const {once} = require('node:events');
 const path = require('node:path');
 const playwright = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const checkFreeInput = require('./check-free-input.cjs');
 const files = new Map([
-  ['/','index.html'],['/room.mjs','room.mjs'],['/cases.mjs','cases.mjs'],['/rules.mjs','rules.mjs'],
+  ['/','index.html'],['/index.html','index.html'],['/room.mjs','room.mjs'],['/cases.mjs','cases.mjs'],['/rules.mjs','rules.mjs'],
+  ['/free-input.html','free-input.html'],['/free-room.mjs','free-room.mjs'],['/free-rules.mjs','free-rules.mjs'],
 ]);
 const dir = path.resolve(__dirname,'../../../docs/research/r2d');
 const server = createServer(async(req,res) => {
@@ -53,8 +55,10 @@ async function main() {
           await page.locator('#reevaluate').click();
           assert.match(await page.locator('#result').textContent(),/単一UI 保留/);
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-          assert.deepEqual(unexpected,[]);
           console.log('PASS',engine,width,theme,scale);
+          await checkFreeInput(page,origin,scale);
+          assert.deepEqual(unexpected,[]);
+          console.log('PASS free-input',engine,width,theme,scale);
         } finally { await page.close(); }
       }
     } finally { await browser.close(); }
