@@ -1,0 +1,52 @@
+{
+  "taxonomyVersion":"pilot-r0",
+  "families":{
+    "button":"Button / 操作の起動",
+    "choice":"Selection Control / 値の選択",
+    "disclosure":"Disclosure / 補足の開示",
+    "status":"Status Indicator / 状況の表示",
+    "composition":"Composition / 対話内の構成"
+  },
+  "aliases":{
+    "push button":"button","action button":"button","押しボタン":"button",
+    "toggle button":"button/toggle-button","チェックボックス":"choice/checkbox","選択リスト":"choice/fixed-select",
+    "ポップオーバー":"disclosure/nonmodal-popover","ヒント":"disclosure/tooltip-like","スケルトン":"status/skeleton-placeholder",
+    "loading placeholder":"status/skeleton-placeholder","インラインカード":"composition/inline-card-confirmation"
+  },
+  "sources":{
+    "R1":{"axis":"museum-reconstruction","title":"固定R1カタログ・展示ソース","url":"https://github.com/tetsujisugimori-coder/intelligence-ui-museum/tree/70f08d40411c4f1a69980c43b4b99f013183c650/docs/research/r1","checked":"2026-12-03 JST","scope":"教材の静的読解。実AI・製品操作の観測ではない。"},
+    "APG":{"axis":"comparison-reference","title":"W3C WAI-ARIA APG Patterns","url":"https://www.w3.org/WAI/ARIA/apg/patterns/","checked":"2026-12-03 JST","scope":"アクセシビリティ上の操作契約との比較。展示の適合証明ではない。"},
+    "APG_COMBO":{"axis":"comparison-reference","title":"W3C Combobox Pattern","url":"https://www.w3.org/WAI/ARIA/apg/patterns/combobox/","checked":"2026-12-03 JST","scope":"編集可能・選択専用の両方があり、すべてのcomboboxが自由入力を許すわけではない。"},
+    "APG_SWITCH":{"axis":"comparison-reference","title":"W3C Switch Pattern","url":"https://www.w3.org/WAI/ARIA/apg/patterns/switch/","checked":"2026-12-03 JST","scope":"ON/OFFのスイッチと選択・混合状態を表せるチェックボックスを意味上区別する。"},
+    "OAI_VIS":{"axis":"openai-public","title":"OpenAI: New ways to learn math and science in ChatGPT","url":"https://openai.com/index/new-ways-to-learn-math-and-science-in-chatgpt/","checked":"2026-12-03 JST","scope":"2026-03-10付。特定題材の動的視覚説明を公表。内部UI一覧・選択方式等は非公表。"},
+    "SDK_UI":{"axis":"public-apps-sdk","title":"OpenAI Developers: UI guidelines","url":"https://developers.openai.com/plugins/concepts/ui-guidelines","checked":"2026-12-03 JST","scope":"公開アプリUIのインライン等の表示・設計指針。内蔵Intelligent UIの内部部品とは別。"},
+    "SDK_DATA":{"axis":"public-apps-sdk","title":"OpenAI Developers: Add UI to your MCP server","url":"https://developers.openai.com/plugins/build/chatgpt-ui","checked":"2026-12-03 JST","scope":"公開UI resourceとツール結果。UIローカル操作とモデルに渡すデータは同一でない。"}
+  },
+  "rows":[
+    {"id":1,"family":"button","subtype":"command","facets":{"style":"primary"},"scope":"comparison","refs":["R1","APG"],"reason":"押下で模擬操作。塗りつぶしを基本型に数えない。"},
+    {"id":2,"family":"button","subtype":"command","facets":{"style":"outline"},"scope":"comparison","refs":["R1","APG"],"reason":"主操作との差は輪郭と強調度。操作契約の型は同じ。"},
+    {"id":3,"family":"button","subtype":"command","facets":{"style":"icon"},"scope":"comparison","refs":["R1","APG"],"reason":"表示形式。アクセシブル名は必須の比較論点。"},
+    {"id":4,"family":"button","subtype":"command","facets":{"role":"destructive","composition":"confirmation"},"scope":"comparison","refs":["R1","APG"],"reason":"危険性は役割。実展示は確認ダイアログを含むため全体は単一部品ではない。"},
+    {"id":5,"family":"button","subtype":"command","facets":{"style":"pill"},"scope":"comparison","refs":["R1"],"reason":"丸い外観だけでは型を増やさない。"},
+    {"id":6,"family":"button","subtype":"toggle-button","facets":{"state":"pressed/not pressed"},"scope":"comparison","refs":["R1","APG"],"reason":"aria-pressedを持つ持続状態。コマンド押下から分離する。"},
+    {"id":7,"family":"button","subtype":"toggle-button","facets":{"role":"favorite"},"scope":"comparison","refs":["R1","APG"],"reason":"登録解除は役割。aria-pressedと同じ状態型。"},
+    {"id":8,"family":"button","subtype":"command","facets":{"role":"copy","event":"clipboard result"},"scope":"comparison","refs":["R1"],"reason":"コピーは操作目的。結果・失敗経路はイベント軸に残す。実環境のコピー成功とはしない。"},
+    {"id":10,"family":"button","subtype":"split-action","facets":{"composition":"disclosure"},"scope":"comparison","refs":["R1","APG"],"reason":"主コマンドと別操作の開示。見た目違いではない。"},
+    {"id":12,"family":"button","subtype":"command","facets":{"state":"disabled","composition":"enable checkbox"},"scope":"comparison","refs":["R1","APG"],"reason":"disabledは状態。制御用チェックボックスの関係は残す。"},
+    {"id":14,"family":"choice","subtype":"checkbox","facets":{"state":"checked/unchecked"},"scope":"comparison","refs":["R1","APG"],"reason":"項目の選択を表す。ON/OFF設定と区別。展示では混合状態未観測。"},
+    {"id":16,"family":"choice","subtype":"fixed-select","facets":{"input":"fixed options"},"scope":"comparison","refs":["R1","APG_COMBO"],"reason":"固定候補から選ぶこの展示。編集可能comboboxとは異なる。"},
+    {"id":47,"family":"disclosure","subtype":"tooltip-like","facets":{"trigger":"pointer/focus/click"},"scope":"comparison","refs":["R1","APG"],"reason":"短い補足。挙動は模擬でパターン適合は未確認。"},
+    {"id":62,"family":"status","subtype":"indeterminate-spinner","facets":{"style":"animation"},"scope":"comparison","refs":["R1"],"reason":"量を示さない処理中表示。内容配置の予告ではない。"},
+    {"id":64,"family":"status","subtype":"skeleton-placeholder","facets":{"style":"placeholder shape"},"scope":"comparison","refs":["R1"],"reason":"予定内容の形を示す。Spinnerと同じ待機用途でも表示契約が異なる。"},
+    {"id":82,"family":"button","subtype":"command","facets":{"style":"primary/secondary","implementation":"local SDK-inspired recreation"},"scope":"related","refs":["R1","SDK_UI"],"reason":"SDKを模したローカル教材。実SDKの読込み・内蔵UIは主張しない。"},
+    {"id":85,"family":"choice","subtype":"switch","facets":{"state":"on/off","implementation":"local SDK-inspired recreation"},"scope":"related","refs":["R1","SDK_UI","APG_SWITCH"],"reason":"設定をON/OFFする。ARIAのchecked属性が似ていてもCheckboxとは意味が異なる。"},
+    {"id":88,"family":"composition","subtype":"inline-card-confirmation","facets":{"role":"confirm/reject","implementation":"local ChatGPT-inspired recreation"},"scope":"related","refs":["R1","SDK_UI","SDK_DATA"],"reason":"模擬の対話内構成。公開アプリ指針と比較し、実予約や本物の内蔵UIとは区別。"},
+    {"id":95,"family":"choice","subtype":"editable-combobox","facets":{"input":"text plus fixed suggestions"},"scope":"comparison","refs":["R1","APG_COMBO"],"reason":"検索文字列、候補なし、キーボード選択がある。Selectとは操作が異なる。"},
+    {"id":101,"family":"disclosure","subtype":"nonmodal-popover","facets":{"input":"editable note","implementation":"local SDK-inspired recreation"},"scope":"related","refs":["R1","SDK_UI","APG"],"reason":"補足の中で入力する。Tooltipと同一視しない。"}
+  ],
+  "candidates":[
+    {"id":"candidate-dynamic-explanation","name":"対話内の動的な視覚説明・文章代替の比較","state":"NOT_TESTED","refs":["OAI_VIS"],"purpose":"同一課題で文章のみ・変数操作・操作からの説明更新を比較する。実製品は環境・入力・日時・応答を記録してから観測扱い。"},
+    {"id":"candidate-model-data-bridge","name":"操作結果のモデルへの明示受渡し","state":"NOT_TESTED","refs":["SDK_DATA"],"purpose":"一時ローカル状態・確定イベント・モデルへの再評価入力を別々に記録する隔離模擬比較。"},
+    {"id":"candidate-suggested-input","name":"入力補完の選択・取消・確定","state":"UNKNOWN","refs":["R1"],"purpose":"95と70を対照に、単なる固定候補表示とAI由来の補完を分離。実観測の日時・環境・入力・表示・制約が必要。"}
+  ]
+}
