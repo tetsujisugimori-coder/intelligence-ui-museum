@@ -18,6 +18,6 @@
 
 ## 見方と再検証
 
-1. このフォルダの `index.html` と `crosswalk.json` を保存。前者を開き、後者をファイル選択で指定。サーバーは不要。外部通信は根拠リンクを開く明示動作のみ。研究画面は既存公開サイトと接続しない。
-2. Git履歴を取得したcloneで `git fetch origin refs/pull/105/head refs/pull/91/head`（固定コミットが手元にないときのみ）を行い、`node docs/research/ui-taxonomy-phase2-j1/validate.mjs`。参照blob・全行再生成・14負対照を検証する。旧PRの内容は更新しない。
+1. このフォルダの `index.html` と `crosswalk.json` を保存。前者を開き、後者をファイル選択で指定。Web Cryptoを利用できるブラウザーではサーバー不要。指定ファイルのSHA-256が公開した固定版と一致したときだけ表示する。外部通信は根拠リンクを開く明示動作のみ。研究画面は既存公開サイトと接続しない。
+2. Git履歴を取得したcloneで `git fetch origin refs/pull/105/head refs/pull/91/head`（固定コミットが手元にないときのみ）を行い、`node docs/research/ui-taxonomy-phase2-j1/validate.mjs`。参照blob・全行再生成・画面の固定版SHA-256・14負対照を検証する。旧PRの内容は更新しない。
 3. 研究候補の最終採用やブラウザー・実機アクセシビリティ、非公開製品仕様はNOT_TESTED/UNKNOWN。初回は受入契約固定後の隔離V8でデータ合同・14故障対照を確認した。正式CI、別担当による実ブラウザー審査、保全先からの独立再取得は未実施。

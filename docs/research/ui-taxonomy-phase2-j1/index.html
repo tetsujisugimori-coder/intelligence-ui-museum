@@ -26,7 +26,8 @@ a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visibl
 const $=id=>document.getElementById(id);
 const make=(tag,val)=>{const n=document.createElement(tag);if(val!==undefined)n.textContent=val;return n;};
 const states={MAPPED_CANDIDATE:"対応候補",ADDITIONAL_CANDIDATE:"追加候補",VARIANT_ONLY:"変種のみ",WORKFLOW_ONLY:"複合構成のみ",BOUNDARY_REVIEW:"契約境界を研究中",UNKNOWN:"実製品の対応保留"};
-let data;
+const releaseDigest="b859dfa1dd085b53ea39b73d69aa55fe8402e57ba3c9eea41c2a57499284d002";
+let data, loadSequence=0;
 const key=s=>String(s??"").normalize("NFKC").toLowerCase().trim();
 function render(){
  const q=key($("find").value),old=$("legacy").value,fam=$("family").value,cond=$("status").value;
@@ -59,9 +60,18 @@ function render(){
  }));
 }
 $("file").addEventListener("change",async ()=>{
+ const sequence=++loadSequence;
+ data=undefined;
+ for(const id of ["find","legacy","family","status"])$(id).disabled=true;
+ $("results").replaceChildren();
+ $("summary").textContent="固定版の対応表を確認しています。";
  try{
   const file=$("file").files[0];if(!file||file.size>2000000)throw Error("SIZE");
-  const candidate=JSON.parse(await file.text());
+  const bytes=await file.arrayBuffer();
+  const digest=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",bytes)),byte=>byte.toString(16).padStart(2,"0")).join("");
+  if(sequence!==loadSequence)return;
+  if(digest!==releaseDigest)throw Error("DIGEST");
+  const candidate=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
   if(candidate.schemaVersion!=="j1"||candidate.adopted!==false||candidate.exhibits?.length!==171)throw Error("SCHEMA");
   data=candidate;
   const options={legacy:[...new Set(data.exhibits.map(x=>x.legacyCategory))].sort().map(x=>[x,x]),family:[...new Set(Object.values(data.definitions).map(x=>x.family))].sort().map(x=>[x,x]),status:Object.entries(states)};
@@ -69,7 +79,9 @@ $("file").addEventListener("change",async ()=>{
    const select=$(id);select.replaceChildren(new Option("すべて",""),...vals.map(([k,v])=>new Option(v,k)));select.disabled=false;
   }
   $("find").disabled=false;render();
- }catch{data=undefined;for(const id of ["find","legacy","family","status"])$(id).disabled=true;$("results").replaceChildren();$("summary").textContent="この版の対応表を読み込めませんでした。crosswalk.json を確認してください。";}
+ }catch{
+  if(sequence===loadSequence)$("summary").textContent="固定版の対応表を読み込めませんでした。同じフォルダの crosswalk.json と、Web Crypto が使える環境を確認してください。";
+ }
 });
 for(const id of ["find","legacy","family","status"])$(id).addEventListener("input",()=>{if(data)render();});
 </script>

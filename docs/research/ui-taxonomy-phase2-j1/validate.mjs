@@ -1,7 +1,12 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 const path=new URL("./crosswalk.json",import.meta.url);
-const fixed=JSON.parse(readFileSync(path,"utf8"));
+const bytes=readFileSync(path);
+const page=readFileSync(new URL("./index.html",import.meta.url),"utf8");
+const digest=page.match(/const releaseDigest="([0-9a-f]{64})";/)?.[1];
+if(digest!==createHash("sha256").update(bytes).digest("hex"))throw Error("RELEASE_DIGEST");
+const fixed=JSON.parse(bytes.toString("utf8"));
 const repo="tetsujisugimori-coder/intelligence-ui-museum";
 const refs=Object.entries(fixed.sources).map(([k,v])=>[k,v.path.replace(/^docs\/research\//,""),v.ref]);
 function load(key){
@@ -28,7 +33,7 @@ const selected={
 const urls="https://github.com/"+load("repo")+"/blob/";
 const ref=(k,anchor)=>({key:k,locator:anchor,url:urls+src[k].ref+"/"+src[k].path+anchor});
 const cats=[2,3,4,5,6,7,8].flatMap(i=>load("r"+i).content.trim().split("\n").map((line,j)=>({row:JSON.parse(line),ref:ref("r"+i,"#L"+(j+1))})));
-const pilot=parse(load("pilot").content); 
+const pilot=parse(load("pilot").content);
 const exhibits=cats.map(({row:x,ref:source})=>{
  const id=x.id,links=x.relations.filter(r=>r[0]==="uses").map(r=>r[1]); const group=r0.has(id)?"r0":f.has(id)&&!s.has(id)?"f":s.get(id)?.subtype_candidate?"s":a.has(id)?"a":c.has(id)?"c":"none";
  const part=({r0:r0,f,s,a,c})[group]?.get(id); if(!part)throw Error("phase1 chain "+id);
@@ -39,7 +44,7 @@ const exhibits=cats.map(({row:x,ref:source})=>{
  if(!scopes.length){
   let [family,subtype,use]=(selected[id]??"//").split("/"), status="BOUNDARY_REVIEW", why="", tags="", key="reviewed-scope";
   if(group==="r0"){
-    why=part.reason; tags=Object.entries(part.facets).map(([k,v])=>k+"="+v).join("; "); 
+    why=part.reason; tags=Object.entries(part.facets).map(([k,v])=>k+"="+v).join("; ");
     if(["button"].includes(part.family)&&id!==10){status="MAPPED_CANDIDATE";family=part.family;subtype=part.subtype;use="basic:button";}else status="WORKFLOW_ONLY";
   } else if(group==="f" || group==="s"){
     why=group==="f"?part.decision_basis:`${part.subtype_candidate}：${part.operation_evidence}。教材で確認した操作と候補の対応。`;
