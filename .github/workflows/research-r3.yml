@@ -27,16 +27,30 @@ jobs:
         with:
           node-version: '22'
       - name: Record checkout identity
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          head=$(git rev-parse --verify HEAD)
+          tree=$(git rev-parse --verify 'HEAD^{tree}')
+          if [[ "$head" != "$EXPECTED_HEAD" ]]; then
+            printf 'Unexpected checkout: expected %s, got %s\n' "$EXPECTED_HEAD" "$head" >&2
+            exit 1
+          fi
           mkdir -p "$R3_EVIDENCE"
+          identity=$(mktemp "$R3_EVIDENCE/identity.XXXXXX")
+          trap 'rm -f "$identity"' EXIT
           {
-            git rev-parse HEAD
-            git rev-parse 'HEAD^{tree}'
+            printf '%s\n' "$head" "$tree"
             git status --porcelain
             printf '%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
             cat /etc/os-release
             node --version
-          } | tee "$R3_EVIDENCE/identity.txt"
+          } > "$identity"
+          mv "$identity" "$R3_EVIDENCE/identity.txt"
+          cat "$R3_EVIDENCE/identity.txt"
       - run: npm ci --ignore-scripts --no-audit --no-fund --prefix apps/v11
       - run: |
           set -o pipefail
@@ -44,7 +58,6 @@ jobs:
         shell: bash
       - run: |
           set -o pipefail
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           node scripts/research/r3/browser.cjs | tee "$R3_EVIDENCE/browser.log"
         shell: bash
       - uses: actions/upload-artifact@v4
