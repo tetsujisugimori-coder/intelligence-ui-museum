@@ -1,0 +1,54 @@
+name: Research R3 mock interaction
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'docs/research/r3/**'
+      - 'scripts/research/r3/**'
+      - '.github/workflows/research-r3.yml'
+permissions:
+  contents: read
+jobs:
+  r3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_MODULE: ${{ github.workspace }}/apps/v11/node_modules/playwright
+      R3_EVIDENCE: ${{ runner.temp }}/r3-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record checkout identity
+        run: |
+          mkdir -p "$R3_EVIDENCE"
+          {
+            git rev-parse HEAD
+            git rev-parse 'HEAD^{tree}'
+            git status --porcelain
+            printf '%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            cat /etc/os-release
+            node --version
+          } | tee "$R3_EVIDENCE/identity.txt"
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix apps/v11
+      - run: |
+          set -o pipefail
+          node --test docs/research/r3/contract.test.mjs | tee "$R3_EVIDENCE/contracts.log"
+        shell: bash
+      - run: |
+          set -o pipefail
+          node scripts/research/r3/browser.cjs | tee "$R3_EVIDENCE/browser.log"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-r3-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/r3-evidence
+          if-no-files-found: error

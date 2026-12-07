@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>R3 模擬AI利用実験室</title><link rel="stylesheet" href="./room.css"><script type="module" src="./room.mjs"></script>
+<main><header><p class="tag">研究展示 / R3 v1 / Stage 3 HOLD</p><h1>模擬AI利用実験室</h1><p>架空の旅行予算を使って、UIの選択から再評価までを観察します。実AI・外部送信・保存はありません。「確定」はこのページ内だけです。</p></header>
+<section aria-labelledby="case-label"><h2 id="case-label">1. 固定対照</h2><label for="case">実験ケース</label> <select id="case"></select>
+<div id="variant-wrap" hidden><label for="variant">停止条件</label> <select id="variant"><option value="normal">根拠不足</option><option value="missing">値欠落</option><option value="type">予算の型違い</option><option value="unit">候補の単位違い</option></select></div><p id="goal"></p></section>
+<section aria-labelledby="action"><h2 id="action">2. 表示と操作</h2><p id="selection"></p><p id="prices"></p><p id="eligible"></p><div id="comparison" hidden><h3>費用比較（既知の候補のみ）</h3><ul id="bars"></ul></div>
+<div id="controls"><label for="budget">予算上限（円）</label> <input id="budget" type="number" inputmode="numeric" min="0" max="1000000" step="1"><div class="buttons"><button id="preview">プレビュー</button><button id="confirm">明示確定</button><button id="cancel">取消</button></div></div>
+<p id="status" role="status"></p><pre id="previewText"></pre><div id="faults" hidden><h3>明示的な故障対照（受理後）</h3><div class="buttons"><button data-fault="duplicate">同じID</button><button data-fault="stale">古い版</button><button data-fault="field">表示専用欄</button></div></div>
+</section><section aria-labelledby="trace"><h2 id="trace">3. 判断・状態・イベント</h2><p>依頼 → 選択 → 検証 → 編集 → プレビュー → 確定／取消 → 再評価</p>
+<h3>判断記録</h3><ul id="choices"></ul><p id="next"></p><details><summary>初期・下書き・プレビュー・送信・受理・再評価</summary><pre id="states"></pre></details>
+<details><summary>イベントタイムライン</summary><ol id="log"></ol></details><button id="download">実験記録JSONを保存</button></section>
+<section><h2>再利用した研究</h2><ul><li><a href="../r2a/">R2-A 部品定義</a>・<a href="../r2b/">R2-B 構成参照</a>・<a href="../r2c/">R2-C 共起参照</a>（参考。選択の根拠には代用しない）</li><li><a href="../r2d/">R2-D 選択規則</a>・<a href="../r2e/">R2-E 受領・取消</a>を実コードで再利用。R2-Fの参加者採点は別研究。</li></ul></section>
+</main></html>
