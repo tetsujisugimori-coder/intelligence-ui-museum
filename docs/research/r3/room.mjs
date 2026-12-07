@@ -16,8 +16,10 @@ function paint(sync=false) {
  text('eligible',v.stop?'':v.eligible.length?`予算内：${v.eligible.join('、')}。Cは不明のため判定外。`:'予算内の確定候補なし。Cは不明のため判定外。');
  $('comparison').hidden=!!v.stop||current.selected!=='composite';
  $('bars').replaceChildren(...v.candidates.filter(c=>c.amount!==null).map(c=>{
-   const li=document.createElement('li'),meter=document.createElement('meter');meter.max=70000;meter.value=c.amount;meter.setAttribute('aria-label',`プラン${c.id} ${money(c.amount)}`);
-   li.append(`${c.id} ${money(c.amount)} `,meter);return li;
+   const state=v.budgetValid?(v.eligible.includes(c.id)?'予算内':'予算超過'):'予算未確定';
+   const caption=`${c.id} ${money(c.amount)}（${state}）`;
+   const li=document.createElement('li'),meter=document.createElement('meter');meter.max=70000;meter.value=c.amount;meter.setAttribute('aria-label',`プラン${caption}`);
+   li.append(caption+' ',meter);return li;
  }));
  $('controls').hidden=!!v.stop||!current.selected||current.selected==='text';
  $('faults').hidden=v.experimentId!=='P06'||v.sent.length!==1;

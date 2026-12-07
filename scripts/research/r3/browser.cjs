@@ -33,7 +33,19 @@ async function drive(browser,base,condition) {
   await pick('P02'); await l('case').focus();await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'budget');
   await input(50000);await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'preview');await page.keyboard.press('Enter');assert.equal((await v()).sent.length,0);
   await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'confirm');await page.keyboard.press('Space');assert.equal((await v()).accepted.revision,1);assert.match(await t('next'),/標準案/);
-  await pick('P03');await input(49999);await click('preview');assert.equal((await v()).reevaluated,null);assert.deepEqual((await v()).eligible,['A']);await click('confirm');assert.equal((await v()).reevaluated.selected,'text');assert.equal(await page.evaluate(()=>document.activeElement.id),'selection');await fit();
+  await pick('P03');
+  const bars=l('bars').locator('li');
+  assert.deepEqual(await bars.allTextContents(),['A 48,000円（予算内） ','B 60,000円（予算内） ']);
+  await input(49999);
+  assert.deepEqual(await bars.allTextContents(),['A 48,000円（予算内） ','B 60,000円（予算超過） ']);
+  assert.equal(await bars.nth(1).locator('meter').getAttribute('aria-label'),'プランB 60,000円（予算超過）');
+  await input(0);
+  assert.deepEqual(await bars.allTextContents(),['A 48,000円（予算超過） ','B 60,000円（予算超過） ']);
+  await input('');
+  assert.deepEqual(await bars.allTextContents(),['A 48,000円（予算未確定） ','B 60,000円（予算未確定） ']);
+  await click('cancel');
+  assert.deepEqual(await bars.allTextContents(),['A 48,000円（予算内） ','B 60,000円（予算内） ']);
+  await input(49999);await click('preview');assert.equal((await v()).reevaluated,null);assert.deepEqual((await v()).eligible,['A']);await click('confirm');assert.equal((await v()).reevaluated.selected,'text');assert.equal(await page.evaluate(()=>document.activeElement.id),'selection');await fit();
   await pick('P04');await input(0);assert.deepEqual((await v()).eligible,[]);await click('preview');await input(100);await click('confirm');assert.match(await t('status'),/STALE_PREVIEW/);await click('cancel');assert.equal(await l('budget').inputValue(),'70000');assert.equal((await v()).sent.length,0);
   await pick('P05');for(const [mode,code] of [['normal','MISSING_EVIDENCE'],['missing','MISSING_FIELD'],['type','INVALID_TYPE'],['unit','INVALID_PRICE_OR_UNIT']]){await l('variant').selectOption(mode);assert.match(await t('selection'),new RegExp(code));assert.equal(await l('budget').isVisible(),false);await fit();}
   await pick('P06');await input(48000);await click('preview');await click('confirm');for(const [mode,code] of [['duplicate','DUPLICATE_EVENT'],['stale','STALE_REVISION'],['field','FIELD_NOT_ALLOWED']]){await page.locator(`[data-fault="${mode}"]`).click();assert.match(await t('status'),new RegExp(code));assert.equal((await v()).sent.length,1);}

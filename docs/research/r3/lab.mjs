@@ -80,7 +80,7 @@ export function view(m) {
  const budget=m.session.draft?.budget;
  const valid = Number.isInteger(budget)&&budget>=0 && budget<=1_000_000;
  const eligible=m.block||!valid?[]:m.prices.filter(p=>p.amount!==null&&p.amount<=budget).map(p=>p.id);
- return clone({experimentId:m.id,variant:m.variant,rules:m.rules,stop:m.block,candidates:m.prices,eligible,budget,
+ return clone({experimentId:m.id,variant:m.variant,rules:m.rules,stop:m.block,candidates:m.prices,eligible,budget,budgetValid:valid,
   initial:m.initial,decision:m.initialDecision,local:m.session.draft,preview:m.session.preview,
   sent:m.session.sent,accepted:m.accepted,reevaluated:m.next,log:m.log});
 }
