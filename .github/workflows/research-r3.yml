@@ -44,6 +44,7 @@ jobs:
         shell: bash
       - run: |
           set -o pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           node scripts/research/r3/browser.cjs | tee "$R3_EVIDENCE/browser.log"
         shell: bash
       - uses: actions/upload-artifact@v4

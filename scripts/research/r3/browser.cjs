@@ -60,10 +60,11 @@ async function main(){
  await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
  const git=(arg)=>execFileSync('git',['rev-parse',arg],{encoding:'utf8'}).trim();
+ const head=git('HEAD'),tree=git('HEAD^{tree}');
  for(const engine of process.env.LOCAL_ENGINE?[process.env.LOCAL_ENGINE]:['chromium','webkit']){
    const executablePath=process.env[engine.toUpperCase()+'_EXECUTABLE'];
    const browser=await pw[engine].launch(executablePath?{executablePath}:{});
-   const record={head:git('HEAD'),tree:git('HEAD^{tree}'),node:process.version,engine,version:browser.version(),platform:process.platform,results:[]};
+   const record={head,tree,node:process.version,engine,version:browser.version(),platform:process.platform,results:[]};
    try{const exe=executablePath||pw[engine].executablePath();record.launcherSha256=createHash('sha256').update(await fs.readFile(exe)).digest('hex');}catch(e){record.launcherError=e.code;}
    try{for(const condition of matrix){record.results.push(await drive(browser,base,condition));console.log('PASS',engine,...condition);}
     if(outputs) for(const width of [375,1280]){

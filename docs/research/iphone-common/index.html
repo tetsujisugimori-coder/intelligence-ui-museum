@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone実機試験ポータル</title>
+<style>
+:root{color-scheme:light dark;font:100%/1.65 system-ui}
+body{max-width:54rem;margin:auto;padding:1rem;overflow-wrap:anywhere}
+fieldset{margin-block:1rem;min-width:0}
+label{display:block;margin-block:.4rem}
+input,select,textarea,button{font:inherit;max-width:100%;box-sizing:border-box}
+button{min-height:2.75rem}
+:focus-visible{outline:3px solid Highlight;outline-offset:3px}
+</style>
+</head><body>
+<h1>iPhone実機試験ポータル</h1>
+<p id="version" role="status">配信版を確認中</p>
+<p id="secure"></p>
+<p>端末の機種と設定を入力し、実際に操作して結果を記録します。入力はこの画面内で扱い、試験票をJSONで保存できます。</p>
+<form id="sheet">
+<label>機種・iOS・Safariの確認内容 <input id="device" maxlength="160"></label>
+<label>向き・文字サイズ・ページ拡大率・VoiceOver設定 <input id="settings" maxlength="240"></label>
+<div id="checks"></div>
+<button id="download" disabled>試験票をダウンロード</button>
+<p id="status" role="status"></p>
+</form>
+<script src="./portal.js" type="module"></script>
+</body></html>
