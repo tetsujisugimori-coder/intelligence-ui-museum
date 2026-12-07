@@ -29,5 +29,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci --ignore-scripts --no-audit --no-fund --prefix apps/v11
-      - run: node --test docs/research/r2d/contract.test.mjs
+      - run: node --test docs/research/r2d/*.test.mjs
       - run: node scripts/research/r2d/browser.cjs
