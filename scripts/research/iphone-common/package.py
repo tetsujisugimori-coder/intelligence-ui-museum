@@ -1,18 +1,42 @@
 """Prepare an immutable-layout local copy for the iPhone portal."""
 import argparse
 import hashlib
+from html.parser import HTMLParser
 import io
 import json
 from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[3]
 PATHS = ["docs/research/" + name for name in ("iphone-common", "r1", "r2a", "r2b", "r2c", "r2d", "r2e")]
+EXHIBIT_INDEX = Path("apps/v11/index.html")
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args])
+
+class ExhibitAssets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.files = {EXHIBIT_INDEX.as_posix()}
+
+    def handle_starttag(self, tag, attributes):
+        attributes = dict(attributes)
+        if tag == "script":
+            source = attributes.get("src")
+        elif tag == "link" and attributes.get("rel") == "stylesheet":
+            source = attributes.get("href")
+        else:
+            return
+        if not source:
+            return
+        url = urlsplit(source)
+        filename = Path(url.path)
+        if url.scheme or url.netloc or filename.name != url.path or filename.suffix not in {".js", ".css"}:
+            raise ValueError(f"Unexpected exhibit asset: {source}")
+        self.files.add((EXHIBIT_INDEX.parent / filename).as_posix())
 
 def main():
     parser = argparse.ArgumentParser()
@@ -24,7 +48,9 @@ def main():
         parser.error("The output directory already exists")
     head = git("rev-parse", "--verify", "--end-of-options", args.ref + "^{commit}").decode().strip()
     tree = git("rev-parse", head + "^{tree}").decode().strip()
-    archive = git("archive", head, "--", *PATHS)
+    exhibit = ExhibitAssets()
+    exhibit.feed(git("show", head + ":" + EXHIBIT_INDEX.as_posix()).decode("utf-8"))
+    archive = git("archive", head, "--", *PATHS, *sorted(exhibit.files))
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         stage = Path(temporary) / "deliver"
         stage.mkdir()
