@@ -34,7 +34,6 @@ async function drive(browser,base,condition) {
   await input(50000);await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'preview');await page.keyboard.press('Enter');assert.equal((await v()).sent.length,0);
   await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'confirm');await page.keyboard.press('Space');assert.equal((await v()).accepted.revision,1);assert.match(await t('next'),/標準案/);
   await pick('P03');await input(49999);await click('preview');assert.equal((await v()).reevaluated,null);assert.deepEqual((await v()).eligible,['A']);await click('confirm');assert.equal((await v()).reevaluated.selected,'text');assert.equal(await page.evaluate(()=>document.activeElement.id),'selection');await fit();
-  if(outputs&&width!==320&&scale===1&&theme==='light')await page.screenshot({path:path.join(outputs,`r3-${browser.browserType().name()}-${width}.png`),fullPage:true,caret:'initial'});
   await pick('P04');await input(0);assert.deepEqual((await v()).eligible,[]);await click('preview');await input(100);await click('confirm');assert.match(await t('status'),/STALE_PREVIEW/);await click('cancel');assert.equal(await l('budget').inputValue(),'70000');assert.equal((await v()).sent.length,0);
   await pick('P05');for(const [mode,code] of [['normal','MISSING_EVIDENCE'],['missing','MISSING_FIELD'],['type','INVALID_TYPE'],['unit','INVALID_PRICE_OR_UNIT']]){await l('variant').selectOption(mode);assert.match(await t('selection'),new RegExp(code));assert.equal(await l('budget').isVisible(),false);await fit();}
   await pick('P06');await input(48000);await click('preview');await click('confirm');for(const [mode,code] of [['duplicate','DUPLICATE_EVENT'],['stale','STALE_REVISION'],['field','FIELD_NOT_ALLOWED']]){await page.locator(`[data-fault="${mode}"]`).click();assert.match(await t('status'),new RegExp(code));assert.equal((await v()).sent.length,1);}
@@ -54,7 +53,24 @@ async function main(){
    const browser=await pw[engine].launch(executablePath?{executablePath}:{});
    const record={head:git('HEAD'),tree:git('HEAD^{tree}'),node:process.version,engine,version:browser.version(),platform:process.platform,results:[]};
    try{const exe=executablePath||pw[engine].executablePath();record.launcherSha256=createHash('sha256').update(await fs.readFile(exe)).digest('hex');}catch(e){record.launcherError=e.code;}
-   try{for(const condition of matrix){record.results.push(await drive(browser,base,condition));console.log('PASS',engine,...condition);}}
+   try{for(const condition of matrix){record.results.push(await drive(browser,base,condition));console.log('PASS',engine,...condition);}
+    if(outputs) for(const width of [375,1280]){
+      const page=await browser.newPage({viewport:{width,height:920}});
+      const captureDiagnostics=[];
+      page.on('console',m=>{if(m.type()==='error')captureDiagnostics.push(m.text());});
+      try {
+        await page.goto(base+'/r3/');
+        await page.selectOption('#case','P03');
+        await page.fill('#budget','49999');
+        await page.click('#preview');
+        await page.locator('details').first().evaluate(el=>el.open=true);
+        await page.screenshot({path:path.join(outputs,`r3-${engine}-${width}.png`),fullPage:true,caret:'initial'});
+      } finally {
+        record.captureDiagnostics??={};record.captureDiagnostics[width]=captureDiagnostics;
+        await page.close();
+      }
+    }
+   }
    catch(e){record.failure=e.stack;throw e;}
    finally{await browser.close();if(outputs)await fs.writeFile(path.join(outputs,engine+'.json'),JSON.stringify(record,null,2)+'\n');}
  }
