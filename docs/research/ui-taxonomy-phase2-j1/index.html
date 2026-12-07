@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>新分類研究図鑑｜第2期</title>
+<style>
+:root{color-scheme:light dark;font:100%/1.6 system-ui,sans-serif;--border:#78838d;--accent:#184d6b}
+*{box-sizing:border-box} body{max-width:75rem;margin:auto;padding:clamp(.75rem,3vw,2rem)}
+h1{line-height:1.2} .tag{display:inline-block;border:1px solid var(--border);border-radius:.5rem;padding:.15rem .5rem;font-weight:bold}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem}
+label{display:block;font-weight:600} input,select{font:inherit;width:100%;max-width:100%;margin-top:.15rem;min-height:2.75rem}
+article{border-block-start:1px solid var(--border);padding:.8rem 0;overflow-wrap:anywhere}
+h2,h3,p,ul{margin:.5rem 0} details{padding:.3rem 0}summary{cursor:pointer;font-weight:600;padding-block:.35rem}
+a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid #c67600;outline-offset:3px}
+</style>
+<header><p class="tag">研究案・未採用</p><h1>新分類研究図鑑</h1><p>171展示の旧分類と、ひとつ以上の観察範囲への研究対応を比較します。候補を既存R1の観測辺や製品仕様に読み替えません。</p></header>
+<main><label>対応表のJSON（crosswalk.json）<input id="file" type="file" accept=".json,application/json"></label>
+<p>この画面はファイルを端末内で読みます。読み込み時の外部送信はありません。根拠リンクを選ぶとGitHubを開きます。</p>
+<div class="filters">
+<label>名称・別名・展示IDから検索<input id="find" type="search" disabled></label>
+<label>旧分類<select id="legacy" disabled><option value="">すべて</option></select></label>
+<label>候補ファミリー<select id="family" disabled><option value="">すべて</option></select></label>
+<label>対応の状態<select id="status" disabled><option value="">すべて</option></select></label>
+</div>
+<p id="summary" aria-live="polite">対応表のファイルを選んでください。</p>
+<section id="results" aria-label="展示一覧"></section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const make=(tag,val)=>{const n=document.createElement(tag);if(val!==undefined)n.textContent=val;return n;};
+const states={MAPPED_CANDIDATE:"対応候補",ADDITIONAL_CANDIDATE:"追加候補",VARIANT_ONLY:"変種のみ",WORKFLOW_ONLY:"複合構成のみ",BOUNDARY_REVIEW:"契約境界を研究中",UNKNOWN:"実製品の対応保留"};
+const releaseDigest="b859dfa1dd085b53ea39b73d69aa55fe8402e57ba3c9eea41c2a57499284d002";
+let data, loadSequence=0;
+const key=s=>String(s??"").normalize("NFKC").toLowerCase().trim();
+function render(){
+ const q=key($("find").value),old=$("legacy").value,fam=$("family").value,cond=$("status").value;
+ const exactAlias=data.aliases[q];
+ const hits=data.exhibits.flatMap(x=>{
+  if(old&&x.legacyCategory!==old)return [];
+  const globalMatch=!q||[x.name,x.id,"#"+x.id,x.legacyCategory].some(v=>key(v).includes(q));
+  const scopes=x.scopes.filter(s=>{
+   const id=s.candidateFamilyId+"/"+s.candidateSubtypeId;
+   return (!fam||s.candidateFamilyId===fam)&&(!cond||s.mappingStatus===cond)&&(globalMatch||id===exactAlias||[id,s.annotations,s.reason].some(v=>key(v).includes(q)));
+  });
+  return scopes.length?[{x,scopes}]:[];
+ });
+ $("summary").textContent=hits.length+" / 171展示、該当する対応 "+hits.reduce((n,h)=>n+h.scopes.length,0)+" 行。";
+ $("results").replaceChildren(...hits.map(({x,scopes})=>{
+  const item=make("article");
+  item.append(make("h2","#"+x.id+" "+x.name),make("p","旧分類："+x.legacyCategory+"｜"+x.purpose));
+  const wrap=make("details");wrap.append(make("summary","研究対応と根拠（"+scopes.length+"行）"));
+  for(const s of scopes){
+   wrap.append(make("h3",(states[s.mappingStatus]??s.mappingStatus)+(s.candidateFamilyId?"："+s.candidateFamilyId+" / "+s.candidateSubtypeId:"")),make("p",s.reason),make("p",s.annotations));
+   const list=make("ul");
+   for(const [url,label] of [[s.evidenceRef,"分類研究の根拠"],[x.source.url,"固定R1の元行"]]){
+    if(!/^https:\/\/github\.com\/tetsujisugimori-coder\/intelligence-ui-museum\//.test(url))continue;
+    const li=make("li"),link=make("a",label);link.href=url;li.append(link);list.append(li);
+   }
+   wrap.append(list);
+  }
+  const axes=make("details");axes.append(make("summary","観測・用途・データ・状態・アクセシビリティ"),make("p","観測された部品："+x.catalog.observedUses.join("、")),make("p","構成："+(x.catalog.composition.join("、")||"R1の構成タグなし")),make("p","用途："+x.catalog.usage.join("、")),make("p","イベント："+(x.catalog.events.value??x.catalog.events.status)),make("p","状態："+(x.catalog.state.value??x.catalog.state.status)),make("p","入力："+(x.catalog.io.input.value??x.catalog.io.input.status)),make("p","出力："+(x.catalog.io.output.value??x.catalog.io.output.status)),make("p","アクセシビリティ："+x.catalog.accessibility.status+" / "+x.catalog.accessibility.runtime),make("p","Visualize："+(x.catalog.visualize.catalogTags.join("、")||"R1の可視化タグなし")),make("p","AI選択・実製品適合：未確認。教材の候補説明はJSONに収録。"));item.append(wrap,axes);
+  return item;
+ }));
+}
+$("file").addEventListener("change",async ()=>{
+ const sequence=++loadSequence;
+ data=undefined;
+ for(const id of ["find","legacy","family","status"])$(id).disabled=true;
+ $("results").replaceChildren();
+ $("summary").textContent="固定版の対応表を確認しています。";
+ try{
+  const file=$("file").files[0];if(!file||file.size>2000000)throw Error("SIZE");
+  const bytes=await file.arrayBuffer();
+  const digest=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256",bytes)),byte=>byte.toString(16).padStart(2,"0")).join("");
+  if(sequence!==loadSequence)return;
+  if(digest!==releaseDigest)throw Error("DIGEST");
+  const candidate=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  if(candidate.schemaVersion!=="j1"||candidate.adopted!==false||candidate.exhibits?.length!==171)throw Error("SCHEMA");
+  data=candidate;
+  const options={legacy:[...new Set(data.exhibits.map(x=>x.legacyCategory))].sort().map(x=>[x,x]),family:[...new Set(Object.values(data.definitions).map(x=>x.family))].sort().map(x=>[x,x]),status:Object.entries(states)};
+  for(const [id,vals] of Object.entries(options)){
+   const select=$(id);select.replaceChildren(new Option("すべて",""),...vals.map(([k,v])=>new Option(v,k)));select.disabled=false;
+  }
+  $("find").disabled=false;render();
+ }catch{
+  if(sequence===loadSequence)$("summary").textContent="固定版の対応表を読み込めませんでした。同じフォルダの crosswalk.json と、Web Crypto が使える環境を確認してください。";
+ }
+});
+for(const id of ["find","legacy","family","status"])$(id).addEventListener("input",()=>{if(data)render();});
+</script>
+</html>
