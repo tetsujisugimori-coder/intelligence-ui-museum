@@ -17,7 +17,7 @@ jobs:
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
       PLAYWRIGHT_MODULE: ${{ github.workspace }}/apps/v11/node_modules/playwright
-      R3_EVIDENCE: ${{ runner.temp }}/r3-evidence
+      R3_EVIDENCE: .work/r3-evidence
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,5 +50,5 @@ jobs:
         if: always()
         with:
           name: research-r3-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/r3-evidence
+          path: .work/r3-evidence
           if-no-files-found: error
