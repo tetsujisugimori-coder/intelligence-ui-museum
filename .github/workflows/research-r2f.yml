@@ -1,0 +1,33 @@
+name: Research R2-F response formats
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'docs/research/r2f/**'
+      - 'scripts/research/r2f/**'
+      - '.github/workflows/research-r2f.yml'
+permissions:
+  contents: read
+jobs:
+  r2f:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_MODULE: ${{ github.workspace }}/apps/v11/node_modules/playwright
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix apps/v11
+      - run: node --test docs/research/r2f/contract.test.mjs
+      - run: node scripts/research/r2f/browser.cjs
