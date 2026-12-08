@@ -1,0 +1,10 @@
+main { max-width: 58rem; margin: auto; padding: clamp(.75rem, 4vw, 2rem); }
+section { margin-block: 1rem; }
+.actions, form { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+label { display: block; margin-block: .5rem; }
+select, input, button { max-width: 100%; font: inherit; }
+input[type=number] { width: 10ch; }
+.bar { width: var(--width); min-width: 1.5rem; border: 2px solid currentColor; padding-inline: .2rem; margin-block: .25rem; }
+.bar.within { background: #275e66; color: white; }
+pre, li { overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; }
