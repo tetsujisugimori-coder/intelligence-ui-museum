@@ -52,7 +52,15 @@ async function drive(browser, base, [width, theme, scale], captures) {
     if (id) await l(id).screenshot({path: file, animations: 'disabled'});
     else await page.screenshot({path: file, fullPage: width === 375, animations: 'disabled'});
   };
-  const fit = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+  const fit = async () => {
+    const dimensions = await page.evaluate(() => ({
+      viewport: innerWidth,
+      document: document.documentElement.scrollWidth,
+      overflowingPanels: [...document.querySelectorAll('.panel')].filter(panel => panel.scrollWidth > panel.clientWidth + 1)
+        .map(panel => ({id: panel.id || panel.className, client: panel.clientWidth, scroll: panel.scrollWidth})),
+    }));
+    assert.ok(dimensions.document <= dimensions.viewport + 1, 'Horizontal overflow: ' + JSON.stringify(dimensions));
+  };
   try {
     await page.goto(base + '/r4/');
     await l('node-list').locator('li').first().waitFor();
