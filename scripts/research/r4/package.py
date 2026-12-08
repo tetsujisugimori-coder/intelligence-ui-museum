@@ -125,9 +125,9 @@ def update_portal(site, main, draft):
     tests = BASE_TESTS + ([DRAFT_TEST] if draft else [])
     source = (portal_dir / "portal.js").read_text(encoding="utf-8")
     source = source.replace("const secure =", "tests.push(..." + json.dumps(tests, ensure_ascii=False) + ");\nconst secure =")
-    source = source.replace("if(id==='IP-04' && !secure)", "if(['IP-04','IP-08','IP-09'].includes(id) && !secure)")
+    source = source.replace("if(id==='IP-04' && !secure)", "if(['IP-04','IP-08','IP-09','IP-13'].includes(id) && !secure)")
     source = source.replace("IP-04は環境BLOCKED。信頼済みのLAN HTTPSで再確認してください。",
-                            "IP-04・08・09は環境BLOCKED。IP-13ではR1閲覧のみ。信頼済みLAN HTTPSで再確認してください。")
+                            "IP-04・08・09・13は環境BLOCKED。R1原票の照合にもWeb Cryptoが必要です。信頼済みLAN HTTPSで再確認してください。")
     source = source.replace("  build=candidate;", """  build=candidate;
   if (candidate.draft) {
     const p = document.createElement('p');
