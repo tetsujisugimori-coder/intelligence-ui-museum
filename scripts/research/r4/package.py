@@ -120,12 +120,17 @@ def draft_files(draft, dest, nested):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(file.read_bytes())
 
-def update_portal(site, main, draft):
+def update_portal(site, main, draft, has_switch):
     portal_dir = site / "docs/research/iphone-common"
-    tests = BASE_TESTS + ([DRAFT_TEST] if draft else [])
+    tests = list(BASE_TESTS)
+    if not has_switch:
+        tests[-1] = ["IP-13", "R1/J1切替図鑑を含むmainの固定配信を待機"]
+    tests += [DRAFT_TEST] if draft else []
     source = (portal_dir / "portal.js").read_text(encoding="utf-8")
     source = source.replace("const secure =", "tests.push(..." + json.dumps(tests, ensure_ascii=False) + ");\nconst secure =")
-    source = source.replace("if(id==='IP-04' && !secure)", "if(['IP-04','IP-08','IP-09','IP-13'].includes(id) && !secure)")
+    switch = "true" if has_switch else "false"
+    source = source.replace("if(id==='IP-04' && !secure)",
+                            "if((id==='IP-13' && !" + switch + ") || (['IP-04','IP-08','IP-09','IP-13'].includes(id) && !secure))")
     source = source.replace("IP-04は環境BLOCKED。信頼済みのLAN HTTPSで再確認してください。",
                             "IP-04・08・09・13は環境BLOCKED。R1原票の照合にもWeb Cryptoが必要です。信頼済みLAN HTTPSで再確認してください。")
     source = source.replace("  build=candidate;", """  build=candidate;
@@ -145,16 +150,21 @@ def package(output, main, draft):
     with tempfile.TemporaryDirectory() as scratch:
         folder = Path(scratch)
         site = folder / "site"
+        has_switch = False
         if main:
             exhibit = portal.ExhibitAssets()
             exhibit.feed(portal.git("show", main["head"] + ":" + portal.EXHIBIT_INDEX.as_posix()).decode("utf-8"))
             paths = portal.PATHS + sorted(exhibit.files) + ["docs/research/" + name for name in
-                ("r2f", "r3", "r3-phase2", "ui-taxonomy-switch", "ui-taxonomy-phase2-j1")]
+                ("r2f", "r3", "r3-phase2", "ui-taxonomy-phase2-j1")]
+            switch_path = "docs/research/ui-taxonomy-switch"
+            has_switch = bool(portal.git("ls-tree", "--name-only", main["head"], "--", switch_path).strip())
+            if has_switch:
+                paths.append(switch_path)
             extract(main["head"], site, paths)
         if draft:
             draft_files(draft, site, nested=bool(main))
         if main:
-            update_portal(site, main, draft)
+            update_portal(site, main, draft, has_switch)
         (folder / "serve.py").write_text(SERVE, encoding="utf-8")
         (folder / "verify.py").write_text(VERIFY, encoding="utf-8")
         (folder / "start.cmd").write_bytes(START.replace("\n", "\r\n").encode("ascii"))
