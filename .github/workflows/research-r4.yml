@@ -1,0 +1,64 @@
+name: Research R4 composition studio
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'docs/research/r4/**'
+      - 'scripts/research/r4/**'
+      - '.github/workflows/research-r4.yml'
+permissions:
+  contents: read
+jobs:
+  r4:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_MODULE: ${{ github.workspace }}/apps/v11/node_modules/playwright
+      R4_EVIDENCE: .work/r4-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record checkout identity
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash scripts/research/r4/identity.sh
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix apps/v11
+      - name: Contracts, checkout controls and research regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s scripts/research/r1 -p 'test_*.py' 2>&1 | tee "$R4_EVIDENCE/r1.log"
+          node --test scripts/research/r4/identity.test.cjs scripts/research/r2a/contract.test.cjs scripts/research/r2b/contract.test.mjs docs/research/r[23][a-f]/*.test.mjs docs/research/r3*/*.test.mjs docs/research/r4/contract.test.mjs | tee "$R4_EVIDENCE/contracts.log"
+      - name: Browser controls
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/research/r4/browser.cjs | tee "$R4_EVIDENCE/browser.log"
+      - name: Evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$R4_EVIDENCE"
+          find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 --no-run-if-empty sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-r4-${{ github.event.pull_request.head.sha }}
+          path: .work/r4-evidence
+          if-no-files-found: error
