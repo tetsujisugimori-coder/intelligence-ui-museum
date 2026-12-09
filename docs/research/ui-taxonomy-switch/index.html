@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新旧分類切替図鑑</title><link rel="stylesheet" href="style.css"><script type="module" src="page.mjs"></script></head>
+<body><main>
+<header><h1>新旧分類切替図鑑</h1><p>同じ展示IDを、既存の分類と研究候補から探せます。</p></header>
+<section aria-labelledby="view">
+<h2 id="view">既存R1 v1</h2>
+<div class="controls">
+<label>分類の版 <select id="version" disabled><option value="legacy">既存R1 v1</option><option value="candidate" disabled>J1（未採用）</option></select></label>
+<label>展示名・ID・別名を検索 <input id="query" type="search" autocomplete="off"></label>
+<label>分類フィルター <select id="filter"></select></label>
+</div>
+<p id="source-status" role="status">固定データを照合しています。</p>
+<p id="summary"></p>
+<p id="count" role="status"></p>
+</section>
+<div class="catalog">
+<section aria-labelledby="exhibits"><h2 id="exhibits">展示一覧</h2><label>展示IDと名前 <select id="selection" size="9"></select></label></section>
+<section aria-labelledby="detail-title"><h2 id="detail-title">展示詳細</h2><p id="hidden-reason" role="status" hidden></p>
+<button id="clear-filter" hidden>この版の絞り込みを解除</button>
+<button id="clear-query" hidden>検索語を解除</button><div id="detail"></div></section>
+</div>
+</main></body></html>
