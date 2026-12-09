@@ -4,23 +4,65 @@
 <style>
 :root{color-scheme:light dark;font:100%/1.65 system-ui}
 body{max-width:54rem;margin:auto;padding:1rem;overflow-wrap:anywhere}
-fieldset{margin-block:1rem;min-width:0}
+fieldset{margin-block:1rem;min-inline-size:0}
 label{display:block;margin-block:.4rem}
 input,select,textarea,button{font:inherit;max-width:100%;box-sizing:border-box}
-button{min-height:2.75rem}
+textarea{inline-size:100%;min-block-size:4rem}
+button{min-height:2.75rem;margin-block:.25rem;white-space:normal}
 :focus-visible{outline:3px solid Highlight;outline-offset:3px}
+[hidden]{display:none!important}
+#storage-alert:not(:empty){font-weight:bold}
+#ticket-fields{border:0;padding:0;margin:0}
+#session-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.25rem 1rem}
+#session-fields input{display:block;width:100%}
+#import-summary{white-space:pre-wrap}
 </style>
 </head><body>
 <h1>iPhone実機試験ポータル</h1>
 <p id="version" role="status">配信版を確認中</p>
+<p id="draft-version"></p>
 <p id="secure"></p>
-<p>端末の機種と設定を入力し、実際に操作して結果を記録します。入力はこの画面内で扱い、試験票をJSONで保存できます。</p>
 <form id="sheet">
-<label>機種・iOS・Safariの確認内容 <input id="device" maxlength="160"></label>
-<label>向き・文字サイズ・ページ拡大率・VoiceOver設定 <input id="settings" maxlength="240"></label>
-<div id="checks"></div>
-<button id="download" disabled>試験票をダウンロード</button>
+<fieldset id="ticket-fields" disabled>
+<section aria-labelledby="storage-title">
+<h2 id="storage-title">保存と復元</h2>
+<p id="storage-status" data-state="empty">自動保存の準備中</p>
+<p>最終保存 <time id="save-time">—</time></p>
+<p id="backup-status">現在の入力のJSONバックアップは未作成です。</p>
+<p id="storage-alert" role="alert"></p>
+<p id="storage-notice" role="status"></p>
+<button id="download">試験票をダウンロード</button>
+<label>試験票JSONを選ぶ <input id="import-file" type="file" accept=".json,application/json"></label>
+<button id="reset" type="button">試験票を初期化</button>
+<div id="saved-candidates" hidden>
+<label>保存候補 <select id="saved-candidate"></select></label>
+<button id="open-candidate" type="button">候補を確認</button>
+</div>
 <p id="status" role="status"></p>
+<section id="import-preview" hidden aria-labelledby="import-title">
+<h3 id="import-title" tabindex="-1">復元する試験票を確認</h3>
+<p id="import-warning"></p><pre id="import-summary"></pre>
+<button id="apply-import" type="button">この試験票を復元</button>
+<button id="cancel-import" type="button">戻る</button>
+</section>
+</section>
+<section aria-labelledby="session-title">
+<h2 id="session-title">試験環境</h2>
+<div id="session-fields">
+<label>端末の機種 <input data-ticket id="device" maxlength="160"></label>
+<label>OS <input data-ticket id="os" maxlength="120"></label>
+<label>ブラウザー <input data-ticket id="browser" maxlength="120"></label>
+<label>画面の向き <input data-ticket id="orientation" maxlength="120"></label>
+<label>文字サイズ <input data-ticket id="textSize" maxlength="120"></label>
+<label>ページ拡大率 <input data-ticket id="zoom" maxlength="120"></label>
+<label>VoiceOver設定 <input data-ticket id="voiceOver" maxlength="120"></label>
+<label>試験日時（端末の現地時刻） <input data-ticket id="testedAt" type="datetime-local"></label>
+<label>タイムゾーン <input data-ticket id="timeZone" maxlength="120"></label>
+<label>設定の補足 <input data-ticket id="settings" maxlength="240"></label>
+</div>
+</section>
+<div id="checks"></div>
+</fieldset>
 </form>
 <script src="./portal.js" type="module"></script>
 </body></html>
