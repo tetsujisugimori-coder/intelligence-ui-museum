@@ -1,4 +1,4 @@
-import {encode, initialSession, kinds, perform, plansFor, project, replay, restore} from './model.mjs';
+import {encode, initialSession, kinds, perform, plansFor, project, recordByteLimit, replay, restore} from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const storageKey = 'ium:r4-phase2:v1';
@@ -353,7 +353,9 @@ $('show-json').onclick = () => {
   try {
     fileRevision++;
     $('json-panel').open = true;
-    $('json-input').value = JSON.stringify(JSON.parse(encode(viewSession())), null, 2);
+    const raw = encode(viewSession());
+    const formatted = JSON.stringify(JSON.parse(raw), null, 2);
+    $('json-input').value = new TextEncoder().encode(formatted).length <= recordByteLimit ? formatted : raw;
     $('json-input').focus();
   } catch (error) { notice(error.message, true); }
 };
@@ -373,7 +375,7 @@ $('json-file').onchange = async () => {
   const revision = ++fileRevision;
   if (!file) return;
   try {
-    if (file.size > 1_500_000) throw Error('JSONのサイズが上限を超えています。');
+    if (file.size > recordByteLimit) throw Error('JSONのサイズが上限を超えています。');
     const content = await file.text();
     if (revision !== fileRevision) return;
     $('json-input').value = content;

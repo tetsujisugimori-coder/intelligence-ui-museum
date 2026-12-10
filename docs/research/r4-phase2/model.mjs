@@ -3,7 +3,7 @@ export const version = 'r4-phase2/v1';
 const maxDepth = 5;
 const maxNodes = 24;
 const maxEvents = 180;
-const maxBytes = 1_500_000;
+export const recordByteLimit = 1_500_000;
 
 const fail = message => { throw new RangeError(message); };
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -270,12 +270,12 @@ function equal(a, b) {
 
 export function encode(session) {
   const raw = JSON.stringify(session);
-  if (new TextEncoder().encode(raw).length > maxBytes) fail('記録サイズが上限を超えています。');
+  if (new TextEncoder().encode(raw).length > recordByteLimit) fail('記録サイズが上限を超えています。');
   return raw;
 }
 
 export function restore(raw) {
-  if (typeof raw !== 'string' || raw.length > maxBytes || new TextEncoder().encode(raw).length > maxBytes) {
+  if (typeof raw !== 'string' || raw.length > recordByteLimit || new TextEncoder().encode(raw).length > recordByteLimit) {
     fail('JSONのサイズが上限を超えています。');
   }
   const data = JSON.parse(raw);

@@ -176,6 +176,34 @@ async function exercise(page, base, engine, [width, scheme, font]) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   assert.deepEqual(errors, []);
   assert.deepEqual(outside, []);
+  if (width === 1280 && scheme === 'light') {
+    const {encode, initialSession, perform, recordByteLimit} = await import('./model.mjs');
+    let large = initialSession();
+    for (let i = 0; i < 16; i++) {
+      large = perform(large, {type: 'add', id: 'leaf-' + i, kind: 'decision', parent: null});
+    }
+    for (let i = 0; i < 75; i++) {
+      large = perform(large, {type: 'move', id: 'trip', parent: null, index: i % 2 ? 0 : 16});
+    }
+    const compact = encode(large);
+    assert(Buffer.byteLength(compact) <= recordByteLimit);
+    assert(Buffer.byteLength(JSON.stringify(large, null, 2)) > recordByteLimit);
+    await key('debug-mode');
+    await key('show-json');
+    await by('json-file').setInputFiles({name: 'r4-large-valid.json', mimeType: 'application/json', buffer: Buffer.from(compact)});
+    await page.waitForFunction(() => document.getElementById('live-feedback').textContent.includes('ファイルを表示しました'));
+    await key('import-json');
+    await expectMessage(/復元しました/);
+    await key('show-json');
+    const displayed = await current('json-input');
+    assert.equal(displayed, compact);
+    await key('import-json');
+    await expectMessage(/復元しました/);
+    assert.equal(await by('tree').locator('li[data-node-id]').count(), 24);
+    assert.equal(JSON.parse(displayed).operations.length, 91);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(outside, []);
+  }
   return {width, scheme, font, accepted: downloaded.events.filter(entry => entry.result === 'accepted').length,
     rejected: downloaded.events.filter(entry => entry.result === 'rejected').length,
     outside: outside.length, pageErrors: errors.length};
