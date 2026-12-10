@@ -59,6 +59,7 @@ async function exercise(page, base, engine, [width, scheme, font]) {
   assert.equal(await plan('part-summary', 'B'), '予算内');
   assert.equal(await plan('part-detail-summary', 'B'), '予算内');
   await key('debug-mode');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'debug document width');
   assert.equal(await by('select-inputs').getAttribute('aria-pressed'), 'true');
   const event = by('event-detail');
   assert.equal(await event.locator('[data-event-source]').getAttribute('data-event-source'), 'budget');
@@ -170,6 +171,7 @@ async function exercise(page, base, engine, [width, scheme, font]) {
   await key('end-replay');
   assert.equal(await focus(), 'start-replay');
   assert.equal(await current('input-budget'), '60000');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'debug width after operations');
   await key('normal-mode');
   assert.equal(await by('debug').isVisible(), false);
   assert.equal(await current('input-budget'), '60000');
