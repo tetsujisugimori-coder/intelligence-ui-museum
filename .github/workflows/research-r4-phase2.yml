@@ -1,0 +1,67 @@
+name: Research R4 phase 2
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/research/r4-phase2/**'
+      - '.github/workflows/research-r4-phase2.yml'
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble@sha256:42f02d323c310069b4d54c94bd91a608966a486c3492c48ae0b1cea747ec5ca2
+    env:
+      EVIDENCE: /tmp/ium-r4-phase2-evidence
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record and verify checkout
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          mkdir -p "$EVIDENCE"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git merge-base --is-ancestor "$EXPECTED_BASE" HEAD
+          printf 'head=%s\ntree=%s\nbase=%s\nworkflow=%s\nrun=%s\nattempt=%s\nenvironment=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" "$EXPECTED_BASE" "$GITHUB_WORKFLOW" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$(uname -srm)" | tee "$EVIDENCE/checkout.txt"
+          git diff --exit-code "$EXPECTED_BASE" -- apps docs/research/r1 docs/research/r2a docs/research/r2b docs/research/r2c docs/research/r2d docs/research/r2e docs/research/r2f docs/research/r3 docs/research/r3-phase2 docs/research/ui-taxonomy-switch docs/research/iphone-common
+      - name: Contracts and regression
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test docs/research/r4-phase2/model.test.mjs docs/research/r2{c,d,e,f}/*.test.mjs docs/research/r3/*.test.mjs docs/research/r3-phase2/*.test.mjs scripts/research/r2{a,b}/contract.test.* | tee "$EVIDENCE/contracts.log"
+          python3 scripts/research/r1/test_catalog.py 2>&1 | tee "$EVIDENCE/r1.log"
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix apps/v11
+      - name: Chromium and WebKit
+        shell: bash
+        run: |
+          set -o pipefail
+          export PLAYWRIGHT_MODULE="$GITHUB_WORKSPACE/apps/v11/node_modules/playwright"
+          export R4_PHASE2_EVIDENCE="$EVIDENCE/browser"
+          node docs/research/r4-phase2/browser.cjs 2>&1 | tee "$EVIDENCE/browser.log"
+      - name: Evidence manifest
+        if: always()
+        shell: bash
+        run: |
+          cd "$EVIDENCE"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          test -s SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ium-r4-phase2-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: /tmp/ium-r4-phase2-evidence
+          if-no-files-found: error
+          retention-days: 14
