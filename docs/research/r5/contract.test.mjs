@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compare,formats,startConversation,apply,inspect,faultResults} from './lab.mjs';
+test('four alternatives preserve synthetic facts',()=>{for(const f of formats){const c=compare(f);assert.deepEqual(c.facts,[{id:'A',amount:48000},{id:'B',amount:60000},{id:'C',amount:null}]);assert.equal(c.budget,70000)}});
+test('simple fact uses text in fixed rule',()=>assert.equal(compare('single','fact').selection,'text'));
+test('staged modification updates only after explicit confirm',()=>{const m=startConversation();apply(m,'edit',49999);assert.equal(inspect(m).accepted,null);assert.equal(apply(m,'preview').ok,true);assert.equal(inspect(m).accepted,null);assert.equal(apply(m,'confirm').ok,true);const v=inspect(m);assert.deepEqual(v.eligible,['A']);assert.equal(v.accepted.fields.budget,49999);assert.equal(v.reevaluated.selected,'text')});
+test('fault controls reject and preserve accepted state',()=>{const f=faultResults();assert.deepEqual(f.after,f.before);for(const x of f.results)assert.equal(x.result.ok,false,x.kind)});
