@@ -1,0 +1,38 @@
+name: Research R4 phase 3 model
+on:
+  pull_request:
+    branches: [main, research/r4-phase2-quality-tools]
+    paths:
+      - 'docs/research/r4-phase3/**'
+      - '.github/workflows/research-r4-phase3.yml'
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify fixed checkout and record provenance
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git merge-base --is-ancestor "$EXPECTED_BASE" HEAD
+          printf 'head=%s\ntree=%s\nbase=%s\nrun=%s\nattempt=%s\njob=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^{tree})" "$EXPECTED_BASE" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_JOB"
+          node --version
+      - name: Test synthetic model on fresh working copy
+        run: |
+          set -eu
+          test ! -e .work/r4-phase3-ci
+          mkdir -p .work/r4-phase3-ci
+          cp docs/research/r4-phase3/*.mjs .work/r4-phase3-ci/
+          node --test .work/r4-phase3-ci/model.test.mjs
