@@ -110,8 +110,11 @@
           <button type="button" id="start-replay">再生を開始</button>
           <button type="button" id="back-replay">前の操作</button>
           <button type="button" id="step-replay">次の操作</button>
+          <button type="button" id="auto-replay">自動再生</button>
+          <button type="button" id="pause-replay">自動再生を停止</button>
           <button type="button" id="end-replay">再生を終了</button>
         </div>
+        <label>自動再生の間隔 <select id="replay-speed"><option value="1500">ゆっくり（1.5秒）</option><option value="750" selected>標準（0.75秒）</option><option value="250">速い（0.25秒）</option></select></label>
         <p id="replay-position" class="muted"></p>
         <button type="button" id="reset-session" class="caution">試作UIを初期化</button>
       </section>

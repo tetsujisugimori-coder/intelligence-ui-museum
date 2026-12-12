@@ -21,6 +21,8 @@ let session = initialSession();
 let selected = 'inputs';
 let eventIndex = 0;
 let cursor = null;
+let replayTimer = null;
+let playing = false;
 let fileRevision = 0;
 const viewSession = () => cursor === null ? session : replay(session.operations, cursor);
 const inReplay = () => cursor !== null;
@@ -289,6 +291,8 @@ function render() {
   $('step-replay').disabled = !inReplay() || cursor >= session.operations.length;
   $('back-replay').disabled = !inReplay() || cursor <= 0;
   $('end-replay').disabled = !inReplay();
+  $('auto-replay').disabled = !inReplay() || playing || cursor >= session.operations.length;
+  $('pause-replay').disabled = !playing;
   for (const id of ['add-kind', 'add-parent', 'add-node', 'save-session', 'load-session', 'import-json', 'reset-session',
     'fault-duplicate', 'fault-cycle', 'fault-unknown']) $(id).disabled = inReplay();
 }
@@ -339,6 +343,7 @@ $('remove-node').onclick = () => {
   if (row && confirm(row.label + ' とその配下を削除しますか？')) act({type: 'remove', id: row.id}, row.parent);
 };
 $('event-choice').onchange = () => {
+  stopAutoReplay();
   const selectedEvent = Number($('event-choice').value);
   if (!selectedEvent) return;
   cursor = selectedEvent;
@@ -465,12 +470,47 @@ $('start-replay').onclick = () => {
   $('step-replay').focus();
   notice('初期状態から1件ずつ再生できます。');
 };
+function stopAutoReplay() {
+  playing = false;
+  if (replayTimer !== null) clearTimeout(replayTimer);
+  replayTimer = null;
+}
+function scheduleReplay() {
+  replayTimer = setTimeout(() => {
+    replayTimer = null;
+    if (!playing || !inReplay()) return;
+    cursor++;
+    eventIndex = cursor;
+    if (cursor >= session.operations.length) stopAutoReplay();
+    render();
+    if (playing) scheduleReplay();
+    else notice('自動再生の終点に到達しました。現在の編集状態は保持されています。');
+  }, Number($('replay-speed').value));
+}
+$('auto-replay').onclick = () => {
+  if (!inReplay() || cursor >= session.operations.length || playing) return;
+  playing = true;
+  render();
+  scheduleReplay();
+  $('pause-replay').focus();
+  notice('自動再生中です。現在の編集状態は変更しません。');
+};
+$('pause-replay').onclick = () => {
+  stopAutoReplay(); render();
+  $('auto-replay').focus();
+  notice('自動再生を停止しました。');
+};
+$('replay-speed').onchange = () => {
+  if (playing) { clearTimeout(replayTimer); replayTimer = null; scheduleReplay(); }
+};
 $('back-replay').onclick = () => {
   if (!inReplay() || cursor <= 0) return;
+  stopAutoReplay();
   cursor--; eventIndex = cursor; render();
 };
 $('step-replay').onclick = () => {
   if (!inReplay() || cursor >= session.operations.length) return;
+  stopAutoReplay();
   cursor++;
   eventIndex = cursor;
   render();
@@ -480,6 +520,7 @@ $('step-replay').onclick = () => {
   }
 };
 $('end-replay').onclick = () => {
+  stopAutoReplay();
   cursor = null;
   eventIndex = session.events.length;
   render();
