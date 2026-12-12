@@ -1,0 +1,42 @@
+name: Common test sheet prototype
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'docs/research/common-test-sheet-prototype/**'
+      - '.github/workflows/research-common-test-sheet.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record and verify checkout identity
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          tree=$(git rev-parse 'HEAD^{tree}')
+          test "$head" = "$EXPECTED_HEAD"
+          [[ "$tree" =~ ^[a-f0-9]{40}$ ]]
+          printf 'HEAD=%s\ntree=%s\nrun=%s\nattempt=%s\nworkflow_ref=%s\nworkflow_sha=%s\n' "$head" "$tree" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_WORKFLOW_REF" "$GITHUB_WORKFLOW_SHA"
+          node --version
+          python --version
+      - name: Test synthetic conversions and fault controls
+        run: node docs/research/common-test-sheet-prototype/test.mjs
+      - name: Install the schema validator
+        run: python -m pip install jsonschema==4.26.0
+      - name: Test synthetic JSON Schema controls
+        run: python docs/research/common-test-sheet-prototype/schema-test.py
