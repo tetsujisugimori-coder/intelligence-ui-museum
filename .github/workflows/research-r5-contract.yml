@@ -1,0 +1,37 @@
+name: Research R5 contract
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    paths:
+      - 'docs/research/r5/**'
+      - 'docs/research/r3/**'
+      - 'docs/research/r2d/**'
+      - 'docs/research/r2e/**'
+      - '.github/workflows/research-r5-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify checkout and run isolated contract tests
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          actual=$(git rev-parse HEAD)
+          test "$actual" = "$EXPECTED_HEAD"
+          printf 'HEAD=%s\nTREE=%s\nRUN=%s\nATTEMPT=%s\n' "$actual" "$(git rev-parse 'HEAD^{tree}')" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          node --version
+          mkdir -p .work/r5-contract
+          cp -a docs/research .work/r5-contract/
+          node --test .work/r5-contract/research/r5/contract.test.mjs
