@@ -26,6 +26,7 @@ const server = createServer(async (req,res) => {
     assert.match(await a.locator('#live-feedback').innerText(), /世代 1/);
     await b.click('#save-session');
     assert.match(await b.locator('#live-feedback').innerText(), /上書き|未読込/);
+    b.once('dialog', dialog => dialog.accept());
     await b.click('#load-session');
     assert.equal(await b.locator('#input-budget').inputValue(), '60000');
     await b.locator('#input-budget').fill('70000'); await b.locator('#input-budget').press('Enter');

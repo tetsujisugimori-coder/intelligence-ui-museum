@@ -404,37 +404,50 @@ $('import-json').onclick = () => {
 $('save-session').onclick = async () => {
   try {
     if (!navigator.locks) throw Error('この環境では競合を安全に検出できません。JSONを退避してください。');
-    const raw = encode(session);
-    await navigator.locks.request(storageKey, async () => {
+    const saved = await navigator.locks.request(storageKey, async () => {
       const stored = localStorage.getItem(storageKey);
       const current = stored === null ? null : JSON.parse(stored);
       if (current !== null && (!Number.isSafeInteger(current.generation) || current.generation < 1 || typeof current.payload !== 'string')) throw Error('保存形式が不正です。上書きを拒否しました。');
       if ((current?.generation ?? null) !== loadedRevision) throw Error('別タブの更新、または未読込の保存があります。JSONを退避してから最新版を読み込んでください。');
+      if (current?.generation === Number.MAX_SAFE_INTEGER) throw Error('保存世代が上限です。JSONに退避してください。');
+      const raw = encode(session); // ロック取得後の状態を保存する。
       const next = JSON.stringify({generation: (current?.generation ?? 0) + 1, payload: raw});
       localStorage.setItem(storageKey, next);
       if (localStorage.getItem(storageKey) !== next) throw Error('保存内容を照合できません。');
       loadedRevision = (current?.generation ?? 0) + 1;
+      return {raw, generation: loadedRevision};
     });
-    notice('保存直後の読戻しを確認しました。世代 ' + loadedRevision + '。永続性は未検証です。');
+    const changed = encode(session) !== saved.raw;
+    notice('保存直後の読戻しを確認しました。世代 ' + saved.generation + (changed ? '。保存後の編集は未保存です。' : '。') + '永続性は未検証です。');
   } catch (error) { notice('保存できません。JSONで退避できます。 ' + error.message, true); }
 };
 $('load-session').onclick = async () => {
   try {
     if (!navigator.locks) throw Error('この環境では競合を安全に検出できません。');
-    await navigator.locks.request(storageKey, async () => {
+    const loaded = await navigator.locks.request(storageKey, async () => {
       const raw = localStorage.getItem(storageKey);
       if (raw === null) throw Error('保存した記録がありません。');
       const envelope = JSON.parse(raw);
       if (!Number.isSafeInteger(envelope.generation) || envelope.generation < 1 || typeof envelope.payload !== 'string') throw Error('保存形式が不正です。');
       const next = restore(envelope.payload);
-      session = next;
-      eventIndex = next.events.length;
-      fileRevision++;
-      loadedRevision = envelope.generation;
-      render();
+      if (encode(session) !== encode(next) && !confirm('現在の編集状態が置き換わります。必要ならJSONに退避してください。復元しますか？')) return false;
+      const previous = {session, eventIndex, fileRevision, loadedRevision, selected};
+      try {
+        session = next;
+        eventIndex = next.events.length;
+        fileRevision++;
+        loadedRevision = envelope.generation;
+        render();
+      } catch (error) {
+        ({session, eventIndex, fileRevision, loadedRevision, selected} = previous);
+        try { render(); } catch { /* 表示状態は未確認 */ }
+        throw Error('画面更新に失敗しました。復元前の状態に戻しましたが、表示状態は未確認です。 ' + error.message);
+      }
+      return true;
     });
-    notice('保存を検証して復元しました。世代 ' + loadedRevision);
-  } catch (error) { notice('復元できません。現在の状態は保持しました。 ' + error.message, true); }
+    if (loaded) notice('保存を検証して復元しました。世代 ' + loadedRevision);
+    else notice('復元を中止しました。');
+  } catch (error) { notice('復元できません。 ' + error.message, true); }
 };
 $('reset-session').onclick = () => {
   if (!confirm('現在の試作UIと履歴を初期状態に戻しますか？')) return;
