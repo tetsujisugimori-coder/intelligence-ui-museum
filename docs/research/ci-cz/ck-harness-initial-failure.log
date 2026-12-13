@@ -1,9 +1,1 @@
-chromium file true r4-new 200 IUM R4 正常・異常履歴比較
-chromium file true r4-old 200 R5 回答形式比較実験室
-locator.selectOption: Timeout 6000ms exceeded.
-Call log:
-[2m  - waiting for locator('#compare-case')[22m
-
-    at /workspace/scratch/e622c1e9421e/ium-cicz-dec13/ck-transport.cjs:23:40 {
-  name: 'TimeoutError'
-}
+Initial CK harness, Chromium file route: selector timeout because the file-name classifier treated one R5 fixture mentioning R4 as an R4 fixture. Corrected classifier to match the filename prefix. This failure is a test-harness failure, not a product or iPhone symptom. It is retained in sanitized form; corrected rerun contains 48 observations.
