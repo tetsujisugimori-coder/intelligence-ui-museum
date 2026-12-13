@@ -129,6 +129,29 @@
         </div>
       </details>
     </section>
+  <section id="history-compare" class="pane" aria-labelledby="compare-title">
+  <h2 id="compare-title">正常・異常履歴比較</h2>
+  <p>R4の旅行予算モデルから作る合成対照です。実DOMの採取記録でも実機試験でもありません。編集・保存・再生中の状態を書き換えません。</p>
+  <label>比較条件 <select id="compare-case"></select></label>
+  <label>観測段階 <select id="compare-position"></select></label>
+  <div class="button-row"><button type="button" id="compare-first">最初の差分へ</button><a id="compare-export" download="IUM-R4-History-Compare.json">比較結果JSON</a></div>
+  <p id="compare-cause"></p>
+  <p id="compare-summary"></p>
+  <div aria-live="polite"><p id="compare-diff"></p><p id="compare-first-all"></p></div>
+  <div class="compare-grid">
+    <article><h3>正常側</h3><p id="compare-normal-event"></p>
+      <h4>表示観測の模式表示</h4><ul id="compare-normal-show"></ul>
+      <details><summary>構成ツリー</summary><pre id="compare-normal-tree"></pre></details>
+      <details><summary>属性・入力</summary><pre id="compare-normal-state"></pre></details>
+    </article>
+    <article><h3>対照側</h3><p id="compare-variant-event"></p>
+      <h4>表示観測の模式表示</h4><ul id="compare-variant-show"></ul>
+      <details><summary>構成ツリー</summary><pre id="compare-variant-tree"></pre></details>
+      <details><summary>属性・入力</summary><pre id="compare-variant-state"></pre></details>
+    </article>
+  </div>
+  <p><a href="https://github.com/tetsujisugimori-coder/intelligence-ui-museum/commit/3bad5f1e9cecddf7521552f99750ebc1daaee724">固定元：R4自動再生候補</a>。比較結果はブラウザー内で生成する合成試験の控えです。</p>
+</section>
   </main>
   <noscript><p>この研究展示を操作するにはJavaScriptが必要です。</p></noscript>
 </body>

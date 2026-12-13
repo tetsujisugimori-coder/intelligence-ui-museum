@@ -528,3 +528,6 @@ $('end-replay').onclick = () => {
   notice('操作できる現在の状態に戻りました。');
 };
 render();
+
+import {mountHistoryCompare} from './history-compare.mjs';
+mountHistoryCompare(document.getElementById('history-compare'));

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 2,
+  "build": {
+    "head": "62e48776a7af509912bc7325d3abfe4064d09686",
+    "tree": "167c7737f3db2ca4127ec98c51ac59aaeabcc59f"
+  },
+  "recordedAt": "2026-12-12T14:00:00.000Z",
+  "secure": false,
+  "device": "",
+  "settings": "",
+  "os": "合成",
+  "browser": "",
+  "orientation": "",
+  "textSize": "",
+  "zoom": "",
+  "voiceOver": "",
+  "testedAt": "",
+  "timeZone": "",
+  "tests": [
+    {
+      "id": "IP-01",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-02",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-03",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-04",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-05",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-06",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-07",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-08",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-09",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-10",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-11",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-12",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    },
+    {
+      "id": "IP-13",
+      "result": "NOT_TESTED",
+      "observations": "",
+      "blockedReason": ""
+    }
+  ],
+  "extension": {
+    "retained": true
+  },
+  "integrity": {
+    "checksum": "99af7e40",
+    "sha256": "42b2d5a7888339f7281491639150b67e8e4e109dcd4bf207f6fbb8920fffffbb"
+  }
+}

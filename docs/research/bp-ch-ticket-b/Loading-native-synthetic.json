@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "sessionId": "02adb7b82c726b45f668eb44",
+  "browserReported": "合成",
+  "ownerReported": {
+    "device": "",
+    "ios": ""
+  },
+  "summary": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT_TESTED": 0,
+    "UNKNOWN": 1,
+    "result": "UNKNOWN",
+    "done": 1,
+    "total": 1
+  },
+  "rows": [
+    {
+      "repository": "tetsujisugimori-coder/Loading-museum",
+      "pr": 110,
+      "head": "f9ca290330a037fbe29bdc4e90b18f0c0a9adac6",
+      "tree": "e2d99299f5fdc7e3ffb57a136ee54f2c5c4291a7",
+      "manifestHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "item": "TEST",
+      "repetition": 1,
+      "sessionId": "02adb7b82c726b45f668eb44",
+      "at": "2026-12-12T14:36:19.344Z",
+      "result": "UNKNOWN",
+      "note": "合成の観測、実機ではない"
+    }
+  ],
+  "sessions": {
+    "02adb7b82c726b45f668eb44": {
+      "id": "02adb7b82c726b45f668eb44",
+      "createdAt": "2026-12-12T14:36:19.344Z",
+      "owner": {
+        "device": "",
+        "ios": ""
+      },
+      "versions": {
+        "110:f9ca290330a037fbe29bdc4e90b18f0c0a9adac6:e2d99299f5fdc7e3ffb57a136ee54f2c5c4291a7:0000000000000000000000000000000000000000000000000000000000000000": {
+          "target": {
+            "id": "fixture",
+            "pr": 110,
+            "head": "f9ca290330a037fbe29bdc4e90b18f0c0a9adac6",
+            "tree": "e2d99299f5fdc7e3ffb57a136ee54f2c5c4291a7",
+            "manifestHash": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "visits": {},
+          "results": {
+            "TEST:1": {
+              "result": "UNKNOWN",
+              "note": "合成の観測、実機ではない",
+              "at": "2026-12-12T14:36:19.344Z"
+            }
+          },
+          "history": [
+            {
+              "attempt": "TEST:1",
+              "before": null,
+              "after": {
+                "result": "UNKNOWN",
+                "note": "合成の観測、実機ではない",
+                "at": "2026-12-12T14:36:19.344Z"
+              }
+            }
+          ]
+        }
+      },
+      "last": "",
+      "observations": []
+    }
+  }
+}
