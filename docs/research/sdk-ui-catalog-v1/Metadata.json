@@ -1,0 +1,75 @@
+{
+  "official_main": "0f00143c7a639906f1621fe58e1b6be7b5bea46d",
+  "official_main_tree": "5c2aabc9e419aa1c55d6ebb8d219e19287bbb494",
+  "release": "5a30ccba75283dd826ee99dfc506d87fde420a9f",
+  "release_tree": "901f7fbc7eef6f034a9ce8cf8844b808cbc26b42",
+  "npm_registry": {
+    "shasum": "82b1c1da43253a87fb1533785e75117f2e202683",
+    "tarball": "https://registry.npmjs.org/@openai/apps-sdk-ui/-/apps-sdk-ui-0.2.2.tgz",
+    "fileCount": 2645,
+    "integrity": "sha512-KaG+6qcVCKVRe51wr2te68OKoHfjRQPDVVkugxiF+SaZlgLpNbxOfyrL/FyUBmHbjh1q4p7eWDYAd75jHseZ9A==",
+    "signatures": [
+      {
+        "sig": "MEUCIQDDAve5GqONUORevbNG0cGSRPsat6VGIag4IqWoJEStpAIgM/CngLCSigDr2A1dF0u4MVzvCyjk6UmbRgqc+oPnkLo=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@openai%2fapps-sdk-ui@0.2.2",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 4186008
+  },
+  "npm_sha256": "4bd4f51bc299e373278d62e4add789d84de483ca51a87fa6cec1398bc870a288",
+  "storybook_index_sha256": "c1ba243357e2d01cb6c15088fc23834c967862d7b0aa113b1c85458b0f68e5ce",
+  "storybook_deployed_head": null,
+  "storybook_entries": 237,
+  "museum_main": "ba962407121d68c26efcc00efda21d125a171979",
+  "museum_tree": "6e2421450e8c0ee85caebf9802d5bb10c9a1f635",
+  "museum_research": "9fce11892393ead531f9ad79786b2dd525144c8c",
+  "museum_research_tree": "0be6f594af0ef8df68de18b2c1b0f938a6e33245",
+  "counts": {
+    "component": 40,
+    "type": 44,
+    "icon": 745,
+    "utility": 39,
+    "hook": 18,
+    "member": 27,
+    "css": 1
+  },
+  "component_families": 29,
+  "v10_sdk_families": [
+    "Alert",
+    "Badge",
+    "Button",
+    "Select",
+    "Switch",
+    "Tooltip"
+  ],
+  "v11_count": 171,
+  "v11_direct_count": 0,
+  "v11_families_with_comparators": 25,
+  "v11_relationship_count": 69,
+  "v11_gapped_families": {
+    "AppsSDKUIProvider": "専用展示未確認",
+    "Avatar": "Museum独自・部分対応",
+    "Badge": "専用展示未確認",
+    "CodeBlock": "Museum独自・部分対応",
+    "DatePicker": "Museum独自・部分対応",
+    "DateRangePicker": "Museum独自・部分対応",
+    "Icon": "Museum独自・部分対応",
+    "Image": "専用展示未確認",
+    "Indicator": "Museum独自・部分対応",
+    "Input": "Museum独自・部分対応",
+    "Markdown": "Museum独自・部分対応",
+    "Menu": "Museum独自・部分対応",
+    "Popover": "Museum独自・部分対応",
+    "SelectControl": "Museum独自・部分対応",
+    "ShimmerText": "Museum独自・部分対応",
+    "Slider": "Museum独自・部分対応",
+    "TextLink": "専用展示未確認",
+    "Transition": "Museum独自・部分対応"
+  }
+}

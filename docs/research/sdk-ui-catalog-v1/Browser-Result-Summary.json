@@ -1,0 +1,25 @@
+{
+  "comparison-file-intermediate-FAIL.json": {
+    "PASS": 28,
+    "FAIL": 4,
+    "metadata": 2
+  },
+  "official-browser.json": {
+    "PASS": 40,
+    "NOT_TESTED": 1
+  },
+  "comparison-chromium.json": {
+    "PASS": 32,
+    "metadata": 2
+  },
+  "comparison-file-initial-FAIL.json": {
+    "PASS": 24,
+    "FAIL": 6,
+    "metadata": 2
+  },
+  "official-initial-FAIL.json": {
+    "FAIL": 30,
+    "PASS": 4,
+    "NOT_TESTED": 1
+  }
+}

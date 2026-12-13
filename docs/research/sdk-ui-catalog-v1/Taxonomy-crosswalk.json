@@ -1,0 +1,424 @@
+{
+  "R1_counts": {
+    "basic": 17,
+    "composite": 14,
+    "pattern": 19,
+    "ai": 7,
+    "visualize": 12
+  },
+  "R1_original": {
+    "basic": {
+      "text": "可視テキストまたは文の断片",
+      "button": "ネイティブまたはARIAボタン",
+      "text-input": "一行テキスト入力",
+      "multiline": "複数行入力",
+      "select": "選択リスト・combobox",
+      "checkbox": "真偽選択",
+      "radio": "排他的候補",
+      "slider": "範囲入力",
+      "number": "数値入力",
+      "date-time": "日付・時刻入力",
+      "file-input": "ファイル入力",
+      "color-picker": "色入力",
+      "link": "リンク",
+      "badge": "小型の状態・カテゴリ表示",
+      "summary": "開閉の見出し",
+      "status-text": "output又はlive region",
+      "progress-control": "ネイティブ進捗・範囲表示"
+    },
+    "composite": {
+      "table": "列・行を持つHTML表",
+      "form": "form要素",
+      "list": "箇条書き又はリスト役割",
+      "disclosure": "details/summaryの開閉構造",
+      "dialog": "ダイアログ要素・役割",
+      "group": "fieldset・groupによるグループ化",
+      "tab-list": "ARIAタブ集合",
+      "graphic": "SVG/Canvas描画面（図種別は別軸）",
+      "code-panel": "整形済みテキスト・コード",
+      "carousel": "複数候補を順に閲覧・選択する構成",
+      "timeline": "順序のある履歴・遷移を表示する構成",
+      "chart": "定量値・尺度の視覚表現",
+      "workbench": "複数の入力・結果・履歴等を比較するラボUI",
+      "card": "見出し付き情報と操作のまとまり。共通外枠ではなく展示内に現れるもの"
+    },
+    "pattern": {
+      "action": "操作の起点",
+      "confirm": "選択・許可・取消を明示",
+      "toggle": "値・表示設定の切替",
+      "data-entry": "データや条件を入力",
+      "search": "検索・絞り込み",
+      "disclosure": "詳細・補足を開閉",
+      "status": "処理段階・完了・失敗の表示",
+      "navigate": "別のページ・粒度・順序へ移動",
+      "measure": "定量値や基準との関係を理解",
+      "rating": "尺度による評価",
+      "multi-selection": "複数の候補を選択",
+      "motion": "動きによる情報提示・装飾",
+      "chat-example": "対話アプリの例を教材として再現",
+      "evidence": "出典・比較・検証可能な根拠を提示",
+      "gesture": "ポインター等の操作と代替を比較",
+      "state-edit": "現在状態・入力・履歴を変更",
+      "workflow": "複数ステップの状態・ルールを扱う",
+      "compare": "複数の候補・条件・結果を比較",
+      "validation": "無効値・制約を検査"
+    },
+    "ai": {
+      "select-ui": "目的と制約に基づくUI選定（R1では実装確認なし）",
+      "present": "AI出力や提案を想定した表示",
+      "receive-action": "利用者操作を次の判断に使う例",
+      "re-evaluate": "結果の変更・再判定",
+      "handoff": "ツール実行や担当への引継ぎを模擬",
+      "compose-views": "複数の表示・操作の組み合わせ",
+      "conversation": "会話内表示や状態の継続を模擬"
+    },
+    "visualize": {
+      "statistics": "定量値・分布・尺度",
+      "comparison": "複数の比較",
+      "time": "順序・時間軸",
+      "structure": "全体と構成",
+      "relation": "対象間の関係",
+      "hierarchy": "上下・包含・親子",
+      "state-transition": "状態変化",
+      "workflow": "工程・処理順",
+      "network": "ノードと接続",
+      "spatial": "座標や画面内位置",
+      "simulation": "モデルによる試算・模擬処理",
+      "interactive": "ユーザー操作と動的表現の連動"
+    }
+  },
+  "links": [
+    {
+      "sdk": "Alert",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 4,
+        "basic:status-text": 1,
+        "basic:text": 4,
+        "pattern:status": 4
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "AppsSDKUIProvider",
+      "v11_exhibit_observed_taxonomy": {},
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Avatar",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:summary": 1,
+        "basic:text": 1,
+        "composite:card": 1,
+        "composite:disclosure": 1,
+        "pattern:disclosure": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Badge",
+      "v11_exhibit_observed_taxonomy": {},
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Button",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 13,
+        "basic:text": 13,
+        "pattern:action": 10,
+        "pattern:confirm": 1,
+        "pattern:toggle": 2,
+        "basic:summary": 1,
+        "composite:disclosure": 1,
+        "basic:checkbox": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Checkbox",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:checkbox": 1,
+        "basic:text": 2,
+        "pattern:toggle": 1,
+        "basic:button": 1,
+        "basic:status-text": 1,
+        "composite:group": 1,
+        "pattern:multi-selection": 1,
+        "pattern:navigate": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "CodeBlock",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 2,
+        "basic:text": 2,
+        "composite:code-panel": 1,
+        "pattern:evidence": 2,
+        "basic:multiline": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "DatePicker",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:date-time": 1,
+        "basic:status-text": 2,
+        "basic:text": 2,
+        "pattern:data-entry": 1,
+        "basic:button": 1,
+        "composite:workbench": 1,
+        "pattern:state-edit": 1,
+        "pattern:validation": 1,
+        "pattern:workflow": 1,
+        "visualize:interactive": 1,
+        "visualize:simulation": 1,
+        "visualize:time": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "DateRangePicker",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 1,
+        "basic:date-time": 1,
+        "basic:text": 1,
+        "pattern:data-entry": 1,
+        "pattern:validation": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "EmptyMessage",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 1,
+        "basic:text": 1,
+        "composite:list": 1,
+        "pattern:status": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Icon",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 1,
+        "basic:text": 1,
+        "pattern:action": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Image",
+      "v11_exhibit_observed_taxonomy": {},
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Indicator",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 8,
+        "basic:text": 8,
+        "pattern:state-edit": 1,
+        "pattern:status": 6,
+        "visualize:state-transition": 2,
+        "basic:progress-control": 2,
+        "basic:status-text": 2,
+        "pattern:measure": 1,
+        "visualize:interactive": 2,
+        "visualize:statistics": 1,
+        "pattern:motion": 5,
+        "visualize:time": 1,
+        "pattern:chat-example": 2,
+        "ai:present": 1,
+        "pattern:workflow": 1,
+        "ai:handoff": 1,
+        "visualize:simulation": 1,
+        "visualize:workflow": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Input",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:status-text": 3,
+        "basic:text": 5,
+        "basic:text-input": 4,
+        "pattern:data-entry": 4,
+        "basic:number": 1,
+        "basic:button": 2,
+        "pattern:search": 1,
+        "composite:group": 1,
+        "pattern:validation": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Markdown",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 1,
+        "basic:multiline": 1,
+        "basic:text": 1,
+        "pattern:evidence": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Menu",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 2,
+        "basic:summary": 1,
+        "basic:text": 2,
+        "composite:disclosure": 1,
+        "pattern:disclosure": 2,
+        "pattern:gesture": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Popover",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 1,
+        "basic:text": 1,
+        "basic:text-input": 1,
+        "composite:dialog": 1,
+        "pattern:disclosure": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "RadioGroup",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:radio": 2,
+        "basic:text": 2,
+        "pattern:toggle": 1,
+        "basic:badge": 1,
+        "basic:button": 1,
+        "composite:card": 1,
+        "pattern:compare": 1,
+        "pattern:confirm": 1,
+        "visualize:comparison": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "SegmentedControl",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 2,
+        "basic:text": 2,
+        "composite:group": 1,
+        "pattern:toggle": 2
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Select",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:select": 2,
+        "basic:status-text": 1,
+        "basic:text": 3,
+        "pattern:toggle": 1,
+        "pattern:search": 1,
+        "basic:button": 1,
+        "basic:checkbox": 1,
+        "composite:group": 1,
+        "pattern:multi-selection": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "SelectControl",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:select": 2,
+        "basic:status-text": 1,
+        "basic:text": 2,
+        "pattern:toggle": 1,
+        "pattern:search": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "ShimmerText",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 2,
+        "basic:text": 2,
+        "pattern:motion": 2,
+        "pattern:status": 2
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Slider",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:slider": 2,
+        "basic:status-text": 2,
+        "basic:text": 2,
+        "pattern:data-entry": 2,
+        "basic:button": 1,
+        "pattern:validation": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Switch",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 2,
+        "basic:text": 2,
+        "pattern:toggle": 2
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "TagInput",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 2,
+        "basic:text": 2,
+        "basic:text-input": 1,
+        "composite:form": 1,
+        "pattern:multi-selection": 2,
+        "basic:badge": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "TextLink",
+      "v11_exhibit_observed_taxonomy": {},
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Textarea",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:multiline": 2,
+        "basic:status-text": 1,
+        "basic:text": 2,
+        "pattern:data-entry": 1,
+        "basic:button": 1,
+        "pattern:evidence": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Tooltip",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 2,
+        "basic:text": 2,
+        "pattern:disclosure": 1,
+        "pattern:action": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    },
+    {
+      "sdk": "Transition",
+      "v11_exhibit_observed_taxonomy": {
+        "basic:button": 4,
+        "basic:text": 4,
+        "pattern:motion": 4,
+        "visualize:state-transition": 1
+      },
+      "rule": "比較展示のタグ。SDK自体の分類を直接置換しない。"
+    }
+  ],
+  "proposal": [
+    "A/B/C来歴を別軸にする",
+    "公式module・公開名・ドット構成員を別IDにする",
+    "共通基盤・テーマ・状態・外部連携を別軸にする",
+    "R1の現行定義は変更しない"
+  ]
+}

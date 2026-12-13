@@ -1,0 +1,65 @@
+[
+  {
+    "id": "SDK-GAP-01",
+    "family": "SelectControl",
+    "v11": "Museum独自・部分対応",
+    "priority": "高",
+    "goal": "Select使用時と単体のキー・無効・エラー・フォーカス"
+  },
+  {
+    "id": "SDK-GAP-02",
+    "family": "AppsSDKUIProvider",
+    "v11": "専用展示未確認",
+    "priority": "高",
+    "goal": "リンクのasによる指定との比較。AI接続とは別"
+  },
+  {
+    "id": "SDK-GAP-03",
+    "family": "TextLink",
+    "v11": "専用展示未確認",
+    "priority": "高",
+    "goal": "遷移先の識別、フォーカス、長文の折返し"
+  },
+  {
+    "id": "SDK-GAP-04",
+    "family": "Icon",
+    "v11": "Museum独自・部分対応",
+    "priority": "中",
+    "goal": "装飾・意味を持つSVGの読み上げ差、Icon moduleと単体名の区別"
+  },
+  {
+    "id": "SDK-GAP-05",
+    "family": "Avatar",
+    "v11": "Museum独自・部分対応",
+    "priority": "中",
+    "goal": "画像欠落・画像なし・代替表示・グループ"
+  },
+  {
+    "id": "SDK-GAP-06",
+    "family": "Image",
+    "v11": "専用展示未確認",
+    "priority": "中",
+    "goal": "画像ロード・失敗・alt・寸法"
+  },
+  {
+    "id": "SDK-GAP-07",
+    "family": "DateRangePicker",
+    "v11": "Museum独自・部分対応",
+    "priority": "中",
+    "goal": "レンジ誤入力・キーボードと携帯幅"
+  },
+  {
+    "id": "SDK-GAP-08",
+    "family": "Markdown",
+    "v11": "Museum独自・部分対応",
+    "priority": "中",
+    "goal": "同一文のコード・数式・リンクで再現差"
+  },
+  {
+    "id": "SDK-GAP-09",
+    "family": "Badge",
+    "v11": "専用展示未確認",
+    "priority": "中",
+    "goal": "新作は不要。v10の公式見本を再利用"
+  }
+]

@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "SDK-Alert",
+    "family": "Alert",
+    "japanese": "通知・警告",
+    "category": "状態",
+    "description": "通知を意味別に表示する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Alert",
+    "source_files": [
+      "src/components/Alert/Alert.tsx",
+      "src/components/Alert/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Alert",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Alert"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-alert--docs",
+      "components-alert--base",
+      "components-alert--title-only",
+      "components-alert--description-only",
+      "components-alert--dismissible-actions",
+      "components-alert--dismissible",
+      "components-alert--actions",
+      "components-alert--actions-placement",
+      "components-alert--indicator",
+      "components-alert--no-indicator",
+      "components-alert--colors"
+    ],
+    "v11": [
+      86,
+      43,
+      44,
+      45
+    ],
+    "v11_direct": false,
+    "v10_direct": true,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "公式パッケージ",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx"
+  },
+  {
+    "id": "SDK-AppsSDKUIProvider",
+    "family": "AppsSDKUIProvider",
+    "japanese": "UI共通設定",
+    "category": "基盤",
+    "description": "配下でルーターのリンク等を共有する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/AppsSDKUIProvider",
+    "source_files": [
+      "src/components/AppsSDKUIProvider/AppsSDKUIContext.tsx",
+      "src/components/AppsSDKUIProvider/AppsSDKUIProvider.tsx",
+      "src/components/AppsSDKUIProvider/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/AppsSDKUIProvider",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "AppsSDKUIProvider"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [],
+    "v11": [],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "専用展示未確認",
+    "note": "既存v10でも未使用。公開ライブラリのProviderとChatGPT内のホスト連携は別。",
+    "implementation_origin": "専用展示未確認",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Avatar",
+    "family": "Avatar",
+    "japanese": "アバター",
+    "category": "表示",
+    "description": "人物画像や代替表示を出す",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Avatar",
+    "source_files": [
+      "src/components/Avatar/Avatar.tsx",
+      "src/components/Avatar/AvatarGroup.tsx",
+      "src/components/Avatar/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Avatar",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Avatar",
+      "AvatarGroup"
+    ],
+    "public_name_count": 2,
+    "storybook_entries": [
+      "components-avatar--docs",
+      "components-avatargroup--docs",
+      "components-avatar--base",
+      "components-avatar--text",
+      "components-avatar--image",
+      "components-avatar--icon",
+      "components-avatar--sizing",
+      "components-avatar--rounding",
+      "components-avatar--overflow",
+      "components-avatar--interactive",
+      "components-avatar--colors",
+      "components-avatargroup--base",
+      "components-avatargroup--direction",
+      "components-avatargroup--sizing"
+    ],
+    "v11": [
+      30
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "#30はプロフィール用の文字表示。AvatarGroupや画像フォールバックは未確認。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Badge",
+    "family": "Badge",
+    "japanese": "バッジ",
+    "category": "表示",
+    "description": "短い属性や状態を添える",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Badge",
+    "source_files": [
+      "src/components/Badge/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Badge",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Badge"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-badge--docs",
+      "components-badge--base",
+      "components-badge--sizing",
+      "components-badge--icon",
+      "components-badge--loading",
+      "components-badge--colors"
+    ],
+    "v11": [],
+    "v11_direct": false,
+    "v10_direct": true,
+    "status": "専用展示未確認",
+    "note": "専用v11展示は未確認だが、隔離v10にSDK直接利用あり。",
+    "implementation_origin": "公式パッケージ",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx"
+  },
+  {
+    "id": "SDK-Button",
+    "family": "Button",
+    "japanese": "ボタン",
+    "category": "操作",
+    "description": "操作の起点と状態を表示する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Button",
+    "source_files": [
+      "src/components/Button/Button.tsx",
+      "src/components/Button/CopyButton.tsx",
+      "src/components/Button/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Button",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Button",
+      "ButtonLink",
+      "CopyButton"
+    ],
+    "public_name_count": 3,
+    "storybook_entries": [
+      "components-button--docs",
+      "components-buttonlink--docs",
+      "components-button--base",
+      "components-button--sizing",
+      "components-button--icon",
+      "components-button--block",
+      "components-button--optical-alignment",
+      "components-button--disabled",
+      "components-button--inert",
+      "components-button--selected",
+      "components-button--loading",
+      "components-button--colors",
+      "components-buttonlink--base",
+      "components-buttonlink--internal",
+      "components-buttonlink--external",
+      "components-buttonlink--sizing",
+      "components-buttonlink--icon",
+      "components-buttonlink--block",
+      "components-buttonlink--disabled",
+      "components-buttonlink--colors"
+    ],
+    "v11": [
+      82,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "v11_direct": false,
+    "v10_direct": true,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "公式パッケージ",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx"
+  },
+  {
+    "id": "SDK-Checkbox",
+    "family": "Checkbox",
+    "japanese": "チェックボックス",
+    "category": "入力・選択",
+    "description": "オン・オフ・混合状態を扱う",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Checkbox",
+    "source_files": [
+      "src/components/Checkbox/Checkbox.tsx",
+      "src/components/Checkbox/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Checkbox",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Checkbox"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-checkbox--docs",
+      "components-checkbox--base",
+      "components-checkbox--indeterminate"
+    ],
+    "v11": [
+      14,
+      119
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-CodeBlock",
+    "family": "CodeBlock",
+    "japanese": "コードブロック",
+    "category": "内容",
+    "description": "コードとコピー操作を表示する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/CodeBlock",
+    "source_files": [
+      "src/components/CodeBlock/CodeBlock.tsx",
+      "src/components/CodeBlock/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/CodeBlock",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "CodeBlock",
+      "CodeBlockBase"
+    ],
+    "public_name_count": 2,
+    "storybook_entries": [
+      "components-codeblock--docs",
+      "components-codeblock--base",
+      "components-codeblock--java-script",
+      "components-codeblock--json",
+      "components-codeblock--jsonc",
+      "components-codeblock--python",
+      "components-codeblock--bash",
+      "components-codeblock--sql",
+      "components-codeblock--xml",
+      "components-codeblock--type-script",
+      "components-codeblock--jsx",
+      "components-codeblock--tsx",
+      "components-codeblock--c",
+      "components-codeblock--clike",
+      "components-codeblock--css",
+      "components-codeblock--scss",
+      "components-codeblock--diff",
+      "components-codeblock--docker",
+      "components-codeblock--go",
+      "components-codeblock--java",
+      "components-codeblock--kotlin",
+      "components-codeblock--php",
+      "components-codeblock--ruby",
+      "components-codeblock--markdown",
+      "components-codeblock--toml",
+      "components-codeblock--yaml",
+      "components-codeblock--markup",
+      "components-codeblock--custom-block"
+    ],
+    "v11": [
+      87,
+      103
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-DatePicker",
+    "family": "DatePicker",
+    "japanese": "日付選択",
+    "category": "入力・選択",
+    "description": "カレンダーから日付を選ぶ",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/DatePicker",
+    "source_files": [
+      "src/components/DatePicker/Calendar.tsx",
+      "src/components/DatePicker/DatePicker.tsx",
+      "src/components/DatePicker/context.tsx",
+      "src/components/DatePicker/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/DatePicker",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "DatePicker"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-datepicker--docs",
+      "components-datepicker--base",
+      "components-datepicker--limits",
+      "components-datepicker--without-icon",
+      "components-datepicker--disabled"
+    ],
+    "v11": [
+      19,
+      133
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-DateRangePicker",
+    "family": "DateRangePicker",
+    "japanese": "日付範囲選択",
+    "category": "入力・選択",
+    "description": "開始と終了を選ぶ",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/DateRangePicker",
+    "source_files": [
+      "src/components/DateRangePicker/Calendar.tsx",
+      "src/components/DateRangePicker/DateRangePicker.tsx",
+      "src/components/DateRangePicker/Trigger.tsx",
+      "src/components/DateRangePicker/context.tsx",
+      "src/components/DateRangePicker/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/DateRangePicker",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "DateRangePicker"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-daterangepicker--docs",
+      "components-daterangepicker--base",
+      "components-daterangepicker--limits",
+      "components-daterangepicker--shortcuts",
+      "components-daterangepicker--month-stepper"
+    ],
+    "v11": [
+      100
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "#100は開始・終了の入力と逆順検査。カレンダーグリッドなし。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-EmptyMessage",
+    "family": "EmptyMessage",
+    "japanese": "空状態の案内",
+    "category": "状態",
+    "description": "対象がないとき理由と次の操作を示す",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/EmptyMessage",
+    "source_files": [
+      "src/components/EmptyMessage/EmptyMessage.tsx",
+      "src/components/EmptyMessage/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/EmptyMessage",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "EmptyMessage"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-emptymessage--docs",
+      "components-emptymessage--base",
+      "components-emptymessage--error",
+      "components-emptymessage--warning",
+      "components-emptymessage--empty"
+    ],
+    "v11": [
+      104
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Icon",
+    "family": "Icon",
+    "japanese": "アイコン",
+    "category": "表示",
+    "description": "SVGの図記号。内容を伝える場合は別途ラベルが必要",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Icon",
+    "source_files": [
+      "src/components/Icon/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Icon",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [],
+    "public_name_count": 745,
+    "storybook_entries": [
+      "foundations-icons--docs"
+    ],
+    "v11": [
+      3
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "#3は字形付きボタン。SDKの745個のSVG実装とは別。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Image",
+    "family": "Image",
+    "japanese": "画像",
+    "category": "表示",
+    "description": "画像の表示と代替テキストを扱う",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Image",
+    "source_files": [
+      "src/components/Image/Image.tsx",
+      "src/components/Image/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Image",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Image"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [],
+    "v11": [],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "専用展示未確認",
+    "note": "CSS背景のカードを画像部品と数えない。",
+    "implementation_origin": "専用展示未確認",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Indicator",
+    "family": "Indicator",
+    "japanese": "進行表示",
+    "category": "状態",
+    "description": "待機や進行状況を視覚表示する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Indicator",
+    "source_files": [
+      "src/components/Indicator/CircularProgress.tsx",
+      "src/components/Indicator/LoadingDots.tsx",
+      "src/components/Indicator/LoadingIndicator.tsx",
+      "src/components/Indicator/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Indicator",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "CircularProgress",
+      "LoadingDots",
+      "LoadingIndicator"
+    ],
+    "public_name_count": 3,
+    "storybook_entries": [
+      "components-indicators--docs",
+      "components-indicators--base",
+      "components-indicators--loading-indicator-base",
+      "components-indicators--loading-indicator-sizing",
+      "components-indicators--loading-indicator-color",
+      "components-indicators--loading-indicator-speed",
+      "components-indicators--circular-progress-base",
+      "components-indicators--circular-progress-static-progress",
+      "components-indicators--circular-progress-sizing",
+      "components-indicators--circular-progress-color",
+      "components-indicators--continuous-circular-progress",
+      "components-indicators--loading-dots-base",
+      "components-indicators--loading-dots-color"
+    ],
+    "v11": [
+      27,
+      49,
+      58,
+      62,
+      63,
+      65,
+      67,
+      68
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Input",
+    "family": "Input",
+    "japanese": "入力欄",
+    "category": "入力・選択",
+    "description": "短い入力、無効・エラー等の状態を扱う",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Input",
+    "source_files": [
+      "src/components/Input/Input.tsx",
+      "src/components/Input/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Input",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Input"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-input--docs",
+      "components-input--base",
+      "components-input--sizing",
+      "components-input--start-adornment",
+      "components-input--end-adornment",
+      "components-input--disabled",
+      "components-input--invalid",
+      "components-input--auto-select",
+      "components-input--autofill-extensions",
+      "components-input--with-button",
+      "components-input--optical-alignment",
+      "components-input--variants"
+    ],
+    "v11": [
+      17,
+      21,
+      22,
+      23,
+      107
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Markdown",
+    "family": "Markdown",
+    "japanese": "Markdown表示",
+    "category": "内容",
+    "description": "Markdown等の文章を構造化して表示する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Markdown",
+    "source_files": [
+      "src/components/Markdown/Markdown.tsx",
+      "src/components/Markdown/index.tsx",
+      "src/components/Markdown/useMathPlugins.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Markdown",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "createMarkdownDirective",
+      "Markdown",
+      "defaultUrlTransform",
+      "useParseMarkdownPre"
+    ],
+    "public_name_count": 4,
+    "storybook_entries": [
+      "components-markdown--docs",
+      "components-markdown--base",
+      "components-markdown--math"
+    ],
+    "v11": [
+      103
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "#103は限定された自作の表示。公式の解析・拡張機能とは別。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Menu",
+    "family": "Menu",
+    "japanese": "メニュー",
+    "category": "操作",
+    "description": "階層、選択、操作項目をまとめる",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Menu",
+    "source_files": [
+      "src/components/Menu/Menu.tsx",
+      "src/components/Menu/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Menu",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Menu"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-menu--docs",
+      "components-menu--base",
+      "components-menu--natural-sizing",
+      "components-menu--item-actions",
+      "components-menu--with-submenu",
+      "components-menu--with-checkboxes",
+      "components-menu--with-radio-items"
+    ],
+    "v11": [
+      38,
+      99
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Popover",
+    "family": "Popover",
+    "japanese": "ポップオーバー",
+    "category": "操作",
+    "description": "起点の近くに補助操作や情報を出す",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Popover",
+    "source_files": [
+      "src/components/Popover/Popover.tsx",
+      "src/components/Popover/index.tsx",
+      "src/components/Popover/usePopoverContext.tsx",
+      "src/components/Popover/usePopoverController.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Popover",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Popover",
+      "usePopoverController"
+    ],
+    "public_name_count": 2,
+    "storybook_entries": [
+      "components-popover--docs",
+      "components-popover--base",
+      "components-popover--natural-sizing",
+      "components-popover--hover",
+      "components-popover--controller"
+    ],
+    "v11": [
+      101
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-RadioGroup",
+    "family": "RadioGroup",
+    "japanese": "ラジオ項目群",
+    "category": "入力・選択",
+    "description": "複数候補のうち一つを選ぶ",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/RadioGroup",
+    "source_files": [
+      "src/components/RadioGroup/RadioGroup.tsx",
+      "src/components/RadioGroup/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/RadioGroup",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "RadioGroup"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-radiogroup--docs",
+      "components-radiogroup--base",
+      "components-radiogroup--direction",
+      "components-radiogroup--group-disabled",
+      "components-radiogroup--item-disabled",
+      "components-radiogroup--custom-layout"
+    ],
+    "v11": [
+      15,
+      28
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-SegmentedControl",
+    "family": "SegmentedControl",
+    "japanese": "区切り切替",
+    "category": "入力・選択",
+    "description": "並んだ候補を切り替える",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/SegmentedControl",
+    "source_files": [
+      "src/components/SegmentedControl/SegmentedControl.tsx",
+      "src/components/SegmentedControl/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/SegmentedControl",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "SegmentedControl"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-segmentedcontrol--docs",
+      "components-segmentedcontrol--base",
+      "components-segmentedcontrol--sizing",
+      "components-segmentedcontrol--block",
+      "components-segmentedcontrol--disabled",
+      "components-segmentedcontrol--disabled-option",
+      "components-segmentedcontrol--scrollable"
+    ],
+    "v11": [
+      84,
+      37
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Select",
+    "family": "Select",
+    "japanese": "選択メニュー",
+    "category": "入力・選択",
+    "description": "選択肢を開き、単数または複数を選ぶ",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Select",
+    "source_files": [
+      "src/components/Select/Select.tsx",
+      "src/components/Select/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Select",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Select"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-select--docs",
+      "components-select--base",
+      "components-select--actions",
+      "components-select--custom-views",
+      "components-select--grouped-options",
+      "components-select--multi-select"
+    ],
+    "v11": [
+      16,
+      95,
+      96
+    ],
+    "v11_direct": false,
+    "v10_direct": true,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "公式パッケージ",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx"
+  },
+  {
+    "id": "SDK-SelectControl",
+    "family": "SelectControl",
+    "japanese": "選択の起点",
+    "category": "操作",
+    "description": "選択を開く起点を描画する。選択一覧は持たない",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/SelectControl",
+    "source_files": [
+      "src/components/SelectControl/SelectControl.tsx",
+      "src/components/SelectControl/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/SelectControl",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "SelectControl"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-selectcontrol--docs",
+      "components-selectcontrol--base",
+      "components-selectcontrol--variants",
+      "components-selectcontrol--sizing",
+      "components-selectcontrol--block",
+      "components-selectcontrol--optical-alignment",
+      "components-selectcontrol--start-icon",
+      "components-selectcontrol--disabled",
+      "components-selectcontrol--selected",
+      "components-selectcontrol--loading",
+      "components-selectcontrol--invalid",
+      "components-selectcontrol--dropdown-icon",
+      "components-selectcontrol--clearable"
+    ],
+    "v11": [
+      16,
+      95
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "#16のネイティブ選択と#95のコンボボックスは参考。トリガー専用契約とは異なる。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-ShimmerText",
+    "family": "ShimmerText",
+    "japanese": "きらめき文字",
+    "category": "状態",
+    "description": "文字に処理中の視覚表現を付ける",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/ShimmerText",
+    "source_files": [
+      "src/components/ShimmerText/ShimmerText.tsx",
+      "src/components/ShimmerText/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/ShimmerText",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "ShimmerText",
+      "ShimmerableText"
+    ],
+    "public_name_count": 2,
+    "storybook_entries": [],
+    "v11": [
+      102,
+      64
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Slider",
+    "family": "Slider",
+    "japanese": "スライダー",
+    "category": "入力・選択",
+    "description": "数値や範囲を調整する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Slider",
+    "source_files": [
+      "src/components/Slider/Slider.tsx",
+      "src/components/Slider/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Slider",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Slider"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-slider--docs",
+      "components-slider--base",
+      "components-slider--tooltips",
+      "components-slider--marks"
+    ],
+    "v11": [
+      13,
+      106
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Switch",
+    "family": "Switch",
+    "japanese": "スイッチ",
+    "category": "入力・選択",
+    "description": "オンとオフを切り替える",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Switch",
+    "source_files": [
+      "src/components/Switch/Switch.tsx",
+      "src/components/Switch/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Switch",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Switch"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-switch--docs",
+      "components-switch--base",
+      "components-switch--with-label",
+      "components-switch--label-position-start",
+      "components-switch--disabled",
+      "components-switch--default-checked",
+      "components-switch--controlled"
+    ],
+    "v11": [
+      85,
+      6
+    ],
+    "v11_direct": false,
+    "v10_direct": true,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "公式パッケージ",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx"
+  },
+  {
+    "id": "SDK-TagInput",
+    "family": "TagInput",
+    "japanese": "タグ入力",
+    "category": "入力・選択",
+    "description": "複数のタグを追加・削除する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TagInput",
+    "source_files": [
+      "src/components/TagInput/TagInput.tsx",
+      "src/components/TagInput/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/TagInput",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "TagInput"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-taginput--docs",
+      "components-taginput--base"
+    ],
+    "v11": [
+      83,
+      53
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-TextLink",
+    "family": "TextLink",
+    "japanese": "テキストリンク",
+    "category": "操作",
+    "description": "文中のリンクとルーター連携を扱う",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TextLink",
+    "source_files": [
+      "src/components/TextLink/TextLink.tsx",
+      "src/components/TextLink/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/TextLink",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "TextLink"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-textlink--docs",
+      "components-textlink--base",
+      "components-textlink--colors",
+      "components-textlink--primary",
+      "components-textlink--underline",
+      "components-textlink--external",
+      "components-textlink--weight"
+    ],
+    "v11": [],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "専用展示未確認",
+    "note": "#34/#69のリンク風操作はボタン。R1のlink定義と専用実装を区別。",
+    "implementation_origin": "専用展示未確認",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Textarea",
+    "family": "Textarea",
+    "japanese": "複数行入力",
+    "category": "入力・選択",
+    "description": "複数行の文字入力を扱う",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Textarea",
+    "source_files": [
+      "src/components/Textarea/Textarea.tsx",
+      "src/components/Textarea/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Textarea",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Textarea"
+    ],
+    "public_name_count": 1,
+    "storybook_entries": [
+      "components-textarea--docs",
+      "components-textarea--base",
+      "components-textarea--variants",
+      "components-textarea--sizing",
+      "components-textarea--disabled",
+      "components-textarea--invalid",
+      "components-textarea--auto-select",
+      "components-textarea--autofill-extensions",
+      "components-textarea--auto-resize"
+    ],
+    "v11": [
+      18,
+      103
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  },
+  {
+    "id": "SDK-Tooltip",
+    "family": "Tooltip",
+    "japanese": "ツールチップ",
+    "category": "操作",
+    "description": "フォーカスやホバーで補足する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Tooltip",
+    "source_files": [
+      "src/components/Tooltip/CopyTooltip.tsx",
+      "src/components/Tooltip/Tooltip.tsx",
+      "src/components/Tooltip/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Tooltip",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "CopyTooltip",
+      "Tooltip"
+    ],
+    "public_name_count": 2,
+    "storybook_entries": [
+      "components-copytooltip--docs",
+      "components-tooltip--docs",
+      "components-copytooltip--base",
+      "components-tooltip--base",
+      "components-tooltip--triggers",
+      "components-tooltip--conditional"
+    ],
+    "v11": [
+      47,
+      8
+    ],
+    "v11_direct": false,
+    "v10_direct": true,
+    "status": "Museum独自・教材あり",
+    "note": "名前・用途を照合した比較対象。API・操作の同等性を保証しない。",
+    "implementation_origin": "公式パッケージ",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx"
+  },
+  {
+    "id": "SDK-Transition",
+    "family": "Transition",
+    "japanese": "遷移・動き",
+    "category": "動き",
+    "description": "登場・退出・配置変化を表現する",
+    "source": "https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Transition",
+    "source_files": [
+      "src/components/Transition/Animate.tsx",
+      "src/components/Transition/AnimateLayout.tsx",
+      "src/components/Transition/AnimateLayoutGroup.tsx",
+      "src/components/Transition/SlotTransitionGroup.tsx",
+      "src/components/Transition/TransitionGroup.tsx",
+      "src/components/Transition/index.tsx"
+    ],
+    "module": "@openai/apps-sdk-ui/components/Transition",
+    "version": "0.2.2",
+    "license": "MIT",
+    "public_names": [
+      "Animate",
+      "AnimateLayout",
+      "AnimateLayoutGroup",
+      "SlotTransitionGroup",
+      "TransitionGroup"
+    ],
+    "public_name_count": 5,
+    "storybook_entries": [
+      "transitions-animate--docs",
+      "transitions-animatelayout--docs",
+      "transitions-animatelayoutgroup--docs",
+      "transitions-slottransitiongroup--docs",
+      "transitions-transitiongroup--docs",
+      "transitions-animate--fade",
+      "transitions-animate--grow",
+      "transitions-animate--continuous",
+      "transitions-animate--cross-fade",
+      "transitions-animatelayout--simple-height",
+      "transitions-animatelayout--simple-width",
+      "transitions-animatelayout--accordion",
+      "transitions-animatelayout--controls",
+      "transitions-animatelayout--form",
+      "transitions-animatelayout--talk-button",
+      "transitions-animatelayout--secondary",
+      "transitions-animatelayout--primary",
+      "transitions-animatelayoutgroup--vertical-list",
+      "transitions-animatelayoutgroup--horizontal-list",
+      "transitions-slottransitiongroup--base",
+      "transitions-transitiongroup--base"
+    ],
+    "v11": [
+      105,
+      57,
+      60,
+      61
+    ],
+    "v11_direct": false,
+    "v10_direct": false,
+    "status": "Museum独自・部分対応",
+    "note": "#105は自作モーション。公開される5つのReact部品との同一性は未確認。",
+    "implementation_origin": "Museum独自の比較対象",
+    "research_status": "SOURCES_CROSSED",
+    "inputs_outputs_events_constraints": "ソース・型定義参照。全propsの動作は未試験",
+    "keyboard": "全API未試験",
+    "accessibility": "全API未試験",
+    "touch": "iPhone実機未試験",
+    "formal_acceptance": "HOLD",
+    "museum_url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html",
+    "sdk_v10_url": null
+  }
+]

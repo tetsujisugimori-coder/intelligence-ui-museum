@@ -1,0 +1,407 @@
+[
+  {
+    "from": "Alert",
+    "to": "Alert",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "AppsSDKUIProvider",
+    "to": "AppsSDKUIProvider",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Avatar",
+    "to": "Avatar",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Avatar",
+    "to": "AvatarGroup",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Badge",
+    "to": "Badge",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Button",
+    "to": "Button",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Button",
+    "to": "ButtonLink",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Button",
+    "to": "CopyButton",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Checkbox",
+    "to": "Checkbox",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "CodeBlock",
+    "to": "CodeBlock",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "CodeBlock",
+    "to": "CodeBlockBase",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "DatePicker",
+    "to": "DatePicker",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "DateRangePicker",
+    "to": "DateRangePicker",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "EmptyMessage",
+    "to": "EmptyMessage",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Image",
+    "to": "Image",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Indicator",
+    "to": "CircularProgress",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Indicator",
+    "to": "LoadingDots",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Indicator",
+    "to": "LoadingIndicator",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Input",
+    "to": "Input",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Markdown",
+    "to": "createMarkdownDirective",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Markdown",
+    "to": "Markdown",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Markdown",
+    "to": "defaultUrlTransform",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Markdown",
+    "to": "useParseMarkdownPre",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Popover",
+    "to": "Popover",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Popover",
+    "to": "usePopoverController",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "RadioGroup",
+    "to": "RadioGroup",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "SegmentedControl",
+    "to": "SegmentedControl",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Select",
+    "to": "Select",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "SelectControl",
+    "to": "SelectControl",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "ShimmerText",
+    "to": "ShimmerText",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "ShimmerText",
+    "to": "ShimmerableText",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Slider",
+    "to": "Slider",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Switch",
+    "to": "Switch",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "TagInput",
+    "to": "TagInput",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "TextLink",
+    "to": "TextLink",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Textarea",
+    "to": "Textarea",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Tooltip",
+    "to": "CopyTooltip",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Tooltip",
+    "to": "Tooltip",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Transition",
+    "to": "Animate",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Transition",
+    "to": "AnimateLayout",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Transition",
+    "to": "AnimateLayoutGroup",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Transition",
+    "to": "SlotTransitionGroup",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "Transition",
+    "to": "TransitionGroup",
+    "type": "公開モジュール→名前付きexport"
+  },
+  {
+    "from": "CodeBlockBase",
+    "to": "CodeBlockBase.CopyButton",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "CodeBlockBase",
+    "to": "CodeBlockBase.Code",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "EmptyMessage",
+    "to": "EmptyMessage.Icon",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "EmptyMessage",
+    "to": "EmptyMessage.Title",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "EmptyMessage",
+    "to": "EmptyMessage.Description",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "EmptyMessage",
+    "to": "EmptyMessage.ActionRow",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.Content",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.Item",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.ItemActions",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.ItemAction",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.Link",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.Separator",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.Trigger",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.Sub",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.SubTrigger",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.SubContent",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.CheckboxItem",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.RadioGroup",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Menu",
+    "to": "Menu.RadioItem",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Popover",
+    "to": "Popover.Trigger",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Popover",
+    "to": "Popover.Content",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "RadioGroup",
+    "to": "RadioGroup.Item",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "SegmentedControl",
+    "to": "SegmentedControl.Option",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Tooltip",
+    "to": "Tooltip.Root",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Tooltip",
+    "to": "Tooltip.Content",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Tooltip",
+    "to": "Tooltip.Trigger",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Tooltip",
+    "to": "Tooltip.TriggerDecorator",
+    "type": "複合コンポーネントの公開メンバー"
+  },
+  {
+    "from": "Select",
+    "to": "SelectControl",
+    "type": "内部構成"
+  },
+  {
+    "from": "ButtonLink",
+    "to": "AppsSDKUIProvider",
+    "type": "ルーター設定参照"
+  },
+  {
+    "from": "TextLink",
+    "to": "AppsSDKUIProvider",
+    "type": "ルーター設定参照"
+  },
+  {
+    "from": "CopyButton",
+    "to": "Button",
+    "type": "内部構成"
+  },
+  {
+    "from": "CopyButton",
+    "to": "Animate",
+    "type": "内部構成"
+  },
+  {
+    "from": "CodeBlockBase.CopyButton",
+    "to": "CopyButton",
+    "type": "内部構成"
+  },
+  {
+    "from": "Select",
+    "to": "Tooltip",
+    "type": "条件付きの内部構成"
+  },
+  {
+    "from": "AvatarGroup",
+    "to": "Avatar",
+    "type": "利用例の構成"
+  },
+  {
+    "from": "AnimateLayoutGroup",
+    "to": "AnimateLayout",
+    "type": "レイアウト計測の協調"
+  },
+  {
+    "from": "Markdown",
+    "to": "CodeBlock",
+    "type": "コード描画構成"
+  }
+]

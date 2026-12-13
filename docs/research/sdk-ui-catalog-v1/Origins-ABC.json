@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "rule": "同一部品IDに出典と関係を追加。収集候補と正式採用を別管理。",
+  "A": {
+    "purpose": "ChatGPT、他社AI、一般アプリ、Web、OS、ゲーム、CAD等の選択的実観測",
+    "records": [
+      {
+        "id": "GAP-001",
+        "source": "Siri K-01 研究記録に由来",
+        "state": "既存候補、今回独立観測なし",
+        "project_issue": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/136"
+      }
+    ]
+  },
+  "B": {
+    "ledger": "Catalogue.json",
+    "public_api": "API.json"
+  },
+  "C": {
+    "ledger": "Museum-171.json",
+    "rule": "独自実装と公式APIを混同しない"
+  }
+}

@@ -1,0 +1,30 @@
+﻿SDKモジュール,日本語名,分類,v10直接,v11直接,v11展示ID,v11対応ステータス,所見
+Alert,通知・警告,状態,True,False,86 43 44 45,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+AppsSDKUIProvider,UI共通設定,基盤,False,False,,専用展示未確認,既存v10でも未使用。公開ライブラリのProviderとChatGPT内のホスト連携は別。
+Avatar,アバター,表示,False,False,30,Museum独自・部分対応,#30はプロフィール用の文字表示。AvatarGroupや画像フォールバックは未確認。
+Badge,バッジ,表示,True,False,,専用展示未確認,専用v11展示は未確認だが、隔離v10にSDK直接利用あり。
+Button,ボタン,操作,True,False,82 1 2 3 4 5 6 7 8 9 10 11 12,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Checkbox,チェックボックス,入力・選択,False,False,14 119,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+CodeBlock,コードブロック,内容,False,False,87 103,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+DatePicker,日付選択,入力・選択,False,False,19 133,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+DateRangePicker,日付範囲選択,入力・選択,False,False,100,Museum独自・部分対応,#100は開始・終了の入力と逆順検査。カレンダーグリッドなし。
+EmptyMessage,空状態の案内,状態,False,False,104,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Icon,アイコン,表示,False,False,3,Museum独自・部分対応,#3は字形付きボタン。SDKの745個のSVG実装とは別。
+Image,画像,表示,False,False,,専用展示未確認,CSS背景のカードを画像部品と数えない。
+Indicator,進行表示,状態,False,False,27 49 58 62 63 65 67 68,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Input,入力欄,入力・選択,False,False,17 21 22 23 107,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Markdown,Markdown表示,内容,False,False,103,Museum独自・部分対応,#103は限定された自作の表示。公式の解析・拡張機能とは別。
+Menu,メニュー,操作,False,False,38 99,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Popover,ポップオーバー,操作,False,False,101,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+RadioGroup,ラジオ項目群,入力・選択,False,False,15 28,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+SegmentedControl,区切り切替,入力・選択,False,False,84 37,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Select,選択メニュー,入力・選択,True,False,16 95 96,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+SelectControl,選択の起点,操作,False,False,16 95,Museum独自・部分対応,#16のネイティブ選択と#95のコンボボックスは参考。トリガー専用契約とは異なる。
+ShimmerText,きらめき文字,状態,False,False,102 64,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Slider,スライダー,入力・選択,False,False,13 106,Museum独自・部分対応,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Switch,スイッチ,入力・選択,True,False,85 6,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+TagInput,タグ入力,入力・選択,False,False,83 53,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+TextLink,テキストリンク,操作,False,False,,専用展示未確認,#34/#69のリンク風操作はボタン。R1のlink定義と専用実装を区別。
+Textarea,複数行入力,入力・選択,False,False,18 103,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Tooltip,ツールチップ,操作,True,False,47 8,Museum独自・教材あり,名前・用途を照合した比較対象。API・操作の同等性を保証しない。
+Transition,遷移・動き,動き,False,False,105 57 60 61,Museum独自・部分対応,#105は自作モーション。公開される5つのReact部品との同一性は未確認。
