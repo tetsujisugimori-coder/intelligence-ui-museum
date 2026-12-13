@@ -1,0 +1,101 @@
+{
+  "schema": "ium-r6-gap/v1",
+  "fixedBaseline": "d4ed685618f95d2e5d1eccacb823a95c0f3fe181",
+  "mainExhibits": 171,
+  "exhibitClasses": 11,
+  "relations": {
+    "uses": 617,
+    "contains": 81,
+    "sharesKey": 2
+  },
+  "unknownRows": 743,
+  "typeDefinitions": {
+    "basic": {
+      "used": 16,
+      "total": 17
+    },
+    "compound": {
+      "used": 14,
+      "total": 14
+    },
+    "functional": {
+      "used": 19,
+      "total": 19
+    },
+    "AI": {
+      "used": 6,
+      "total": 7
+    },
+    "visualize": {
+      "used": 12,
+      "total": 12,
+      "taggedExhibits": 73
+    }
+  },
+  "gaps": [
+    {
+      "id": "R6-C01",
+      "category": 3,
+      "title": "選択範囲をAIへ渡す",
+      "basis": "公式資料と既存Selectionの契約比較。Canvasは対象範囲の選択、変更、復元を説明。",
+      "source": "https://openai.com/index/introducing-canvas/",
+      "relation": "Loading Selection、R4編集",
+      "owner": "IUM：範囲→提案→取消／Loading：汎用選択",
+      "status": "比較対象。自らの製品操作は未観測",
+      "priority": "高"
+    },
+    {
+      "id": "R6-C02",
+      "category": 2,
+      "title": "外部結果をUIにつなぐ受領票",
+      "basis": "公式MCP Apps仕様、今回の公開GitHub固定ファイルの取得受領票。",
+      "source": "https://developers.openai.com/plugins/build/chatgpt-ui",
+      "relation": "Tool status／Tool Call Inspector／EAM",
+      "owner": "IUM：対話文脈／検証研究は参照",
+      "status": "固定受領票試作。ChatGPT内接続未試験",
+      "priority": "高"
+    },
+    {
+      "id": "R6-C03",
+      "category": 3,
+      "title": "進捗表示と実行結果の検証",
+      "basis": "公式Deep researchは進捗確認と途中変更を説明。既存展示で状態表示あり。",
+      "source": "https://openai.com/index/introducing-deep-research/",
+      "relation": "Loading Progress、#68／#167",
+      "owner": "Loading基礎＋IUMの対話・根拠",
+      "status": "参照のみ／根拠と状態は別欄",
+      "priority": "中"
+    },
+    {
+      "id": "GAP-001",
+      "category": 4,
+      "title": "対話内メモカード",
+      "basis": "既存 #136 にSiri側観測。ChatGPTでの同等実装・提供範囲はUNKNOWN。",
+      "source": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/136",
+      "relation": "#134、R2E、Memo-Nexus、ChatGPT inner tools",
+      "owner": "IUM研究／Memo-Nexus保存契約",
+      "status": "既存へ参照。実ノート未接続",
+      "priority": "高"
+    },
+    {
+      "id": "R6-C04",
+      "category": 6,
+      "title": "音声・マルチモーダル停止時の焦点回復",
+      "basis": "利用者・端末別の観測と既存実装照合が未完。",
+      "relation": "R1実アクセシビリティUNKNOWN",
+      "owner": "未定",
+      "status": "UNKNOWN",
+      "priority": "中"
+    },
+    {
+      "id": "R6-O01",
+      "category": 5,
+      "title": "その他候補：静的閲覧のための要点・折りたたみ",
+      "basis": "添付の実機報告で、入力できないと意味まで分からなくなった。既存 disclosure はある。",
+      "relation": "既存開閉機能を再利用。一般部品は不在と断定しない。",
+      "owner": "Loadingの一般表現に参照、IUMは配布の要点",
+      "status": "部品の新規追加ではなく配布規則",
+      "priority": "高"
+    }
+  ]
+}

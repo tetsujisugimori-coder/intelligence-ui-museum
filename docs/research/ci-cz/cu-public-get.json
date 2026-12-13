@@ -1,0 +1,19 @@
+{
+  "id": "CU-PUBLIC-GET-001",
+  "route": "GitHub connector fetch_file (public read only)",
+  "request": {
+    "repo": "tetsujisugimori-coder/intelligence-ui-museum",
+    "ref": "d4ed685618f95d2e5d1eccacb823a95c0f3fe181",
+    "path": "docs/research/r4-phase3/history-compare.mjs"
+  },
+  "observedAtUTC": "2026-12-13T10:39:30.364Z",
+  "approval": "user-authorized read-only scope; no host approval prompt tested",
+  "execution": "COMPLETED",
+  "bytes": 8029,
+  "verifiedGitBlob": "b0dfe6db59c770582d3d8f1e2770e55c1e5b6c51",
+  "verification": "PASS",
+  "negative": "incorrect expected digest rejected locally",
+  "retry": "NOT_TESTED",
+  "chatgptMcpUi": "NOT_TESTED",
+  "memoPrivateData": "NOT_ACCESSED"
+}

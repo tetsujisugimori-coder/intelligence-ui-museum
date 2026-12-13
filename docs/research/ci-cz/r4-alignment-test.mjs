@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {compareHistory} from '../r4-phase3/history-compare.mjs';
+import {compareCorrespondingFrames,exercise} from './event-alignment.mjs';
+const all=Object.fromEntries(['normal','duplicate','missing','reversed','display'].map(k=>[k,exercise(k)]));
+assert.deepEqual(Object.fromEntries(Object.entries(all).map(([k,v])=>[k,v.sameEventDifferences])),{normal:0,duplicate:0,missing:3,reversed:2,display:1});
+const d=all.duplicate;
+assert.equal(d.chronologicalStateEqual,false);assert.equal(d.chronologicalHistoryEqual,false);assert.equal(d.finalStateEqual,true);
+assert.deepEqual(d.unpaired,[{key:'03+repeat',side:'variant'}]);
+assert.deepEqual(d.paired.find(k=>k.key==='04'),{key:'04',normalSlot:4,variantSlot:5,differences:[]});
+const report=compareHistory('duplicate'), before=JSON.stringify(report);
+compareCorrespondingFrames(report);
+assert.equal(JSON.stringify(report),before);
+assert.equal(compareCorrespondingFrames({...report,format:'v0'}).status,'HOLD_UNSUPPORTED_FORMAT');
+const ambiguous=structuredClone(report);ambiguous.rows[1].right.key='00';
+assert.equal(compareCorrespondingFrames(ambiguous).status,'HOLD_AMBIGUOUS_ID');
+console.log(JSON.stringify({tests:9,syntheticOnly:true,all},null,2));

@@ -1,0 +1,342 @@
+{
+  "checks": 48,
+  "results": [
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": true,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "file",
+      "javaScriptEnabled": false,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": true,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "http",
+      "javaScriptEnabled": false,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": true,
+      "id": "r5-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r4-new",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r4-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r5-old",
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "transport": "https",
+      "javaScriptEnabled": false,
+      "id": "r5-new",
+      "ok": true
+    }
+  ],
+  "tls": "loopback self-signed, certificate errors bypassed only in the test browser; not trusted HTTPS/iPhone"
+}

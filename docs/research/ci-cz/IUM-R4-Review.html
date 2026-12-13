@@ -1,0 +1,586 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xi5mz7HpXmeLJfkopmrDNsZj/QPmQCrsIJa+Ud1++7s='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IUM R4 正常・異常履歴比較</title><style>:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+  --paper: #eef3f0;
+  --panel: #fcfdfb;
+  --subtle: #f1f6f3;
+  --ink: #142b26;
+  --muted: #425954;
+  --rule: #c6d6cf;
+  --accent: #125b49;
+  --accent-ink: #fff;
+  --banner: #10372e;
+  --banner-ink: #f1faf4;
+  --warn: #852f23;
+  --focus: #b05b00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15241f;
+    --panel: #1d2f28;
+    --subtle: #223a31;
+    --ink: #e5f0e9;
+    --muted: #bccfc3;
+    --rule: #58726a;
+    --accent: #9cd9c4;
+    --accent-ink: #17342b;
+    --banner: #10271f;
+    --banner-ink: #f1faf4;
+    --warn: #ffb4a7;
+    --focus: #ffb36a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); overflow-wrap: anywhere; }
+h1, h2, h3, h4, p { margin: 0; }
+h2 { font-size: 1.18rem; }
+h3 { font-size: 1.08rem; }
+h4 { font-size: 1rem; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; min-inline-size: 0; max-inline-size: 100%; }
+button, select, input:not([type="checkbox"]), textarea {
+  border: 1px solid var(--rule);
+  border-radius: .45rem;
+  color: var(--ink);
+  background: var(--panel);
+}
+button {
+  min-block-size: 2.75rem;
+  padding: .45rem .75rem;
+  white-space: normal;
+  text-align: center;
+  cursor: pointer;
+}
+button:disabled { opacity: .58; cursor: default; }
+button:not(:disabled):hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); font-weight: 650; }
+button.caution { color: var(--warn); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+input:not([type="checkbox"]), select, textarea { display: block; inline-size: 100%; min-block-size: 2.55rem; padding: .35rem .5rem; }
+select { contain: layout paint; text-overflow: ellipsis; }
+label { display: grid; gap: .25rem; font-size: .9rem; }
+figure { margin: 0; }
+summary { font-weight: 650; cursor: pointer; }
+.skip { position: absolute; inset-inline-start: .5rem; inset-block-start: .5rem; z-index: 5; padding: .5rem; background: var(--panel); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.masthead { background: var(--banner); color: var(--banner-ink); border-bottom: .25rem solid #579982; }
+.mast-inner {
+  max-inline-size: 90rem;
+  margin-inline: auto;
+  padding: clamp(1.1rem, 3.5vw, 3rem) clamp(.75rem, 3vw, 2.75rem);
+  display: flex; align-items: end; gap: 1rem 3rem; flex-wrap: wrap; justify-content: space-between;
+}
+.museum-name { color: #b0dbc8; font-weight: 700; font-size: .8rem; letter-spacing: .045em; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.8rem); letter-spacing: -.04em; line-height: 1.16; margin: .3rem 0 .55rem; }
+h1 span { font-size: .63em; letter-spacing: 0; color: #b0dbc8; }
+.mode { display: flex; flex-wrap: wrap; border-radius: .6rem; flex: 0 1 auto; gap: .25rem; padding: .25rem; background: #245145; }
+.mode button { border: 1px solid transparent; background: transparent; color: #f1faf4; padding-inline: .8rem; }
+.mode button[aria-pressed="true"] { color: #17342b; background: #e3f4ea; font-weight: 700; }
+
+#workspace { width: min(100%, 90rem); padding: clamp(.75rem, 2.8vw, 2.5rem); margin-inline: auto; }
+#workspace[data-mode="normal"] { max-inline-size: 66rem; }
+#workspace[data-mode="debug"] { display: grid; gap: 1rem; grid-template-columns: minmax(0, .9fr) minmax(0, 1.05fr); align-items: start; }
+.live, .debug { min-inline-size: 0; display: grid; gap: .75rem; }
+.section-lead { display: flex; gap: .35rem 1rem; flex-wrap: wrap; align-items: start; justify-content: space-between; }
+.section-lead h2 { margin-bottom: .2em; }
+.section-lead p, .muted, .help { color: var(--muted); font-size: .9rem; }
+.section-lead .count { margin: .15rem 0; white-space: normal; font-weight: 650; }
+.pane, .stage-group, .stage-control { background: var(--panel); border: 1px solid var(--rule); border-radius: .7rem; min-inline-size: 0; }
+.pane { padding: clamp(.6rem, 2.3vw, 1.05rem); }
+.pane > :is(h2, p, label, form) + * { margin-top: .55rem; }
+.stage-group { padding: clamp(.5rem, 1.8vw, 1rem); }
+.stage-group .stage-group { background: var(--subtle); }
+.stage-head { margin-block-end: .55rem; display: grid; gap: .1rem; }
+.stage-content, #preview { display: grid; gap: .65rem; min-inline-size: 0; }
+.stage-content[data-layout="grid"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.stage-control { padding: .7rem; }
+.stage-control :is(p, ul) + * { margin-top: .4rem; }
+.stage-control label { font-weight: 650; }
+.stage-control input[disabled] { background: var(--subtle); opacity: .85; }
+.toggle { display: flex; align-items: center; gap: .55rem; min-block-size: 2.75rem; }
+.toggle input { inline-size: 1.22rem; block-size: 1.22rem; accent-color: var(--accent); flex: 0 0 auto; }
+.plan-results { padding: 0; list-style: none; margin: .45rem 0 0; }
+.plan-results li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .5rem; padding-block: .22rem; border-top: 1px solid var(--rule); }
+.plan-results li strong { color: var(--accent); }
+.plan-results li [data-plan-state="予算超過"] { color: var(--warn); }
+.live-feedback { margin: 0; min-block-size: 1.5rem; font-size: .95rem; }
+.live-feedback[data-error="true"] { color: var(--warn); font-weight: 650; }
+
+.tree { margin: .4rem 0; padding-inline-start: 0; list-style: none; }
+.tree .tree { margin: .1rem 0 .15rem .18rem; padding-inline-start: .45rem; border-inline-start: 1px solid var(--rule); }
+.tree li { min-inline-size: 0; }
+.tree-node {
+  inline-size: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  text-align: start; padding: .24rem .45rem; border-color: transparent; gap: .12rem .6rem; min-block-size: 2.75rem;
+}
+.tree-node[aria-pressed="true"] { border-color: var(--accent); background: var(--subtle); }
+.tree-node small { color: var(--muted); font-size: .8rem; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-items: end; gap: .45rem .6rem; }
+.tools { border-top: 1px solid var(--rule); padding-top: .6rem; margin-top: .65rem; }
+.button-row { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+#apply-properties { margin-top: .55rem; }
+.data-list { display: grid; grid-template-columns: minmax(0, .58fr) minmax(0, 1fr); gap: .26rem .6rem; border-top: 1px solid var(--rule); padding-top: .6rem; margin-bottom: 0; }
+.data-list dt { color: var(--muted); font-size: .84rem; }
+.data-list dd { margin: 0; min-inline-size: 0; font-size: .84rem; }
+.state-details { margin-top: .65rem; }
+.state-list { padding-inline-start: 1.25rem; margin: .35rem 0; }
+.state-list li { margin-top: .28rem; }
+.diff-list { padding-inline-start: 1.2rem; margin-block: .45rem; }
+.diff-list li { margin-block: .36rem; }
+.diff-value, .event-status { color: var(--muted); font-size: .88rem; }
+.diff-value { display: block; }
+#json-panel { margin-top: .6rem; }
+#json-panel > :not(summary) { margin-top: .42rem; }
+#json-input { font: .8rem/1.45 ui-monospace, monospace; resize: vertical; overflow-wrap: anywhere; }
+#event-detail p { margin-top: .42rem; }
+.replay-tools { border-top: 1px solid var(--rule); padding-top: .45rem; }
+@media (max-width: 770px) {
+  #workspace[data-mode="debug"] { grid-template-columns: minmax(0, 1fr); }
+  .mast-inner { align-items: start; }
+}
+@media (max-width: 375px) {
+  .plan-results li { grid-template-columns: minmax(0, 1fr); }
+  .tree .tree { padding-inline-start: .25rem; margin-inline-start: .08rem; }
+}
+
+.tree li[data-changed="true"] > .tree-node { outline: 3px solid #ad5b00; outline-offset: 2px; }
+
+.compare-grid{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}.compare-grid article{min-width:0;padding:.75rem;background:var(--subtle);border:1px solid var(--rule);border-radius:.6rem}.compare-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}.compare-grid li{overflow-wrap:anywhere}#compare-export{color:var(--accent)}#history-compare{margin-block:1rem;overflow-wrap:anywhere}
+
+body{padding:1rem;max-width:76rem;margin:auto;overflow-wrap:anywhere}code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.preview-notice{padding:.75rem;border:1px solid currentColor;border-radius:.45rem}
+</style></head><body><main><h1>R4 履歴比較</h1>
+<p>操作の記録を見比べる合成教材です。ここでは予算を入力・保存しません。</p>
+<p id="preview-notice" class="preview-notice">操作部が表示されない場合、このプレビューでは操作できません。例：予算変更が一度余分に記録されても、最後の予算と内訳は同じです。</p>
+<p>研究固定: <code>d4ed685618f95d2e5d1eccacb823a95c0f3fe181</code> / tree <code>9572542034552ea8e0c498c1f12e7f3f6977080e</code>。生成ID <code>IUM-BPCH-DIFF-d4ed685618f9</code>。生成日時 2026-12-13T15:17:17+09:00。</p><section id="history-compare" class="pane" hidden aria-labelledby="compare-title">
+  <h2 id="compare-title">正常・異常履歴比較</h2>
+  <p>R4の旅行予算モデルから作る合成対照です。実DOMの採取記録でも実機試験でもありません。編集・保存・再生中の状態を書き換えません。</p>
+  <p>「重複：予算入力」は、同じ予算を余分に一度入力した試験例です。「比較条件」で選び、「最初の差分へ」を押します。</p>
+  <label>比較条件 <select id="compare-case"></select></label>
+  <label>観測段階 <select id="compare-position"></select></label>
+  <div class="button-row"><button type="button" id="compare-first">最初の差分へ</button></div>
+  <p id="compare-cause"></p>
+  <p id="compare-summary"></p>
+  <div aria-live="polite"><p id="compare-diff"></p><p id="compare-first-all"></p></div>
+  <div class="compare-grid">
+    <article><h3>正常側</h3><p id="compare-normal-event"></p>
+      <h4>表示観測の模式表示</h4><ul id="compare-normal-show"></ul>
+      <details><summary>構成ツリー</summary><pre id="compare-normal-tree"></pre></details>
+      <details><summary>属性・入力</summary><pre id="compare-normal-state"></pre></details>
+    </article>
+    <article><h3>対照側</h3><p id="compare-variant-event"></p>
+      <h4>表示観測の模式表示</h4><ul id="compare-variant-show"></ul>
+      <details><summary>構成ツリー</summary><pre id="compare-variant-tree"></pre></details>
+      <details><summary>属性・入力</summary><pre id="compare-variant-state"></pre></details>
+    </article>
+  </div>
+</section></main><script>
+const kinds = Object.freeze({group: 'グループ', amount: '金額入力', toggle: 'スイッチ', decision: '予算判定'});
+const version = 'r4-phase2/v1';
+const maxDepth = 5;
+const maxNodes = 24;
+const maxEvents = 180;
+const recordByteLimit = 1_500_000;
+
+const fail = message => { throw new RangeError(message); };
+const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value) &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(value));
+const shape = (value, keys) => plain(value) && Object.keys(value).length === keys.length &&
+  keys.every(key => Object.hasOwn(value, key));
+const identifier = value => typeof value === 'string' && /^[a-z][a-z0-9-]{0,28}$/.test(value);
+const withinBudget = value => Number.isSafeInteger(value) && value >= 0 && value <= 1_000_000;
+const common = ['id', 'kind', 'parent', 'label', 'description', 'visibleWhen', 'disabledWhen'];
+const kindFields = {group: ['layout'], amount: ['initial'], toggle: ['initial'], decision: ['source']};
+
+function component(id, kind, parent, properties) {
+  const defaults = {group: {layout: 'stack'}, amount: {initial: 50000}, toggle: {initial: false}, decision: {source: null}};
+  return {id, kind, parent, label: kinds[kind], description: '', visibleWhen: null, disabledWhen: null,
+    ...defaults[kind], ...properties};
+}
+
+const condition = (source, equals) => ({source, equals});
+const seed = () => [
+  component('trip', 'group', null, {label: '日帰り旅行プラン', description: '架空の費用で予算の条件を試します。'}),
+  component('inputs', 'group', 'trip', {label: '旅行の条件', layout: 'stack'}),
+  component('budget', 'amount', 'inputs', {label: '旅行予算', description: '0〜1,000,000円の整数。'}),
+  component('detail-switch', 'toggle', 'inputs', {label: '内訳を表示', initial: true}),
+  component('lock-budget', 'toggle', 'inputs', {label: '予算入力をロック'}),
+  component('summary', 'decision', 'trip', {label: '予算内の候補', source: 'budget'}),
+  component('details', 'group', 'trip', {label: '比較条件', description: '内訳スイッチで、このグループごと表示を切り替えます。',
+    visibleWhen: condition('detail-switch', true)}),
+  component('detail-summary', 'decision', 'details', {label: '候補の内訳', source: 'budget',
+    description: '親グループが非表示になっても予算値は保持します。'}),
+].map(node => node.id === 'budget' ? {...node, disabledWhen: condition('lock-budget', true)} : node);
+
+function assertCondition(value, nodes) {
+  if (value === null) return;
+  if (!shape(value, ['source', 'equals']) || typeof value.equals !== 'boolean' ||
+      nodes.get(value.source)?.kind !== 'toggle') fail('条件には既存のスイッチが必要です。');
+}
+
+function assertGraph(nodes) {
+  const visiting = new Set();
+  const visited = new Set();
+  function visit(id) {
+    if (visiting.has(id)) fail('親子関係または条件参照が循環しています。');
+    if (visited.has(id)) return;
+    visiting.add(id);
+    const node = nodes.get(id);
+    for (const dependency of [node.parent, node.visibleWhen?.source, node.disabledWhen?.source, node.source]) {
+      if (dependency) visit(dependency);
+    }
+    visiting.delete(id);
+    visited.add(id);
+  }
+  for (const id of nodes.keys()) visit(id);
+  for (const node of nodes.values()) {
+    let depth = 1;
+    let parent = node.parent;
+    while (parent !== null) {
+      depth++;
+      parent = nodes.get(parent).parent;
+    }
+    if (depth > maxDepth) fail('入れ子は5階層までです。');
+  }
+}
+
+function assertComposition(items) {
+  if (!Array.isArray(items) || items.length > maxNodes) fail('部品は24個までです。');
+  const nodes = new Map();
+  for (const node of items) {
+    if (!plain(node) || typeof node.kind !== 'string' || !Object.hasOwn(kindFields, node.kind) ||
+        !shape(node, [...common, ...kindFields[node.kind]]) || !identifier(node.id)) fail('部品の定義が不正です。');
+    if (nodes.has(node.id)) fail('同じIDの部品がすでに存在します。');
+    if (typeof node.label !== 'string' || !node.label.trim() || node.label.length > 40 ||
+        typeof node.description !== 'string' || node.description.length > 120) fail('ラベルは1〜40文字、補足は120文字までです。');
+    if (node.kind === 'group' && !['stack', 'grid'].includes(node.layout)) fail('配置を縦並びか横並びから選んでください。');
+    if (node.kind === 'amount' && !withinBudget(node.initial) ||
+        node.kind === 'toggle' && typeof node.initial !== 'boolean') fail('初期値の型または範囲が不正です。');
+    nodes.set(node.id, node);
+  }
+  for (const node of nodes.values()) {
+    if (node.parent !== null && nodes.get(node.parent)?.kind !== 'group') fail('移動先には既存のグループを選んでください。');
+    assertCondition(node.visibleWhen, nodes);
+    assertCondition(node.disabledWhen, nodes);
+    if (node.kind === 'decision' && node.source !== null && nodes.get(node.source)?.kind !== 'amount') {
+      fail('予算判定の接続先には金額入力が必要です。');
+    }
+  }
+  assertGraph(nodes);
+}
+
+function initialSession() {
+  const items = seed();
+  const inputs = Object.fromEntries(items.filter(node => Object.hasOwn(node, 'initial')).map(node => [node.id, node.initial]));
+  return {version, items, inputs, operations: [], events: []};
+}
+
+function plansFor(amount) {
+  return [
+    {id: 'A', name: '海辺のコース', cost: 48000},
+    {id: 'B', name: '山あいのコース', cost: 60000},
+    {id: 'C', name: '未見積もりのコース', cost: null},
+  ].map(plan => ({...plan, status: plan.cost === null ? '不明' : amount === null ? '未接続' :
+    plan.cost <= amount ? '予算内' : '予算超過'}));
+}
+
+function project(session) {
+  const rows = [];
+  function descend(parent, ancestor, depth) {
+    session.items.filter(node => node.parent === parent).forEach((node, index) => {
+      const ownVisibility = node.visibleWhen === null || session.inputs[node.visibleWhen.source] === node.visibleWhen.equals;
+      const ownDisabled = node.disabledWhen !== null && session.inputs[node.disabledWhen.source] === node.disabledWhen.equals;
+      const inputId = node.kind === 'decision' ? node.source : Object.hasOwn(node, 'initial') ? node.id : null;
+      const value = inputId !== null && Object.hasOwn(session.inputs, inputId) ? session.inputs[inputId] : null;
+      const row = {id: node.id, parent, kind: node.kind, label: node.label, description: node.description,
+        order: index + 1, depth, layout: node.layout ?? null, source: node.source ?? null,
+        visible: ownVisibility && ancestor.visible, disabled: ownDisabled || ancestor.disabled, value,
+        visibleWhen: node.visibleWhen, disabledWhen: node.disabledWhen,
+        visibilityCause: !ancestor.visible ? ancestor.id : ownVisibility ? null : node.visibleWhen.source,
+        disabledCause: ancestor.disabled ? ancestor.id : ownDisabled ? node.disabledWhen.source : null};
+      rows.push(row);
+      descend(node.id, row, depth + 1);
+    });
+  }
+  descend(null, {visible: true, disabled: false}, 1);
+  return rows;
+}
+
+const operations = {
+  add: ['id', 'kind', 'parent'],
+  edit: ['id', 'label', 'description', 'visibleWhen', 'disabledWhen', 'layout', 'source'],
+  move: ['id', 'parent', 'index'],
+  remove: ['id'],
+  input: ['id', 'value'],
+};
+const nullableId = value => value === null || identifier(value);
+const operationCondition = value => value === null || shape(value, ['source', 'equals']) &&
+  identifier(value.source) && typeof value.equals === 'boolean';
+function supportedOperation(op) {
+  if (!plain(op) || typeof op.type !== 'string' || !Object.hasOwn(operations, op.type) ||
+      !shape(op, ['type', ...operations[op.type]]) || !identifier(op.id)) return false;
+  switch (op.type) {
+    case 'add': return typeof op.kind === 'string' && op.kind.length <= 30 && nullableId(op.parent);
+    case 'edit': return typeof op.label === 'string' && op.label.length <= 160 &&
+      typeof op.description === 'string' && op.description.length <= 480 && operationCondition(op.visibleWhen) &&
+      operationCondition(op.disabledWhen) && (op.layout === null || typeof op.layout === 'string' && op.layout.length <= 16) &&
+      nullableId(op.source);
+    case 'move': return nullableId(op.parent) && Number.isSafeInteger(op.index);
+    case 'input': return typeof op.value === 'boolean' || Number.isFinite(op.value) ||
+      typeof op.value === 'string' && op.value.length <= 32;
+    default: return true;
+  }
+}
+
+function removeTree(items, id) {
+  const removed = new Set([id]);
+  function include(parent) {
+    for (const child of items.filter(node => node.parent === parent)) {
+      removed.add(child.id);
+      include(child.id);
+    }
+  }
+  include(id);
+  const result = items.filter(node => !removed.has(node.id));
+  if (result.some(node => [node.source, node.visibleWhen?.source, node.disabledWhen?.source].some(value => removed.has(value)))) {
+    fail('別の部品が参照しています。参照や条件を外してから削除してください。');
+  }
+  return {items: result, removed};
+}
+
+function apply(items, inputs, before, op) {
+  const existing = items.find(node => node.id === op.id);
+  if (op.type !== 'add' && !existing) fail('操作の対象となる部品が見つかりません。');
+  switch (op.type) {
+    case 'add': {
+      if (!Object.hasOwn(kinds, op.kind)) fail('登録されていない部品です。');
+      const added = component(op.id, op.kind, op.parent);
+      items.push(added);
+      if (Object.hasOwn(added, 'initial')) inputs[added.id] = added.initial;
+      break;
+    }
+    case 'edit': {
+      const {label, description, visibleWhen, disabledWhen, layout, source} = op;
+      Object.assign(existing, {label: label.trim(), description, visibleWhen, disabledWhen});
+      if (existing.kind === 'group') existing.layout = layout;
+      else if (layout !== null) fail('配置属性はグループにだけ設定できます。');
+      if (existing.kind === 'decision') existing.source = source;
+      else if (source !== null) fail('金額の参照先は予算判定にだけ設定できます。');
+      break;
+    }
+    case 'move': {
+      const ordered = items.filter(node => node !== existing);
+      const siblings = ordered.filter(node => node.parent === op.parent);
+      if (op.index < 0 || op.index > siblings.length) fail('移動先の位置が範囲外です。');
+      const next = siblings[op.index];
+      const last = siblings.at(-1);
+      const at = next ? ordered.indexOf(next) : last ? ordered.indexOf(last) + 1 : ordered.length;
+      ordered.splice(at, 0, {...existing, parent: op.parent});
+      items = ordered;
+      break;
+    }
+    case 'remove': {
+      const cut = removeTree(items, op.id);
+      items = cut.items;
+      for (const id of cut.removed) delete inputs[id];
+      break;
+    }
+    case 'input': {
+      const view = before.find(row => row.id === op.id);
+      if (!view.visible) fail('非表示の部品には入力できません。');
+      if (view.disabled) fail('操作不能の部品には入力できません。');
+      if (existing.kind === 'amount' && withinBudget(op.value) || existing.kind === 'toggle' && typeof op.value === 'boolean') {
+        inputs[op.id] = op.value;
+      } else fail('部品の入力型または値の範囲が不正です。');
+      break;
+    }
+  }
+  assertComposition(items);
+  return {items, inputs};
+}
+
+function changesBetween(before, after) {
+  const old = new Map(before.map(row => [row.id, row]));
+  const next = new Map(after.map(row => [row.id, row]));
+  return [...new Set([...old.keys(), ...next.keys()])].flatMap(id => {
+    const from = old.get(id) ?? null;
+    const to = next.get(id) ?? null;
+    if (JSON.stringify(from) === JSON.stringify(to)) return [];
+    const fields = Object.keys(from ?? to).filter(key => key !== 'id' && JSON.stringify(from?.[key]) !== JSON.stringify(to?.[key]));
+    return [{id, fields, before: from, after: to}];
+  });
+}
+
+function perform(session, op) {
+  if (!supportedOperation(op)) fail('操作の形式が不正です。');
+  if (session.operations.length >= maxEvents) fail('操作記録が上限です。書き出してから初期状態に戻してください。');
+  const before = project(session);
+  let state = {items: session.items, inputs: session.inputs};
+  let reason = '';
+  try {
+    const candidate = apply(structuredClone(session.items), structuredClone(session.inputs), before, op);
+    state = candidate;
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    reason = error.message;
+  }
+  const changes = reason ? [] : changesBetween(before, project(state));
+  const event = {sequence: session.events.length + 1, action: op.type, from: op.id,
+    result: reason ? 'rejected' : 'accepted', reason, changes};
+  return {...session, ...state, operations: [...session.operations, structuredClone(op)], events: [...session.events, event]};
+}
+
+function replay(ops, until = ops.length) {
+  if (!Array.isArray(ops) || ops.length > maxEvents || !Number.isInteger(until) || until < 0 || until > ops.length) {
+    fail('操作列または再生位置が不正です。');
+  }
+  return ops.slice(0, until).reduce(perform, initialSession());
+}
+
+function equal(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+  if (Array.isArray(a) && a.length !== b.length) return false;
+  const keys = Object.keys(b);
+  return Object.keys(a).length === keys.length && keys.every(key => Object.hasOwn(a, key) && equal(a[key], b[key]));
+}
+
+function encode(session) {
+  const raw = JSON.stringify(session);
+  if (new TextEncoder().encode(raw).length > recordByteLimit) fail('記録サイズが上限を超えています。');
+  return raw;
+}
+
+function restore(raw) {
+  if (typeof raw !== 'string' || raw.length > recordByteLimit || new TextEncoder().encode(raw).length > recordByteLimit) {
+    fail('JSONのサイズが上限を超えています。');
+  }
+  const data = JSON.parse(raw);
+  if (!shape(data, ['version', 'items', 'inputs', 'operations', 'events']) || data.version !== version) {
+    fail('この研究展示の記録形式に対応していません。');
+  }
+  const session = replay(data.operations);
+  if (!equal(data, session)) fail('構成・入力・イベントが操作列の再計算と一致しません。');
+  return session;
+}
+
+
+// Fixed synthetic operations from the R4 travel model. No editor is passed in.
+const make = () => [
+  {key:'01', op:{type:'add', id:'observed-group', kind:'group', parent:'trip'}},
+  {key:'02', op:{type:'input', id:'detail-switch', value:false}},
+  {key:'03', op:{type:'input', id:'budget', value:62000}},
+  {key:'04', op:{type:'input', id:'detail-switch', value:true}},
+];
+const cases = Object.freeze({
+  normal:'正常対照', missing:'欠落：グループの追加', duplicate:'重複：予算入力',
+  reversed:'順序逆転：予算と内訳', display:'表示観測だけ不一致',
+});
+const labels = {
+  event:'イベント', structure:'構成ツリー', attributes:'属性', internal:'内部状態', display:'表示観測（模擬）',
+};
+const dimensions = Object.freeze(labels);
+const sameFrameValue = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const obs = row => ({
+  id:row.id, label:row.label, disabled:row.disabled,
+  ...(row.kind === 'decision' ? {choices:plansFor(row.value).map(x=>[x.id,x.status])} :
+    {value:row.value}),
+});
+function snapshot(s, misobserve = false) {
+  const rows = project(s);
+  let shown = rows.filter(x=>x.visible).map(obs);
+  if (misobserve) shown = shown.filter(x=>x.id !== 'summary');
+  return {
+    structure:rows.map(({id,parent,kind,order,depth})=>({id,parent,kind,order,depth})),
+    attributes:rows.map(({id,label,description,visibleWhen,disabledWhen,layout,source})=>
+      ({id,label,description,visibleWhen,disabledWhen,layout,source})),
+    internal:{...s.inputs},
+    display:shown,
+  };
+}
+function compute(steps, fault) {
+  let s = initialSession();
+  const frames = [{key:'00', event:null, ...snapshot(s)}];
+  for (const {key,op} of steps) {
+    s = perform(s,op);
+    const {action,from,result,reason} = s.events.at(-1);
+    frames.push({key,event:{action,from,result,reason,argument:op},
+      ...snapshot(s, fault === 'display' && key === '03')});
+  }
+  return frames;
+}
+function compareHistory(fault) {
+  if (!Object.hasOwn(cases,fault)) throw new RangeError('不明な比較条件');
+  const normal = make();
+  let variant = make();
+  if (fault === 'missing') variant = variant.slice(1);
+  if (fault === 'duplicate') variant.splice(3,0,{...variant[2],key:'03+repeat'});
+  if (fault === 'reversed') [variant[1],variant[2]] = [variant[2],variant[1]];
+  const left = compute(normal), right = compute(variant,fault);
+  // Compare chronological slots without reordering either record; list each original key
+  // and its counterpart index separately to distinguish shifted events from changed data.
+  const counterpart = (target,key) => key == null ? null : ((i)=>i < 0 ? null : i)(target.findIndex(f=>f.key===key));
+  const rows = Array.from({length:Math.max(left.length,right.length)},(_,slot)=>{
+    const a = left[slot] ?? null, b = right[slot] ?? null;
+    const differences = Object.keys(dimensions).filter(key=>key === 'event'
+      ? a?.key !== b?.key || !sameFrameValue(a?.event,b?.event)
+      : a !== null && b !== null && !sameFrameValue(a[key],b[key]));
+    return {slot,left:a,right:b,leftKeyOnRight:counterpart(right,a?.key),rightKeyOnLeft:counterpart(left,b?.key),stateComparable:a!==null&&b!==null,differences};
+  });
+  const firstByDimension = Object.fromEntries(Object.keys(dimensions).map(key=>
+    [key,rows.find(row=>row.differences.includes(key))?.slot ?? null]));
+  const finalStateDifferences = Object.keys(dimensions).filter(key=>key !== 'event' &&
+    !sameFrameValue(left.at(-1)[key],right.at(-1)[key]));
+  return {format:'ium-r4-history-compare/v1', comparisonImplementation:'native-r4-history-compare/v1', mode:'synthetic', fault, rows,
+    first:rows.find(row=>row.differences.length)?.slot ?? null,
+    firstByDimension, finalStateDifferences, missingComparisonSlots:rows.filter(row=>!row.stateComparable).map(row=>row.slot),
+    eventHistoryEqual:firstByDimension.event === null,
+    intermediateStateEqual:['structure','attributes','internal','display'].every(k=>firstByDimension[k]===null),
+    finalStateEqual:finalStateDifferences.length===0};
+}
+
+function mountHistoryCompare(root) {
+  const by = id => root.querySelector('#'+id);
+  const scenario = by('compare-case'), position = by('compare-position');
+  const explanations = {normal:'同じ操作を両側で行う基準です。',missing:'異常側では最初の部品追加がありません。最終構成にも部品が残りません。',duplicate:'同じ予算入力が遅れてもう一度記録されます。最後の状態だけでは区別できません。',reversed:'内訳を隠す入力と予算変更の順番を入れ替えます。最後の状態だけでは区別できません。',display:'ステップ3で異常側の予算判定が見えなかった、という合成観測です。モデルの値は一致します。'};
+  const word = value => value ? '一致' : '不一致';
+  Object.entries(cases).forEach(([key,label])=>scenario.add(new Option(label,key)));
+  let report;
+  function render() {
+    const row = report.rows[Number(position.value)];
+    by('compare-summary').textContent = '履歴：'+word(report.eventHistoryEqual)+' ／ 途中状態（同じ段階）：'+word(report.intermediateStateEqual)+' ／ 最終状態：'+word(report.finalStateEqual)+(report.missingComparisonSlots.length ? ' ／ 片側に記録なし：'+report.missingComparisonSlots.join('、')+'（状態差分の集計外）' : '');
+    by('compare-cause').textContent = explanations[report.fault];
+    by('compare-diff').textContent = '段階 '+row.slot+'：'+(row.differences.map(x=>dimensions[x]).join('、')||'差分なし')+(row.stateComparable?'。':'。片側に記録がなく、状態は比較不可。')+'最初の差分：'+(report.first??'なし')+'。';
+    by('compare-first').disabled = report.first === null;
+    by('compare-first-all').textContent = Object.entries(report.firstByDimension).map(([k,v])=>dimensions[k]+' '+(v??'なし')).join(' ／ ');
+    for (const [key,side,match] of [['normal',row.left,row.leftKeyOnRight],['variant',row.right,row.rightKeyOnLeft]]) {
+      const ref = side?.key === '00' ? '初期状態' : side?.key ?? '記録なし';
+      by('compare-'+key+'-event').textContent = ref + (match === null ? '（対応なし）' : ' → 相手の段階 '+match) + (side?.event ? ' | '+side.event.action+' / '+side.event.from+' / '+side.event.result+' '+side.event.reason : '');
+      const list = by('compare-'+key+'-show'); list.replaceChildren();
+      for (const item of side?.display ?? []) {
+        const li=document.createElement('li');
+        li.textContent=item.label+' ['+item.id+']'+(item.choices ? '：'+item.choices.map(([id,s])=>id+' '+s).join('・') : item.value == null ? '' : '：'+item.value) + (item.disabled ? '（無効）':'');
+        list.append(li);
+      }
+      if (!list.childElementCount) {const li=document.createElement('li'); li.textContent='記録なし'; list.append(li);}
+      by('compare-'+key+'-tree').textContent = (side?.structure??[]).map(x=>'  '.repeat(x.depth-1)+x.id+' ('+x.kind+') '+x.order).join('\n') || '記録なし';
+      by('compare-'+key+'-state').textContent = side ? JSON.stringify({attributes:side.attributes,inputs:side.internal},null,2) : '記録なし';
+    }
+  }
+  function load(){
+    report=compareHistory(scenario.value);
+    position.replaceChildren(...report.rows.map(r=>new Option(r.slot===0?'初期状態':'段階 '+r.slot,String(r.slot))));
+    render();
+  }
+  scenario.addEventListener('change',load);
+  position.addEventListener('change',render);
+  by('compare-first').addEventListener('click',()=>{if(report.first!==null){position.value=String(report.first);render();}});
+  load();
+}
+mountHistoryCompare(document.getElementById('history-compare'));
+
+document.getElementById("history-compare").hidden=false;
+document.getElementById("preview-notice").hidden=true;
+</script></body></html>

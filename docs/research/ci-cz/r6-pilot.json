@@ -1,0 +1,285 @@
+{
+  "schema": "ium-r6-gap-pilot/v1",
+  "checked": "2026-12-13 JST; GitHub connector; V8 independent catalog parse; official provider web documents",
+  "policy": {
+    "goal": "Intelligent UIとは何かを、観測・比較・実装・反証で理解する。",
+    "preferred": "ChatGPT／対話／作業内の実観測を優先。",
+    "other": "一般UIは対象機能が実観測範囲に見当たらず高い有用性と比較価値があるものを選択的に収集。未観測を製品全体の不存在と同一視しない。",
+    "migration": "R1 v1・11分類・J1候補を置換せず。文書・SDK・実観測・教材・未知を別管理。"
+  },
+  "fixed": {
+    "main": "ba962407121d68c26efcc00efda21d125a171979",
+    "catalogReadFrom": "d4ed685618f95d2e5d1eccacb823a95c0f3fe181",
+    "historicalSourcePart": "691a52f4e61fb2b3bc5943c3544eda418d3c8ef7",
+    "wave16Source": "981c0c5f402272c12470b9901545c094c27c222c",
+    "sameIdNameLegacyCategory": 171,
+    "exhibits": 171,
+    "legacyCategories": 11,
+    "provenance": "全 SOURCE_REVIEWED：実行時実測とは別",
+    "edges": {
+      "use": 617,
+      "contains": 81,
+      "sharesKey": 2,
+      "total": 700
+    },
+    "unknown": {
+      "actualAiSelection": 171,
+      "actualAiDataExchange": 171,
+      "liveAccessibility": 171,
+      "sharedKeyBinding": 168,
+      "error": 62,
+      "total": 743
+    },
+    "definedUsed": {
+      "basic": [
+        17,
+        16
+      ],
+      "composite": [
+        14,
+        14
+      ],
+      "pattern": [
+        19,
+        19
+      ],
+      "aiTag": [
+        7,
+        6
+      ],
+      "visualizeTag": [
+        12,
+        12
+      ]
+    },
+    "definitionsWithNoR1Use": [
+      "basic:link",
+      "ai:select-ui"
+    ],
+    "reused": {
+      "text": 171,
+      "button": 148,
+      "statusText": 70,
+      "select": 21,
+      "disclosure": 22,
+      "workbench": 48,
+      "card": 7
+    },
+    "visualizeExhibitCount": 73,
+    "taxonomyCandidate": "J1候補は同一展示に複数scopeKey。#117切替図鑑は正式分類採用ではない。",
+    "priorEvidence": "#89 / #101 の110保留行再調査は、操作亜型34展示行/29候補ID、変種15行、部品契約保留61行。研究文書限定統合ece20e681a1b8f467379799efe517d70e8b38c14。",
+    "seriesCompatibility": {
+      "current": "CI〜CZ / 第2期R6部品収集",
+      "legacy": "#114の既存R6共通エンジン・R7・R8構想は変更しない。研究分岐として識別し、正式な番号調整は所有者判断。"
+    }
+  },
+  "sources": {
+    "canvas": "https://openai.com/index/introducing-canvas/",
+    "pluginsDocs": "https://developers.openai.com/plugins/build/chatgpt-ui",
+    "pluginsLaunch": "https://openai.com/index/introducing-apps-in-chatgpt/",
+    "deepResearch": "https://openai.com/index/introducing-deep-research/",
+    "loadingPolicy": "https://github.com/tetsujisugimori-coder/Loading-museum/issues/107",
+    "newOld": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/pull/117",
+    "gap001": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/136",
+    "siri": "https://github.com/tetsujisugimori-coder/SiriAI-Lab/issues/8",
+    "gemini": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/127",
+    "freshProgress": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/129",
+    "oldMobile": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/120"
+  },
+  "candidates": [
+    {
+      "id": "R6-G01",
+      "primaryBucket": 2,
+      "originalKind": "PUBLIC_PRODUCT_DOCUMENTATION",
+      "name": "編集対象範囲＋適用確認",
+      "focus": "選択した文章・コード範囲とAIが扱う範囲の可視差。ローカル編集と次の対話への伝達を別状態にする。",
+      "evidence": [
+        "canvas"
+      ],
+      "related": [
+        136,
+        144,
+        159
+      ],
+      "role": "IUM",
+      "stage": "候補・ChatGPT実操作未観測",
+      "priority": "P1",
+      "test": "対象範囲以外の変更を拒否し、編集の破棄・保留・確定を別記録"
+    },
+    {
+      "id": "R6-G02",
+      "primaryBucket": 3,
+      "originalKind": "PUBLIC_SDK_AND_EXISTING_FIXTURE",
+      "name": "取得結果・照合・表示の分離カード",
+      "focus": "取得成功と結果照合、出典、表示レベルを分ける。",
+      "evidence": [
+        "pluginsDocs"
+      ],
+      "related": [
+        68,
+        69,
+        141,
+        148,
+        152
+      ],
+      "role": "IUM / Execution Trust",
+      "stage": "既存部品再利用／合成試作優先",
+      "priority": "P1",
+      "test": "取得成功でも出典照合できなければ未確認表示。失敗、再試行、古い結果の棄却"
+    },
+    {
+      "id": "R6-G03",
+      "primaryBucket": 3,
+      "originalKind": "PUBLIC_PRODUCT_AND_EXISTING_FIXTURE",
+      "name": "接続承認と実操作承認の別表示",
+      "focus": "プラグイン初回接続、データ取得、操作による変更を同一承認扱いしない。",
+      "evidence": [
+        "pluginsLaunch"
+      ],
+      "related": [
+        93,
+        146,
+        152
+      ],
+      "role": "IUM",
+      "stage": "教材の状態追加研究・実接続未試験",
+      "priority": "P1",
+      "test": "承認取消で呼出禁止。別アカウントや別サービスには承認を移さない"
+    },
+    {
+      "id": "R6-G04",
+      "primaryBucket": 3,
+      "originalKind": "PUBLIC_PRODUCT_DOCUMENTATION",
+      "name": "調査進捗から会話で中断・条件修正",
+      "focus": "出力率ではなく計画差分と中断・結果確定の境界。",
+      "evidence": [
+        "deepResearch",
+        "freshProgress"
+      ],
+      "related": [
+        49,
+        65,
+        68,
+        167,
+        169
+      ],
+      "role": "Loading（状態表現）/IUM（次ターン契約）",
+      "stage": "既存の状態部品を参照、実機契約は未観測",
+      "priority": "P2",
+      "test": "中断を成功や結果保存と混同しない"
+    },
+    {
+      "id": "R6-G05",
+      "primaryBucket": 4,
+      "originalKind": "既存Siri K-01観測由来（原録画はこの作業で閲覧なし）＋公開SDK",
+      "name": "会話内カードと手元保存の境界",
+      "focus": "出典、選択対象、下書き、明示送信、受領結果の各契約。",
+      "evidence": [
+        "pluginsDocs",
+        "gap001",
+        "siri"
+      ],
+      "related": [
+        136,
+        141,
+        152
+      ],
+      "role": "IUM / Memo-Nexus / ChatGPT inner tools",
+      "stage": "外部書込みなし。読み取り展示と内部契約のみ",
+      "priority": "P2",
+      "test": "空または未接続でも代替本文。カード内変更と外部保存の違い",
+      "alias": "既存のGAP-001（Issue #136）を引き継ぐ、新規起票しない"
+    },
+    {
+      "id": "R6-G06",
+      "primaryBucket": 5,
+      "originalKind": "PROPOSED_COMPARISON_ONLY",
+      "name": "履歴と差分を見せる一般のネイティブ編集UI",
+      "focus": "AIなしでもできる操作として負対照。",
+      "evidence": [],
+      "related": [
+        144
+      ],
+      "role": "Loading正本候補・IUM参照のみ",
+      "stage": "『その他』暫定。未観測は不存在ではなく、重複・尤度確認まで採用しない。",
+      "priority": "P3",
+      "test": "AI選択がなくても同じ外見・機能を実現できる"
+    },
+    {
+      "id": "R6-G07",
+      "primaryBucket": 6,
+      "originalKind": "UNKNOWN",
+      "name": "音声入力の中断・復帰と引用への遷移",
+      "focus": "現環境で実際に操作・計測できるか未確認。",
+      "evidence": [],
+      "related": [],
+      "role": "未定",
+      "stage": "UNKNOWN、部品数に加えない",
+      "priority": "P3",
+      "test": "利用権限・環境が揃ったら可視・操作・状態更新を別確認"
+    },
+    {
+      "id": "R6-G08",
+      "primaryBucket": 3,
+      "name": "色・動きによるAI処理状態表示",
+      "originalKind": "既存実機観測（#127、iPhone Gemini。新規実機観測なし）",
+      "focus": "色変化の観測と実処理状態への対応を分ける。Loading #129と共用する。",
+      "evidence": [
+        "gemini",
+        "freshProgress"
+      ],
+      "related": [
+        49,
+        65,
+        68
+      ],
+      "role": "Loading / Visual Presentation（外観・運動）＋IUM（状態契約）",
+      "stage": "表示観測済み・意図や効果はUNKNOWN",
+      "priority": "P2",
+      "test": "色だけに依存せず最新性・中断・結果照合を代替テキストでも区別。動き軽減設定。"
+    }
+  ],
+  "bucket1": "本人による今回の直接観測から確定できた『実観測かつ未収集』は無し。公式発表・製品の公開デモは現地端末での追加実観測とは別記録。0件と不存在は同義ではない。",
+  "layers": {
+    "definition": [
+      "L0視覚・動作",
+      "L1基本部品",
+      "L2複合部品",
+      "L3機能部品",
+      "L4画面／作業空間",
+      "L5アプリケーション"
+    ],
+    "example": [
+      "L0処理中の動き",
+      "L1状態テキスト／取消ボタン",
+      "L2出典付きカード",
+      "L3確認・取消できる接続結果",
+      "L4会話内作業面",
+      "L5連携のあるアプリ"
+    ],
+    "rule": "R1/J1と独立の多値ラベル。内包、表示、状態依存、イベント接続、データ依存を別の辺にする。静的内包の循環は拒否候補、エラー→再試行のような時間の循環は状態辺で許す。状態が別なら同じ部品IDで別配置可。"
+  },
+  "roles": {
+    "intelligent": "コンテキストによる候補選択／構成、ユーザー操作→次の判断、外部連携の入力・権限・結果・出典契約",
+    "loading": "一般状態UI、多様な再利用部品、モーション・視覚演出、歴史的UI、起動・待機・進捗、一般的な失敗・再試行・復旧",
+    "shared": "共通部品は正本一つ。見た目例はLoading、AIコンテキスト・承認・同一性の検証はIUMの利用例で参照。品質方針・担当区分は所有者確認待ち。"
+  },
+  "hypotheses": [
+    {
+      "id": "H-adaptive",
+      "definition": "ユーザーの目的や状態によって表示や操作が変わる",
+      "falsifier": "固定ルールの閾値で部品を隠すだけの通常GUIも満たす。広義候補だがAI固有の識別力は低い"
+    },
+    {
+      "id": "H-context-selection",
+      "definition": "意図・制約から候補中の表示・操作契約を動的に選択し、理由と代替を示す",
+      "falsifier": "同じ画面の見た目だけをAIで生成しても次の処理に関与しない。適切な結果は文章のままの場合もある"
+    },
+    {
+      "id": "H-loop",
+      "definition": "選択・構成、検証済みデータ供給、利用者操作、承認と結果の検証、次ターン再評価が追跡可能な閉ループを形成する",
+      "falsifier": "静的レポート生成、任意のJSONを描画するUI、APIを一方向に表示するだけのダッシュボードには閉ループがない。固定ルールの模擬もループを再現できるため、AI由来の実証は別。"
+    }
+  ],
+  "comparativeDesign": "同じ旅行候補/予算・同じ目的を保持。49,999→50,000は予算内Aのまま提示形式のみ変更、59,999→60,000はB追加のみ提示形式は同じ。固定GUI、条件GUI、模擬AI選択は別モード。必要データ・承認・出典を欠かせたときに確定を拒否する。適合率・説明可能性・誤操作・読み上げ・ユーザー負担などは今後の実測。"
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligent UI研究室：予算が変わると何が変わるか</title>
+<style>
+:root{font:100%/1.6 system-ui,sans-serif;color:#162238;background:#f2f6f7}body{margin:0}main{max-width:48rem;margin:auto;padding:1rem}h1,h2,h3{line-height:1.22}h1{font-size:clamp(1.6rem,4vw,2.5rem)}section,details{background:#fff;border:1px solid #bccbd3;border-radius:.65rem;padding:.8rem;margin-block:1rem}summary{font-weight:bold;cursor:pointer}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #35516b;border-radius:.35rem;min-height:44px;padding:.3rem .6rem;margin:.2rem 0;max-width:100%;white-space:normal}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #215fc4;outline-offset:3px}label{display:block;font-weight:650}.row{display:flex;flex-wrap:wrap;gap:.45rem 1rem}.cards{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}.cards li{border:1px solid #35516b;border-radius:.4rem;padding:.45rem .65rem;background:#edf5ff}.muted{color:#425365}code,pre{overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#f2f6f7;border-radius:.4rem;padding:.7rem}table{width:100%;border-collapse:collapse;margin:.65rem 0}th,td{text-align:left;padding:.3rem;border-bottom:1px solid #bccbd3}caption{text-align:left}.notice{border-left:.35rem solid #266180;padding-left:.75rem}*[hidden]{display:none!important}
+</style></head><body><main>
+<header><p>Intelligent UI Museum ・ R6 部品収集 第2期 ・ 比較試作</p><h1>予算が変わると、何が変わるか</h1></header>
+<p class="notice"><strong>先に要点：</strong>予算で候補が変わることと、次の回答を文章や画面で出し分けることは別です。この例は固定ルールと架空の旅行候補を使い、実AI・予約・送信・保存は行いません。</p>
+<table><caption>準備した二つの対照（模擬AI方式）</caption><thead><tr><th scope="col">予算の変更</th><th scope="col">予算内の候補</th><th scope="col">次の回答</th></tr></thead><tbody>
+<tr><td>49,999円 → 50,000円</td><td>A → A</td><td>文章 → 複合UI</td></tr><tr><td>59,999円 → 60,000円</td><td>A → A・B</td><td>複合UI → 複合UI</td></tr></tbody></table>
+<p class="muted">Aは48,000円、Bは60,000円。Cは価格不明なので予算内とは判定しません。</p>
+<details><summary>固定GUI・条件GUI・模擬AIで何が違うか</summary><ul>
+<li>固定GUI：同じ表を維持し、予算内・予算外の印だけ更新します。</li><li>条件GUI：予算内の項目だけ表示します。リストという器は変えません。</li><li>模擬AI：既知の条件で、表示部品の組み合わせを選びます。実AIの判断を再現したものではありません。</li></ul></details>
+<p id="fallback">この表示方法で操作欄が見えなくても、上の比較は読めます。操作した結果をこのプレビューで取得したわけではありません。</p>
+<section id="interactive" aria-labelledby="test-heading" hidden>
+<h2 id="test-heading">条件を切り替えて試す</h2>
+<div class="row"><label>方式<br><select id="mode"><option>固定GUI</option><option>条件GUI</option><option selected>模擬AI</option></select></label>
+<label>予算<br><select id="budget"><option value="49999">49,999円</option><option value="50000">50,000円</option><option value="59999">59,999円</option><option value="60000">60,000円</option></select></label>
+<label>対照<br><select id="fault"><option value="">正常</option><option value="result">結果の誤りを注入</option><option value="identity">実行対象のずれを注入</option></select></label></div>
+<button type="button" id="run">模擬実行</button> <button type="button" id="retry" disabled>同じ条件で正常再試行</button>
+<p id="status" role="status">未実行。条件を選んで模擬実行してください。</p>
+<h3>照合済みの表示</h3><div id="visible"><p>まだ表示結果はありません。</p></div>
+<details><summary>試験票・操作履歴（JSON）</summary><p>操作番号はこのページを開いている間だけ有効です。再読込みで履歴は消え、保存や送信は行いません。</p><pre id="trace">[]</pre></details>
+</section>
+<details><summary>何がまだ分かっていないか</summary><p>同じ候補に異なる構成を選べることは示しますが、その構成が利用者に最適か、AIが理由を正しく説明できるかは未確認です。外部API・MCPの接続をこの画面から発行することはありません。iPhone実機・ChatGPTアプリ復帰は未試験です。</p></details>
+<section aria-labelledby="gap-heading"><h2 id="gap-heading">R6 不足台帳と役割分担</h2><p>171は展示の数。基本部品の定義は17種、展示で利用を確認したのは16種です。実製品の部品総数ではありません。</p><p>Loading Museumは待機・進捗・歴史的UIや汎用表示。IUMは意図からUIを選び、操作を次の対話にどう反映するか。分担は確認前の案です。</p><details><summary>R6-C01 ／ 選択範囲をAIへ渡す</summary><p>区分 3。公式資料と既存Selectionの契約比較。Canvasは対象範囲の選択、変更、復元を説明。 関係：Loading Selection、R4編集。状態：比較対象。自らの製品操作は未観測。担当案：IUM：範囲→提案→取消／Loading：汎用選択。</p></details><details><summary>R6-C02 ／ 外部結果をUIにつなぐ受領票</summary><p>区分 2。公式MCP Apps仕様、今回の公開GitHub固定ファイルの取得受領票。 関係：Tool status／Tool Call Inspector／EAM。状態：固定受領票試作。ChatGPT内接続未試験。担当案：IUM：対話文脈／検証研究は参照。</p></details><details><summary>R6-C03 ／ 進捗表示と実行結果の検証</summary><p>区分 3。公式Deep researchは進捗確認と途中変更を説明。既存展示で状態表示あり。 関係：Loading Progress、#68／#167。状態：参照のみ／根拠と状態は別欄。担当案：Loading基礎＋IUMの対話・根拠。</p></details><details><summary>GAP-001 ／ 対話内メモカード</summary><p>区分 4。既存 #136 にSiri側観測。ChatGPTでの同等実装・提供範囲はUNKNOWN。 関係：#134、R2E、Memo-Nexus、ChatGPT inner tools。状態：既存へ参照。実ノート未接続。担当案：IUM研究／Memo-Nexus保存契約。</p></details><details><summary>R6-C04 ／ 音声・マルチモーダル停止時の焦点回復</summary><p>区分 6。利用者・端末別の観測と既存実装照合が未完。 関係：R1実アクセシビリティUNKNOWN。状態：UNKNOWN。担当案：未定。</p></details><details><summary>R6-O01 ／ その他候補：静的閲覧のための要点・折りたたみ</summary><p>区分 5。添付の実機報告で、入力できないと意味まで分からなくなった。既存 disclosure はある。 関係：既存開閉機能を再利用。一般部品は不在と断定しない。。状態：部品の新規追加ではなく配布規則。担当案：Loadingの一般表現に参照、IUMは配布の要点。</p></details></section><section><h2>実取得の保存済み受領票</h2><p>GitHubの公開固定ファイルを1件、読み取り専用で実取得。8,029バイトとGit blobハッシュを照合しました。このページからMCP・APIを呼んでいるわけではありません。</p><p>接続先：公開GitHub。要求：固定版のファイル取得。承認の範囲：読取りのみ。処理：完了。同一性：PASS。誤った期待ハッシュは合成対照でFAIL。再試行とChatGPT内での承認UIは未試験。</p></section></main><script>
+const MODEL_BUILD='R6-TRAVEL-PILOT-v2';
+const FIXTURES=Object.freeze([{id:'A',amount:48000},{id:'B',amount:60000},{id:'C',amount:null}].map(Object.freeze));
+const MODES=Object.freeze(['固定GUI','条件GUI','模擬AI']);
+function evaluate(mode,budget){
+ if(!MODES.includes(mode)||!Number.isSafeInteger(budget)||budget<0||budget>1000000)throw new RangeError('invalid input');
+ const eligible=FIXTURES.filter(x=>x.amount!==null&&x.amount<=budget).map(x=>x.id);
+ let format,reason,parts;
+ if(mode==='固定GUI'){
+  format='固定表'; reason='同じ表を維持し、予算内・予算外・不明の印だけを更新。'; parts=['候補表','予算内の印','費用不明の印'];
+ }else if(mode==='条件GUI'){
+  format='条件付きリスト'; reason='既知額が予算内の候補だけをリストに表示。画面構成は固定。'; parts=['予算内リスト','費用不明の注記'];
+ }else if(budget<50000){
+  format='文章'; reason='模擬ルール：上限5万円未満では次の回答を説明中心に変更。候補の金額判定とは別。'; parts=['文章要約','費用不明の注記'];
+ }else{
+  format='複合UI'; reason='模擬ルール：上限5万円以上では候補比較と絞り込みの部品を構成。'; parts=['候補比較カード','予算内の印','費用不明の注記'];
+ }
+ return {eligible,format,reason,parts,unknown:['C']};
+}
+function newLab(){return {serial:0,current:null,events:[]};}
+function record(lab,event,type,extra){
+ lab.events.push({type,experiment:MODEL_BUILD,operationId:event.operationId,mode:event.mode,budget:event.budget,criteria:event.criteria,...extra});
+}
+function verify(target,received){
+ const expected=evaluate(target.mode,target.budget);
+ const identity=received.operationId===target.operationId&&received.mode===target.mode&&received.budget===target.budget&&received.criteria===target.criteria;
+ const value=received.result;
+ const match=Boolean(value)&&JSON.stringify(value.eligible)===JSON.stringify(expected.eligible)&&JSON.stringify(value.unknown)===JSON.stringify(expected.unknown)&&value.format===expected.format&&value.reason===expected.reason&&JSON.stringify(value.parts)===JSON.stringify(expected.parts);
+ return {identity:identity?'MATCH':'MISMATCH',execution:'SIMULATED_SUCCESS',verification:identity&&match?'PASS':'FAIL'};
+}
+function run(lab,mode,budget,inject=false,retryOf=null){
+ const stamp=()=>new Date().toISOString();
+ const target={mode,budget,criteria:MODEL_BUILD,operationId:++lab.serial};
+ record(lab,target,'start',{identity:'NOT_COMPARED',execution:'REQUESTED',verification:'NOT_TESTED',retryOf,at:stamp()});
+ const observed=evaluate(mode,budget);
+ const received={...target,result:inject==='result'||inject===true?{...observed,eligible:[...observed.eligible,'C']}:observed};
+ if(inject==='identity')received.operationId=target.operationId+1;
+ const status=verify(target,received);
+ if(status.verification==='FAIL'){
+  record(lab,target,'finish',{...status,reason:status.identity==='MISMATCH'?'INJECTED_TARGET_MISMATCH':'INJECTED_RESULT_MISMATCH',receivedOperationId:received.operationId,receivedEligible:received.result.eligible,retainedOperation:lab.current?.operationId??null,at:stamp()});
+  return {ok:false,target,status};
+ }
+ lab.current={...target,result:observed};
+ record(lab,target,'finish',{...status,eligible:observed.eligible,format:observed.format,at:stamp()});
+ return {ok:true,target,observed};
+}
+
+const el=id=>document.getElementById(id);const lab=newLab();let failed=null;
+function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;}
+function render(result,target){
+ const v=el('visible'); v.replaceChildren();
+ add(v,'p','照合済み操作 #'+target.operationId+' ／ '+target.mode+' ／ 予算 '+target.budget.toLocaleString('ja-JP')+'円');
+ add(v,'p',result.format+'：'+result.reason);
+ add(v,'p','使った部品：'+result.parts.join('、'));
+ add(v,'p','予算内と確認：'+(result.eligible.join('・')||'なし')+'。Cは価格不明。');
+ if(result.format==='固定表'){
+  const table=document.createElement('table');table.createCaption().textContent='固定の候補表';
+  const head=table.createTHead().insertRow();for(const t of ['候補','価格','判定']){const c=add(head,'th',t);c.scope='col';}
+  const body=table.createTBody();for(const p of FIXTURES){const row=body.insertRow(),label=add(row,'th',p.id);label.scope='row';add(row,'td',p.amount===null?'不明':p.amount.toLocaleString('ja-JP')+'円');add(row,'td',p.amount===null?'不明':result.eligible.includes(p.id)?'予算内':'予算外');}v.append(table);
+ }else if(result.format!=='文章'){
+  const list=document.createElement('ul');if(result.format==='複合UI')list.className='cards';
+  for(const id of result.eligible){const amount=FIXTURES.find(item=>item.id===id).amount;add(list,'li','候補 '+id+'：'+amount.toLocaleString('ja-JP')+'円');}if(result.eligible.length)v.append(list);
+ }
+}
+function handle(retry){
+ const prior=failed?.target;
+ const r=retry&&prior?run(lab,prior.mode,prior.budget,false,prior.operationId):run(lab,el('mode').value,Number(el('budget').value),el('fault').value);
+ failed=r.ok?null:r;el('retry').disabled=r.ok;el('trace').textContent=JSON.stringify(lab.events,null,2);
+ if(r.ok){el('status').textContent='模擬処理完了。対象同一性・結果一致を確認。';render(r.observed,r.target);}
+ else el('status').textContent='模擬処理は完了しましたが、'+(r.status.identity==='MISMATCH'?'対象同一性':'結果照合')+'に失敗。'+(lab.current?'操作 #'+lab.current.operationId+' の照合済み表示を保持しました。':'照合済みの表示はまだありません。')+'「同じ条件で正常再試行」でやり直せます。';
+}
+el('run').addEventListener('click',()=>handle(false));el('retry').addEventListener('click',()=>handle(true));
+el('fallback').hidden=true;el('interactive').hidden=false;
+</script></body></html>

@@ -1,0 +1,230 @@
+{
+  "tests": 9,
+  "syntheticOnly": true,
+  "all": {
+    "normal": {
+      "status": "SYNTHETIC_ONLY",
+      "paired": [
+        {
+          "key": "00",
+          "normalSlot": 0,
+          "variantSlot": 0,
+          "differences": []
+        },
+        {
+          "key": "01",
+          "normalSlot": 1,
+          "variantSlot": 1,
+          "differences": []
+        },
+        {
+          "key": "02",
+          "normalSlot": 2,
+          "variantSlot": 2,
+          "differences": []
+        },
+        {
+          "key": "03",
+          "normalSlot": 3,
+          "variantSlot": 3,
+          "differences": []
+        },
+        {
+          "key": "04",
+          "normalSlot": 4,
+          "variantSlot": 4,
+          "differences": []
+        }
+      ],
+      "unpaired": [],
+      "sameEventDifferences": 0,
+      "chronologicalHistoryEqual": true,
+      "chronologicalStateEqual": true,
+      "finalStateEqual": true
+    },
+    "duplicate": {
+      "status": "SYNTHETIC_ONLY",
+      "paired": [
+        {
+          "key": "00",
+          "normalSlot": 0,
+          "variantSlot": 0,
+          "differences": []
+        },
+        {
+          "key": "01",
+          "normalSlot": 1,
+          "variantSlot": 1,
+          "differences": []
+        },
+        {
+          "key": "02",
+          "normalSlot": 2,
+          "variantSlot": 2,
+          "differences": []
+        },
+        {
+          "key": "03",
+          "normalSlot": 3,
+          "variantSlot": 3,
+          "differences": []
+        },
+        {
+          "key": "04",
+          "normalSlot": 4,
+          "variantSlot": 5,
+          "differences": []
+        }
+      ],
+      "unpaired": [
+        {
+          "key": "03+repeat",
+          "side": "variant"
+        }
+      ],
+      "sameEventDifferences": 0,
+      "chronologicalHistoryEqual": false,
+      "chronologicalStateEqual": false,
+      "finalStateEqual": true
+    },
+    "missing": {
+      "status": "SYNTHETIC_ONLY",
+      "paired": [
+        {
+          "key": "00",
+          "normalSlot": 0,
+          "variantSlot": 0,
+          "differences": []
+        },
+        {
+          "key": "02",
+          "normalSlot": 2,
+          "variantSlot": 1,
+          "differences": [
+            "structure",
+            "attributes",
+            "display"
+          ]
+        },
+        {
+          "key": "03",
+          "normalSlot": 3,
+          "variantSlot": 2,
+          "differences": [
+            "structure",
+            "attributes",
+            "display"
+          ]
+        },
+        {
+          "key": "04",
+          "normalSlot": 4,
+          "variantSlot": 3,
+          "differences": [
+            "structure",
+            "attributes",
+            "display"
+          ]
+        }
+      ],
+      "unpaired": [
+        {
+          "key": "01",
+          "side": "normal"
+        }
+      ],
+      "sameEventDifferences": 3,
+      "chronologicalHistoryEqual": false,
+      "chronologicalStateEqual": false,
+      "finalStateEqual": false
+    },
+    "reversed": {
+      "status": "SYNTHETIC_ONLY",
+      "paired": [
+        {
+          "key": "00",
+          "normalSlot": 0,
+          "variantSlot": 0,
+          "differences": []
+        },
+        {
+          "key": "01",
+          "normalSlot": 1,
+          "variantSlot": 1,
+          "differences": []
+        },
+        {
+          "key": "02",
+          "normalSlot": 2,
+          "variantSlot": 3,
+          "differences": [
+            "internal",
+            "display"
+          ]
+        },
+        {
+          "key": "03",
+          "normalSlot": 3,
+          "variantSlot": 2,
+          "differences": [
+            "internal",
+            "display"
+          ]
+        },
+        {
+          "key": "04",
+          "normalSlot": 4,
+          "variantSlot": 4,
+          "differences": []
+        }
+      ],
+      "unpaired": [],
+      "sameEventDifferences": 2,
+      "chronologicalHistoryEqual": false,
+      "chronologicalStateEqual": false,
+      "finalStateEqual": true
+    },
+    "display": {
+      "status": "SYNTHETIC_ONLY",
+      "paired": [
+        {
+          "key": "00",
+          "normalSlot": 0,
+          "variantSlot": 0,
+          "differences": []
+        },
+        {
+          "key": "01",
+          "normalSlot": 1,
+          "variantSlot": 1,
+          "differences": []
+        },
+        {
+          "key": "02",
+          "normalSlot": 2,
+          "variantSlot": 2,
+          "differences": []
+        },
+        {
+          "key": "03",
+          "normalSlot": 3,
+          "variantSlot": 3,
+          "differences": [
+            "display"
+          ]
+        },
+        {
+          "key": "04",
+          "normalSlot": 4,
+          "variantSlot": 4,
+          "differences": []
+        }
+      ],
+      "unpaired": [],
+      "sameEventDifferences": 1,
+      "chronologicalHistoryEqual": true,
+      "chronologicalStateEqual": false,
+      "finalStateEqual": true
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "scope": "v2 independent fresh source / V8 model contract and static fallback (not a browser)",
+  "preregistered": 28,
+  "addedAfterFix": 1,
+  "results": [
+    {
+      "name": "模擬AI/49999",
+      "ok": true
+    },
+    {
+      "name": "固定GUI/49999",
+      "ok": true
+    },
+    {
+      "name": "条件GUI/49999",
+      "ok": true
+    },
+    {
+      "name": "模擬AI/50000",
+      "ok": true
+    },
+    {
+      "name": "固定GUI/50000",
+      "ok": true
+    },
+    {
+      "name": "条件GUI/50000",
+      "ok": true
+    },
+    {
+      "name": "模擬AI/59999",
+      "ok": true
+    },
+    {
+      "name": "固定GUI/59999",
+      "ok": true
+    },
+    {
+      "name": "条件GUI/59999",
+      "ok": true
+    },
+    {
+      "name": "模擬AI/60000",
+      "ok": true
+    },
+    {
+      "name": "固定GUI/60000",
+      "ok": true
+    },
+    {
+      "name": "条件GUI/60000",
+      "ok": true
+    },
+    {
+      "name": "reject budget -1",
+      "ok": true
+    },
+    {
+      "name": "reject budget 1.2",
+      "ok": true
+    },
+    {
+      "name": "reject budget NaN",
+      "ok": true
+    },
+    {
+      "name": "reject budget 50000",
+      "ok": true
+    },
+    {
+      "name": "reject budget 1000001",
+      "ok": true
+    },
+    {
+      "name": "reject budget null",
+      "ok": true
+    },
+    {
+      "name": "reject unknown mode",
+      "ok": true
+    },
+    {
+      "name": "baseline",
+      "ok": true
+    },
+    {
+      "name": "injected bad output retains prior target",
+      "ok": true
+    },
+    {
+      "name": "another operation rejected",
+      "ok": true
+    },
+    {
+      "name": "successful retry new operation, same desired values",
+      "ok": true
+    },
+    {
+      "name": "trace JSON start/completion identity",
+      "ok": true
+    },
+    {
+      "name": "reason tamper rejected",
+      "ok": true
+    },
+    {
+      "name": "new session isolated",
+      "ok": true
+    },
+    {
+      "name": "static table and details independent of JS",
+      "ok": true
+    },
+    {
+      "name": "no navigation or persistence hooks",
+      "ok": true
+    },
+    {
+      "name": "verified provenance visible in render source",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O+QAPdh1BZXoV5X29dlRoGKYIDnwSaaQQC9HMz11JmY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R5 回答形式比較実験室</title><style>:root{font-family:system-ui,sans-serif;color:#18243a;background:#f2f5fa;line-height:1.6}*{box-sizing:border-box}body{margin:0}main{max-width:70rem;margin:auto;padding:1rem}section{background:white;border:1px solid #c5cfdb;border-radius:.6rem;margin:1rem 0;padding:1rem}label{display:block;margin:.7rem 0}select,input,button{font:inherit;max-width:100%;padding:.45rem}button{cursor:pointer}.actions{display:flex;gap:.5rem;flex-wrap:wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f7;padding:.8rem;max-width:100%}table{border-collapse:collapse;max-width:100%}th,td{text-align:left;padding:.3rem;border-bottom:1px solid #ccd}:focus-visible{outline:3px solid #a42;outline-offset:2px}.cards{display:flex;gap:.5rem;flex-wrap:wrap}.card{padding:.5rem;border:1px solid #ccd}
+
+pre,code{overflow-wrap:anywhere;white-space:pre-wrap} select,input{max-width:100%;box-sizing:border-box}[hidden]{display:none!important}
+.preview-notice{padding:.75rem;border:1px solid currentColor;border-radius:.45rem}
+</style></head><body><main><h1>R5 回答形式比較実験室</h1><p>研究用の合成データと固定ルールを使います。実AIや ChatGPT の内部判断ではありません。</p><p id="preview-notice" class="preview-notice">操作部が表示されない場合、このプレビューでは入力できません。例：予算49,999円なら、金額が分かっている候補のうちAだけが予算内です。これは架空のデータです。</p><div id="interactive" hidden><section><h2>同じ情報を４形式で比較</h2><label>要求 <select id="scenario"><option value="compare">旅行候補の比較</option><option value="fact">単純な事実</option></select></label><label>表示形式 <select id="format"><option value="text">文章のみ</option><option value="single">単一 UI</option><option value="multiple">複数 UI</option><option value="hybrid">文章と UI</option></select></label><div id="comparison" aria-live="polite"></div></section><section><h2>複数ターン：条件を変更</h2><p>下書き、送信前確認、明示確定と再選択は別です。通信は行いません。</p><p>旅行予算を変えるには、ここの「上限（円）」に整数を入れて「下書きに反映」を押します。上の表示形式の切替とは別です。</p><label>上限（円） <input id="budget" type="text" inputmode="numeric" autocomplete="off" value="70000" maxlength="7"></label><div class="actions"><button id="edit">下書きに反映</button><button id="preview">送信前確認</button><button id="confirm">模擬送信を確定</button><button id="reset">最初から</button></div><p id="status" role="status"></p><pre id="state"></pre><details><summary>イベントと因果関係</summary><pre id="log"></pre></details></section><section><h2>故障対照</h2><button id="fault">合成イベントで拒否を確認</button><pre id="fault-result"></pre></section><section><h2>評価の扱い</h2><p>事実の一致・状態変化・拒否は合成試験。情報理解、認知負担、誤操作、利用者評価、実機 Safari、VoiceOver は NOT_TESTED。R4方式の観測パネルは読み取り専用です。R4本体の編集・保存には接続しません。</p></section><p>研究固定: <code>d4ed685618f95d2e5d1eccacb823a95c0f3fe181</code> / tree <code>9572542034552ea8e0c498c1f12e7f3f6977080e</code>。生成ID <code>IUM-BPCH-DIFF-d4ed685618f9</code>。生成日時 2026-12-13T15:17:17+09:00。</p><section id="r5-native-observer"><h2>R4方式の観測パネル</h2>
+<p>このページのR5固定ルール（R3を再利用）の操作を読み取ります。研究用の合成データのみ。R4本体の編集・保存へ送信しません。</p>
+<p>試し方：上限を49,999円に変え、下書き→送信前確認→模擬送信の順に選びます。</p>
+<p id="r5-adapter-summary" role="status"></p>
+<label>観測イベント <select id="r5-adapter-event"></select></label><pre id="r5-adapter-delta"></pre>
+<details><summary>予算・次ターン・表示観測</summary><pre id="r5-adapter-state"></pre></details>
+<details><summary>要求・供給データ・論理ツリー</summary><pre id="r5-adapter-tree"></pre></details>
+</section></div></main><script>
+const r2d=(()=>{
+
+const version = 'r2d-v1';
+const alternatives = {
+  text: '文章',
+  single: '単一UI',
+  composite: '複合UI',
+};
+const reasons = {
+  CONFLICT: '矛盾する条件を解消してください。',
+  MISSING_LIMIT: '予算上限を指定してください。0円も有効です。',
+  MISSING_EVIDENCE: '比較や確定の根拠を補ってください。',
+  EXPLANATION: '説明だけで目的を達成できます。',
+  UNNEEDED_CONTROL: 'この依頼に操作は不要です。',
+  NEEDS_OPERATION: '絞り込みや確認の操作が必要です。',
+  MISSING_FALLBACK: '必須の文章代替を用意してください。',
+  MISSING_UNDO: '確定前後の取消手段を用意してください。',
+  SHARED_OR_MULTIPLE: '複数の操作または共有状態が必要です。',
+  ONE_ACTION: '一つの操作で目的を達成できます。',
+  EXTRA_COMPLEXITY: '複合UIにすると不要な操作が加わります。',
+};
+
+function evaluate(input) {
+  const rows = (text, single, composite) =>
+    Object.entries({text, single, composite}).map(([id, [state, reason]]) => ({id, state, reason}));
+  if (input.conflict || !Number.isFinite(input.limit) || input.limit < 0 || !input.evidence) {
+    const reason = input.conflict ? 'CONFLICT'
+      : !Number.isFinite(input.limit) || input.limit < 0 ? 'MISSING_LIMIT' : 'MISSING_EVIDENCE';
+    const hold = ['hold', reason];
+    return rows(hold, hold, hold);
+  }
+  if (input.goal === 'explain') {
+    const reject = ['reject', 'UNNEEDED_CONTROL'];
+    return rows(['select', 'EXPLANATION'], reject, reject);
+  }
+  const text = ['reject', 'NEEDS_OPERATION'];
+  const operations = new Set(input.operations);
+  if (input.fallbackRequired && !input.fallback || operations.has('confirm') && !input.undo) {
+    const hold = ['hold', input.fallbackRequired && !input.fallback ? 'MISSING_FALLBACK' : 'MISSING_UNDO'];
+    return rows(text, hold, hold);
+  }
+  if (operations.size > 1 || input.shared) {
+    return rows(text, ['reject', 'SHARED_OR_MULTIPLE'], ['select', 'SHARED_OR_MULTIPLE']);
+  }
+  return rows(text, ['select', 'ONE_ACTION'], ['reject', 'EXTRA_COMPLEXITY']);
+}
+
+return {version,alternatives,reasons,evaluate};
+})();
+const r2e=(()=>{
+
+const editable = ['budget', 'alerts', 'note'];
+const fieldNames = [...editable, 'reference'];
+const inputKeys = ['fixtureId', 'schemaVersion', 'recordId', 'revision', 'fields'];
+const eventKeys = ['eventId', 'fixtureId', 'recordId', 'schemaVersion', 'inputRevision', 'changes'];
+
+const object = value => value !== null && typeof value === 'object' &&
+  [Object.prototype, null].includes(Object.getPrototypeOf(value));
+const exactKeys = (value, keys) => object(value) &&
+  Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+const identifier = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/i.test(value);
+const revision = value => Number.isSafeInteger(value) && value >= 0;
+const failure = code => ({ok: false, code});
+const validField = {
+  budget: value => Number.isInteger(value) && value >= 0 && value <= 1_000_000,
+  alerts: value => typeof value === 'boolean',
+  note: value => typeof value === 'string' && value.length <= 80,
+  reference: value => typeof value === 'string' && value.length > 0 && value.length <= 80,
+};
+
+function validateInput(value) {
+  if (!exactKeys(value, inputKeys) || !identifier(value.fixtureId) ||
+      !identifier(value.recordId) || !revision(value.revision) || !object(value.fields)) {
+    return failure('INVALID_INPUT');
+  }
+  if (value.schemaVersion !== 1) return failure('UNSUPPORTED_VERSION');
+  if (fieldNames.some(field => !Object.hasOwn(value.fields, field))) return failure('MISSING_FIELD');
+  if (!exactKeys(value.fields, fieldNames)) return failure('UNKNOWN_FIELD');
+  if (fieldNames.some(field => !validField[field](value.fields[field]))) return failure('INVALID_TYPE');
+  return {ok: true};
+}
+
+function validateEvent(record, sent, event) {
+  if (!exactKeys(event, eventKeys)) return failure('INVALID_EVENT');
+  if (event.schemaVersion !== record.schemaVersion) return failure('UNSUPPORTED_VERSION');
+  if (!identifier(event.eventId)) return failure('INVALID_EVENT');
+  if (event.recordId !== record.recordId || event.fixtureId !== record.fixtureId) {
+    return failure('WRONG_TARGET');
+  }
+  if (sent.some(entry => entry.event.eventId === event.eventId)) return failure('DUPLICATE_EVENT');
+  if (event.inputRevision !== record.revision) return failure('STALE_REVISION');
+  if (!Array.isArray(event.changes) || event.changes.length === 0 || event.changes.length > editable.length) {
+    return failure('INVALID_CHANGES');
+  }
+  if (record.revision === Number.MAX_SAFE_INTEGER) return failure('REVISION_LIMIT');
+
+  const seen = new Set();
+  for (const change of event.changes) {
+    if (!exactKeys(change, ['field', 'before', 'after'])) return failure('INVALID_CHANGES');
+    const {field, before, after} = change;
+    if (!editable.includes(field)) return failure('FIELD_NOT_ALLOWED');
+    if (seen.has(field)) return failure('REPEATED_FIELD');
+    if (!validField[field](before) || !validField[field](after)) return failure('INVALID_TYPE');
+    if (before !== record.fields[field]) return failure('BEFORE_MISMATCH');
+    if (before === after) return failure('NO_CHANGE');
+    seen.add(field);
+  }
+  if (event.changes.some((change, index) => index > 0 &&
+      editable.indexOf(event.changes[index - 1].field) >= editable.indexOf(change.field))) {
+    return failure('FIELD_ORDER');
+  }
+  return {ok: true};
+}
+
+function openSession(input) {
+  const validation = validateInput(input);
+  if (!validation.ok) return {validation, record: null, draft: null, preview: null, sent: []};
+  return {validation, record: structuredClone(input), draft: {...input.fields}, preview: null, sent: []};
+}
+
+function edit(session, field, value) {
+  if (!session.record) return failure('INVALID_INPUT');
+  if (!editable.includes(field)) return failure('FIELD_NOT_ALLOWED');
+  session.draft[field] = value;
+  session.preview = null;
+  return {ok: true};
+}
+
+function prepare(session, eventId) {
+  const {record, draft, sent} = session;
+  if (!record) return failure('INVALID_INPUT');
+  const changes = editable.filter(field => record.fields[field] !== draft[field])
+    .map(field => ({field, before: record.fields[field], after: draft[field]}));
+  if (changes.length === 0) return failure('NO_CHANGE');
+  const event = {
+    eventId, fixtureId: record.fixtureId, recordId: record.recordId,
+    schemaVersion: record.schemaVersion, inputRevision: record.revision, changes,
+  };
+  const validation = validateEvent(record, sent, event);
+  session.preview = validation.ok ? event : null;
+  return validation;
+}
+
+function cancel(session) {
+  if (!session.record) return;
+  session.draft = {...session.record.fields};
+  session.preview = null;
+}
+
+function confirm(session) {
+  const {record, preview, sent} = session;
+  if (!preview) return failure('NO_PREVIEW');
+  const validation = validateEvent(record, sent, preview);
+  if (!validation.ok) return validation;
+  const event = structuredClone(preview);
+  for (const {field, after} of event.changes) record.fields[field] = after;
+  record.revision += 1;
+  const {budget, alerts} = record.fields;
+  const reevaluation = {
+    rule: 'travel-budget-v1', eventId: event.eventId, inputRevision: event.inputRevision,
+    revision: record.revision, budget, alerts,
+    decision: budget < 50_000 ? '節約案を比較' : '標準案を比較',
+  };
+  sent.push({event, reevaluation});
+  cancel(session);
+  return {ok: true, reevaluation};
+}
+
+return {validateInput,validateEvent,openSession,edit,prepare,cancel,confirm};
+})();
+const r3=(()=>{
+const {evaluate,version,reasons}=r2d; const {openSession,edit,prepare,cancel,confirm,validateEvent}=r2e;
+
+const candidates = Object.freeze([Object.freeze({id:'A', amount:48000, unit:'JPY'}),Object.freeze({id:'B', amount:60000, unit:'JPY'}),Object.freeze({id:'C', amount:null, unit:'JPY'})]);
+const cases = Object.freeze(Object.fromEntries([
+ ['P01','概算の説明'],['P02','予算で絞り込み'],['P03','候補と予算の比較'],['P04','取消と古いプレビュー'],
+ ['P05','不足・型・単位の対照'],['P06','受理後の故障対照'],['P07','文章だけで確認']
+]));
+const fixture = 'trip-r3-v1';
+const REF = 'R3-FIXTURE-TRIP-v1';
+const clone = structuredClone;
+const sealedPreviews = new WeakMap();
+function checkPrices(prices) {
+ return Array.isArray(prices) && prices.length > 0 && new Set(prices.map(x=>x?.id)).size===prices.length &&
+ prices.every(x=>x && typeof x.id==='string' && x.id.length>0 && x.unit==='JPY' &&
+ (x.amount===null || (Number.isSafeInteger(x.amount) && x.amount>=0)));
+}
+function start(id, variant='normal') {
+ if (!Object.hasOwn(cases,id)) throw new Error('UNKNOWN_CASE');
+ const fields = {budget:70000,alerts:false,note:'',reference:REF};
+ if (id==='P05' && variant==='missing') delete fields.budget;
+ if (id==='P05' && variant==='type') fields.budget='70000';
+ const input = {fixtureId:fixture,schemaVersion:1,recordId:id.toLowerCase(),revision:0,fields};
+ const prices = clone(candidates);
+ if (id==='P05' && variant==='unit') prices[0].unit='UNKNOWN';
+ const session=openSession(input);
+ const evidence=id!=='P05'||variant!=='normal';
+ const model={id,variant,session,initial:clone(input),prices,evidence,log:[],accepted:null,next:null,stale:false,seq:0,rules:{selection:version,protocol:1,lab:'r3-v1'}};
+ model.block=!session.validation.ok?session.validation.code:!checkPrices(prices)?'INVALID_PRICE_OR_UNIT':!evidence?'MISSING_EVIDENCE':null;
+ model.initialDecision=decision(model,input.fields.budget,false);
+ log(model,'observer','init',null,model.block?'hold':'allow',model.block??'INITIAL',null,model.initialDecision);
+ return model;
+}
+function decision(m, limit, after) {
+ const goal=m.id==='P01'||m.id==='P07'?'explain':'filter';
+ const revised=after && m.id==='P03' && limit<50000;
+ const context={goal:revised?'explain':goal,operations:goal==='explain'?[]:m.id==='P03'?['filter','compare']:['filter'],
+  limit, evidence:m.evidence&&!m.block,conflict:false,shared:m.id==='P03'&&!revised,undo:true,fallbackRequired:true,fallback:'既知の費用と費用不明の候補を文章で説明'};
+ const rows=evaluate(context).map(r=>({...r,description:reasons[r.reason]}));
+ return {id:`${m.id}-D${after?m.session.record?.revision??0:0}`,context,candidates:rows,selected:rows.find(r=>r.state==='select')?.id??null,
+  rule:revised?'R3-R01':version,ruleVersion:version,evidence:[REF,'R2-D-v1','R2-E-v1'],needs:['budget','amount','unit'],alternative:'文章で候補・費用・判断理由を表示'};
+}
+function log(m,stream,kind,target,verdict,reason,before,after,causeId=null,inputRevision=m.session.record?.revision??m.initial.revision) {
+ const order=m.log.length+1; const row={eventId:`${m.id}-log-${order}`,experimentId:m.id,order,stream,kind,inputRevision,target,before:clone(before),after:clone(after),verdict,reason,causeId};
+ m.log.push(row); return row.eventId;
+}
+function operation(m,kind,value) {
+ const s=m.session;
+ const fail=(code)=>{log(m,'reject',kind,'budget','reject',code,null,null);return {ok:false,code}};
+ if (kind==='observe') {log(m,'observer',kind,'display','allow','NO_SEND',null,value);return {ok:true};}
+ if (m.block || !m.initialDecision.selected || (m.next?.selected??m.initialDecision.selected)==='text') return fail('NO_EDITING');
+ if (kind==='edit') {const before=s.draft.budget; if(s.preview)m.stale=true; sealedPreviews.delete(m); const r=edit(s,'budget',value);log(m,'local',kind,'budget','allow','DRAFT_ONLY',before,value);return r;}
+ if (kind==='preview') {const r=prepare(s,`${m.id.toLowerCase()}-send-${++m.seq}`); if(!r.ok)return fail(r.code); m.stale=false; sealedPreviews.set(m, JSON.stringify(s.preview)); m.previewCause=log(m,'local',kind,'budget','allow','PREVIEW_ONLY',s.record.fields.budget,s.preview); return r;}
+ if (kind==='cancel') {const before=s.draft.budget;cancel(s);sealedPreviews.delete(m);m.stale=false;log(m,'local',kind,'budget','cancel','NOT_SENT',before,s.draft.budget);return {ok:true};}
+ if (kind==='confirm') {
+   if(!s.preview)return fail(m.stale?'STALE_PREVIEW':'NO_PREVIEW');
+   if(!Array.isArray(s.preview.changes)||s.preview.changes.length!==1||s.preview.changes[0]?.field!=='budget')return fail('FIELD_NOT_ALLOWED');
+   if(sealedPreviews.get(m)!==JSON.stringify(s.preview))return fail('PREVIEW_MISMATCH');
+   const event=clone(s.preview); const result=confirm(s); if(!result.ok)return fail(result.code);
+   sealedPreviews.delete(m);
+   const send=log(m,'send',kind,'budget','allow','EXPLICIT',null,event,m.previewCause,event.inputRevision);
+   m.accepted=clone(s.record);
+   const ack=log(m,'observer','accepted','budget','allow','ACCEPTED',event.changes[0].before,m.accepted,send,event.inputRevision);
+   m.next=decision(m,s.record.fields.budget,true);
+   log(m,'observer','reevaluate','choice','allow',m.next.rule,m.initialDecision.selected,{decision:m.next,outcome:result.reevaluation},ack);
+   return result;
+ }
+ if (kind==='fixture-rejection' && m.id==='P06' && s.sent.length===1) {
+   const accepted=s.sent[0].event, event=clone(accepted);
+   if(value==='stale')event.eventId='stale-control';
+   if(value==='field'){event.eventId='field-control';event.inputRevision=s.record.revision;event.changes=[{field:'reference',before:REF,after:'not-editable'}];}
+   if(!['duplicate','stale','field'].includes(value))return fail('UNKNOWN_CONTROL');
+   const actual=validateEvent(s.record,s.sent,event);
+   log(m,actual.ok?'observer':'reject',kind,'fixture-event',actual.ok?'allow':'reject',actual.code??'UNEXPECTED_ACCEPTANCE',null,event);
+   return actual;
+ }
+ return fail('UNKNOWN_OPERATION');
+}
+function view(m) {
+ const budget=m.session.draft?.budget;
+ const valid = Number.isInteger(budget)&&budget>=0 && budget<=1_000_000;
+ const eligible=m.block||!valid?[]:m.prices.filter(p=>p.amount!==null&&p.amount<=budget).map(p=>p.id);
+ return clone({experimentId:m.id,variant:m.variant,rules:m.rules,stop:m.block,candidates:m.prices,eligible,budget,budgetValid:valid,
+  initial:m.initial,decision:m.initialDecision,local:m.session.draft,preview:m.session.preview,
+  sent:m.session.sent,accepted:m.accepted,reevaluated:m.next,log:m.log});
+}
+
+return {candidates,cases,start,decision,operation,view};
+})();
+const r5=(()=>{
+const {start,operation,view}=r3;
+const facts=Object.freeze([{id:'A',amount:48000},{id:'B',amount:60000},{id:'C',amount:null}]);
+const formats=Object.freeze(['text','single','multiple','hybrid']);
+function compare(format, scenario='compare') {
+ if(!formats.includes(format)||!['compare','fact'].includes(scenario)) throw new Error('UNKNOWN_FORMAT_OR_SCENARIO');
+ return {request:scenario==='fact'?'候補 A の費用は？':'予算70,000円で旅行候補を比較',format,facts:facts.map(x=>({...x})),budget:70000,selection:scenario==='fact'?'text':'multiple',reason:scenario==='fact'?'単純な事実は文章で足りる':'複数の候補と上限を比較する',alternatives:formats.filter(x=>x!==format),source:'合成データ / R5 固定ルール（模擬）'};
+}
+function startConversation(){return start('P03');}
+function apply(model, action, value){return operation(model,action,value);}
+function inspect(model){return view(model);}
+function faultResults(){const m=start('P06');operation(m,'edit',49999);operation(m,'preview');operation(m,'confirm');const before=view(m).accepted;const results=['duplicate','stale','field'].map(kind=>({kind,result:operation(m,'fixture-rejection',kind)}));return {before,after:view(m).accepted,results};}
+
+return {facts,formats,compare,startConversation,apply,inspect,faultResults};
+})();
+const bridge=(()=>{
+
+// Read-only, scope-limited adapter: R5 fixed-rule travel fixture / R3 P03.
+const choices = new Set(['text','single','multiple','hybrid']);
+const tri = x => typeof x === 'boolean' ? x : null;
+const amount = x => Number.isSafeInteger(x)&&x>=0&&x<=1_000_000 ? x : null;
+const takeID = x => typeof x==='string'&&/^[a-zA-Z0-9-]{1,48}$/.test(x) ? x : null;
+const choice = x => choices.has(x) ? x : takeID(x);
+const source = Object.freeze({
+  mode:'synthetic-fixed-rules',
+  baseline:'74607b4951831a81add338dada8282a53546f3c7',
+  tree:'83473f089fc18d5bd4be9ac6b8279c4b5d695ecb',
+  native:'R5 lab.compare/inspect + inherited R3 P03',
+  excludes:['real-ai','network-send','live-user-data'],
+});
+const eventKinds = new Set(['init','edit','preview','confirm','accepted','reevaluate','cancel','observe','fixture-rejection']);
+const sources = new Set(['observer','local','send','reject']);
+function compact(v) {
+  return {
+    initialBudget:amount(v.initial?.fields?.budget), localBudget:amount(v.local?.budget),
+    previewBudget:amount(v.preview?.changes?.find(c=>c.field==='budget')?.after),
+    acceptedBudget:amount(v.accepted?.fields?.budget), acceptedRevision:Number.isSafeInteger(v.accepted?.revision)?v.accepted.revision:null,
+    nextFormat:choice(v.reevaluated?.selected), budgetValid:tri(v.budgetValid),
+    eligible:(v.eligible??[]).filter(x=>['A','B','C'].includes(x)),
+  };
+}
+function eventDelta(e) {
+  switch(e.kind) {
+    case 'init': return {formatAfter:choice(e.after?.selected)};
+    case 'edit': case 'cancel': return {budgetBefore:amount(e.before),budgetAfter:amount(e.after)};
+    case 'preview': case 'confirm': return {candidateBudget:amount(e.after?.changes?.find(c=>c.field==='budget')?.after)};
+    case 'accepted': return {budgetBefore:amount(e.before),budgetAfter:amount(e.after?.fields?.budget)};
+    case 'reevaluate': return {formatBefore:choice(e.before),formatAfter:choice(e.after?.decision?.selected)};
+    default: return {};
+  }
+}
+function observeNativeR5(view, descriptor, previewDOM=null) {
+  // The harness only calls this with the pinned travel data; do not accept arbitrary application sessions.
+  if(view?.experimentId!=='P03'||view?.variant!=='normal'||descriptor?.budget!==70000||!choices.has(descriptor.format)||!Array.isArray(view.log)) {
+    throw new TypeError('R5_P03_FIXTURE_REQUIRED');
+  }
+  const phase = compact(view);
+  const tree = [{id:'r5',parent:null,kind:'group'},
+    {id:'r5-format',parent:'r5',kind:'text'}, {id:'r5-facts',parent:'r5',kind:'record'},
+    {id:'r5-turn',parent:'r5',kind:'group'},
+    ...['draft','preview','accepted','next'].map(id=>({id:'r5-'+id,parent:'r5-turn',kind:'record'}))];
+  const events = view.log.map(e=>({
+    id:takeID(e.eventId), causeId:takeID(e.causeId), sequence:e.order, inputRevision:e.inputRevision,
+    action:eventKinds.has(e.kind)?e.kind:'other', from:sources.has(e.stream)?e.stream:'other',
+    target:takeID(e.target), result:takeID(e.verdict), reason:takeID(e.reason), delta:eventDelta(e),
+  }));
+  const detected=[]; const encountered=new Set();
+  events.forEach((e,i)=>{
+    if(!e.id||encountered.has(e.id)||e.sequence!==i+1) detected.push({index:i,code:'EVENT_ID_OR_ORDER'});
+    if(e.causeId&&!encountered.has(e.causeId)) detected.push({index:i,code:'CAUSE_NOT_PRIOR'});
+    if(e.id) encountered.add(e.id);
+  });
+  return {
+    schema:'ium-r4-observation/v1', source:{...source,excludes:[...source.excludes]},
+    input:{scenario:'travel',fixedBudget:70000,fixtureFacts:descriptor.facts.filter(x=>['A','B','C'].includes(x.id)).map(x=>({id:x.id,amount:amount(x.amount)}))},
+    format:{comparisonDisplay:descriptor.format,fixedRuleSelection:choice(descriptor.selection),fixedRuleReason:descriptor.selection==='multiple'?'候補と上限を比較':'事実を文章で説明',multiTurnInitial:choice(view.decision?.selected),multiTurnNext:phase.nextFormat},
+    tree, treeOrigin:'観測用の論理ツリー。R4コンポーネント生成ではない。',
+    state:phase, events, detected,
+    renderedComparison:{origin:'R5の表示DOMから観測した要素数', cardCount:Number.isSafeInteger(previewDOM?.cardCount)?previewDOM.cardCount:null, selectCount:Number.isSafeInteger(previewDOM?.selectCount)?previewDOM.selectCount:null},
+    notes:['比較形式の切替は既存契約どおり複数ターンとは独立しています。','sendはR3の模擬ストリーム名でネットワーク通信ではありません。','対応付けは既存ログのcauseId。未記録の因果関係は補いません。'],
+  };
+}
+function createR5Observer(root) {
+  const find = id => root.querySelector('#'+id);
+  const picker=find('r5-adapter-event');
+  let latest = null;
+  const updateSelection = () => {
+    const e = latest?.events.find(row=>row.id===picker.value) ?? null;
+    find('r5-adapter-delta').textContent= e ? JSON.stringify(e,null,2) : 'イベントなし';
+  };
+  picker.addEventListener('change',updateSelection);
+  return (view,descriptor,dom) => {
+    latest=observeNativeR5(view,descriptor,dom);
+    const old=picker.value;
+    const last=latest.events.at(-1)?.id;
+    picker.replaceChildren(...latest.events.map(e=>new Option(e.sequence+' / '+e.action+(e.causeId?' ← '+e.causeId:''),e.id)));
+    picker.value=latest.events.some(e=>e.id===old)?old:last??'';
+    find('r5-adapter-summary').textContent='比較の選択 '+latest.format.fixedRuleSelection+' ／ 複数ターン初期 '+latest.format.multiTurnInitial+' ／ 次の回答形式 '+(latest.format.multiTurnNext??'未確定')+' ／ 因果・順序の矛盾 '+latest.detected.length+'件';
+    find('r5-adapter-state').textContent=JSON.stringify({state:latest.state,observedDOM:latest.renderedComparison},null,2);
+    find('r5-adapter-tree').textContent=JSON.stringify({input:latest.input,format:latest.format,tree:latest.tree,notes:latest.notes},null,2);
+    updateSelection();
+  };
+}
+
+return {observeNativeR5,createR5Observer};
+})();
+const room=(()=>{
+const {compare,startConversation,apply,inspect,faultResults}=r5;
+const el=id=>document.getElementById(id); let model=startConversation();
+const observerRoot=el('r5-native-observer');
+const notifyObserver=bridge.createR5Observer(observerRoot);
+function showNativeObservation(){
+  observerRoot.hidden=el('scenario').value!=='compare';
+  if(observerRoot.hidden)return;
+  const box=el('comparison');
+  notifyObserver(inspect(model),compare(el('format').value,'compare'),{cardCount:box.querySelectorAll('.card').length,selectCount:box.querySelectorAll('select').length});
+}
+
+const money=x=>x.amount===null?'不明':`${x.amount.toLocaleString('ja-JP')}円`;
+function renderComparison(){const c=compare(el('format').value,el('scenario').value);const box=el('comparison');box.replaceChildren();const p=document.createElement('p');p.textContent=`要求：${c.request}。上限 ${c.budget.toLocaleString('ja-JP')}円。選択ルール：${c.selection}（${c.reason}）。代替：${c.alternatives.join(' / ')}。`;box.append(p);
+ const data=document.createElement(c.format==='multiple'?'div':c.format==='single'?'ul':'p');if(c.format==='multiple')data.className='cards'; c.facts.forEach(f=>{const n=document.createElement(c.format==='multiple'?'div':c.format==='single'?'li':'span');n.className='card';n.textContent=`候補 ${f.id}: ${money(f)}　`;data.append(n)});box.append(data);if(c.format!=='text'){const label=document.createElement('label');label.textContent='候補を選択（この比較表示内だけの操作） ';const select=document.createElement('select');for(const f of c.facts){const option=document.createElement('option');option.value=f.id;option.textContent=`${f.id} ${money(f)}`;select.append(option)}label.append(select);const result=document.createElement('p');result.setAttribute('role','status');const button=document.createElement('button');button.textContent='選択を確認';button.onclick=()=>{result.textContent=`操作結果：候補 ${select.value} を選択。次ターンには送信していません。`};box.append(label,button,result)}const note=document.createElement('p');note.textContent=`供給データ：${c.source}。比較画面の選択は複数ターンに反映されません。`;box.append(note);showNativeObservation()}
+function render(){const v=inspect(model);el('state').textContent=JSON.stringify({initial:v.initial,local:v.local,preview:v.preview,accepted:v.accepted,reevaluated:v.reevaluated,eligible:v.eligible},null,2);el('log').textContent=JSON.stringify(v.log,null,2);showNativeObservation()}
+el('scenario').onchange=el('format').onchange=renderComparison;
+el('edit').onclick=()=>{const digits=el('budget').value.trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296));const value=/^[0-9]{1,7}$/.test(digits)?Number(digits):null;const r=apply(model,'edit',value);el('status').textContent=r.ok?'下書きを変更しました。':'拒否：'+r.code;render()};
+for(const action of ['preview','confirm'])el(action).onclick=()=>{const r=apply(model,action);el('status').textContent=r.ok?'完了：'+action:'拒否：'+r.code;render()};
+el('reset').onclick=()=>{model=startConversation();el('budget').value='70000';el('status').textContent='初期化しました';render()};el('fault').onclick=()=>el('fault-result').textContent=JSON.stringify(faultResults(),null,2);renderComparison();render();
+
+return {};
+})();
+
+
+document.getElementById("interactive").hidden=false;
+document.getElementById("preview-notice").hidden=true;
+</script></body></html>

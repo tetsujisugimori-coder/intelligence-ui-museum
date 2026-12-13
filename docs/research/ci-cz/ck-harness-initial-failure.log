@@ -1,0 +1,9 @@
+chromium file true r4-new 200 IUM R4 正常・異常履歴比較
+chromium file true r4-old 200 R5 回答形式比較実験室
+locator.selectOption: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for locator('#compare-case')[22m
+
+    at /workspace/scratch/e622c1e9421e/ium-cicz-dec13/ck-transport.cjs:23:40 {
+  name: 'TimeoutError'
+}
