@@ -1,0 +1,12 @@
+PASS fixed ledger coverage, uniqueness, relations and version/source invariants
+PASS Family CSV keys and relations
+PASS Component CSV keys and relations
+PASS Museum-Definition CSV keys and relations
+PASS Exhibit CSV keys and relations
+PASS reject missing component
+PASS reject duplicate ID
+PASS reject wrong family
+PASS reject wrong R1 relationship
+PASS reject source swap
+PASS reject mixed version
+PASS no-JS static contains all 257 crosswalk IDs

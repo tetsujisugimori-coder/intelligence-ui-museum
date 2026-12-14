@@ -26,6 +26,14 @@ with sync_playwright() as p:
     x.locator(f'#tabs button[data-v="{k}"]').click()
     expect(x.locator('#count')).to_have_text(f'{n}件 / {n}件')
     score+=1
+   x.locator('#tabs button[data-v="exhibits"]').click()
+   x.locator('#results summary').get_by_text('Primary',exact=False).first.click()
+   x.locator('#results details[open]').get_by_role('link',name='button',exact=True).click()
+   expect(x.locator('#count')).to_have_text('1件 / 17件')
+   expect(x.locator('#results details[open] summary')).to_contain_text('button')
+   x.locator('#results details[open]').get_by_role('link',name='Primary',exact=True).click()
+   expect(x.locator('#count')).to_have_text('1件 / 171件')
+   score+=3
    x.locator('#tabs button[data-v="components"]').click()
    x.locator('#q').fill('SelectControl')
    assert x.locator('#results summary').filter(has_text='SelectControl').count()>=1

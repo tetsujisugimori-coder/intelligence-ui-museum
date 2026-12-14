@@ -1,0 +1,40 @@
+Chromium 141.0.7390.0
+320 PASS
+V1 sample B：公式公開部品
+@openai/apps-sdk-ui 0.2.2 / npm
+公式SDK UI 実動作ラボ
+
+公式npm部品の操作見本です。説明・状態の管理はMuseumの教材側。ChatGPTホスト・AI・MCPとは接続していません。
+
+ダークテーマ
+部品検索
+
+29 / 29 系統
+
+これは公開API全個別操作の検証ではありません。コピーとタッチ・読み上げは環境に依存します。
+
+Alert 通知
+エラー表示
+表示例
+この実験は外部に送信しません。
+出典・来歴
+AppsSDKUIProvider 共通設定
+Provider配下の独自リンク
+
+リンク描画先の差替え。リンク自体は公式TextLink。
+
+出典・来歴
+Avatar 人物表示
++3
+Y
+人物表示の操作回数 0
+出典・来歴
+Badge バッジ
+警告色に
+soft
+solid
+outline
+出典・来歴
+Bu
+390 PASS
+1280 PASS
