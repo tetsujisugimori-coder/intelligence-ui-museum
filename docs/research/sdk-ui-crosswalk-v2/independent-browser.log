@@ -1,0 +1,5 @@
+Mon Dec 14 09:32:56 UTC 2026
+709e51ec654c709a8d4be289c9a4e3db73ef6468dbba6307ba4282d416b9995c  deliver/IUM-Component-Crosswalk-V2.html
+130c528df198509833a44715056676221bf0d01ce509646017cf69763302009c  deliver/IUM-Component-Crosswalk-Static.html
+{"engine": "chromium", "version": "141.0.7390.0", "assertions_passed": 48, "widths": [320, 390, 1280], "mobile_hardware": "NOT_TESTED", "scope": "file:// search, counts, keyboard summary, 200% fonts, export examples, fallback; not all props/accessibility"}
+{"engine": "webkit", "version": "26.5", "assertions_passed": 48, "widths": [320, 390, 1280], "mobile_hardware": "NOT_TESTED", "scope": "file:// search, counts, keyboard summary, 200% fonts, export examples, fallback; not all props/accessibility"}
