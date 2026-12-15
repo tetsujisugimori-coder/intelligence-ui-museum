@@ -1,0 +1,84 @@
+{
+  "reviewer": "ium3review",
+  "at": "2026-12-15T10:24:08.355Z",
+  "node": "v24.24.0",
+  "sha256": "7e1ed1bb061e8f8a5b7d51cea2599a47d174777d234f79b6d1adbd294e0602a8",
+  "rows": [
+    {
+      "name": "fresh select receipt records before/after, no external claim",
+      "passed": true
+    },
+    {
+      "name": "id and label mismatch",
+      "passed": true
+    },
+    {
+      "name": "duplicate and count stable",
+      "passed": true
+    },
+    {
+      "name": "cross session and turn",
+      "passed": true
+    },
+    {
+      "name": "generation changed by UI edit",
+      "passed": true
+    },
+    {
+      "name": "reversed order",
+      "passed": true
+    },
+    {
+      "name": "cancelled receipt cannot execute",
+      "passed": true
+    },
+    {
+      "name": "unissued request cannot execute",
+      "passed": true
+    },
+    {
+      "name": "foreign state injection through after snapshot",
+      "passed": true
+    },
+    {
+      "name": "live route makes no calls and does not commit state",
+      "passed": true
+    },
+    {
+      "name": "mock failure does not advance state, then recover",
+      "passed": true
+    },
+    {
+      "name": "invalid restored snapshot cannot poison old state",
+      "passed": true
+    },
+    {
+      "name": "mutation of returned event or trace cannot alter prior stored receipt",
+      "passed": true
+    },
+    {
+      "name": "link does not claim content from unconfirmed network scenarios",
+      "passed": true
+    },
+    {
+      "name": "component type mismatch is rejected",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'VERIFIED_LOCAL_REQUEST'\n- 'REJECTED'\n"
+    },
+    {
+      "name": "fabricated component identity is rejected",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'VERIFIED_LOCAL_REQUEST'\n- 'REJECTED'\n"
+    },
+    {
+      "name": "malformed event timestamp is rejected",
+      "passed": false,
+      "detail": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'VERIFIED_LOCAL_REQUEST'\n- 'REJECTED'\n"
+    },
+    {
+      "name": "arbitrary private-data field is rejected or omitted",
+      "passed": false,
+      "detail": "The expression evaluated to a falsy value:\n\n  nodeAssert.ok(r.status==='REJECTED'||!JSON.stringify(l.trace()).includes('private@example.invalid'))\n"
+    }
+  ]
+}

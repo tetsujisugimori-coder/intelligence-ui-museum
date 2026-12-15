@@ -1,0 +1,84 @@
+{
+  "reviewer": "ium3review",
+  "at": "2026-12-15T10:25:45.660Z",
+  "node": "v24.24.0",
+  "sha256": "5eaa8721654682c2062c856bc36e43bee32453c5ac2a42e402da0fb38c377e57",
+  "rows": [
+    {
+      "name": "fresh select receipt records before/after, no external claim",
+      "passed": true
+    },
+    {
+      "name": "id and label mismatch",
+      "passed": true
+    },
+    {
+      "name": "duplicate and count stable",
+      "passed": true
+    },
+    {
+      "name": "cross session and turn",
+      "passed": true
+    },
+    {
+      "name": "generation changed by UI edit",
+      "passed": true
+    },
+    {
+      "name": "reversed order",
+      "passed": true
+    },
+    {
+      "name": "cancelled receipt cannot execute",
+      "passed": true
+    },
+    {
+      "name": "unissued request cannot execute",
+      "passed": true
+    },
+    {
+      "name": "foreign state injection through after snapshot",
+      "passed": true
+    },
+    {
+      "name": "live route makes no calls and does not commit state",
+      "passed": true
+    },
+    {
+      "name": "mock failure does not advance state, then recover",
+      "passed": true
+    },
+    {
+      "name": "invalid restored snapshot cannot poison old state",
+      "passed": true
+    },
+    {
+      "name": "mutation of returned event or trace cannot alter prior stored receipt",
+      "passed": true
+    },
+    {
+      "name": "link does not claim content from unconfirmed network scenarios",
+      "passed": true
+    },
+    {
+      "name": "component type mismatch is rejected",
+      "passed": true
+    },
+    {
+      "name": "fabricated component identity is rejected",
+      "passed": true
+    },
+    {
+      "name": "malformed event timestamp is rejected",
+      "passed": true
+    },
+    {
+      "name": "arbitrary private-data field is rejected or omitted",
+      "passed": true
+    },
+    {
+      "name": "superseded accepted request cannot execute",
+      "passed": true
+    }
+  ]
+}

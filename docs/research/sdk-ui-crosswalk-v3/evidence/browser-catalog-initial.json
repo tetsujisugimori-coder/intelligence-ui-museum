@@ -1,0 +1,296 @@
+{
+  "fixed": {
+    "IUM-Component-Crosswalk-V3.html": "6c6f157968a9a224c86484ae9499ad873e2c967cb5e3e89558190dbd03dddfaa",
+    "IUM-Component-Crosswalk-V3-Static.html": "a319892f68a25f7e3a5814930d6c226b48760c059a746874ead939378dfdb685"
+  },
+  "rows": [
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ]
+  ]
+}

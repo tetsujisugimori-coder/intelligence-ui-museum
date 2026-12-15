@@ -1,0 +1,33 @@
+{
+  "sha256": "6f09e5237f972c54ce0b9c1325ed2ec3702d174e875040df02d6b9b099d0a6fe",
+  "rows": [
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      true,
+      true
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      true,
+      true
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      true,
+      true
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      true,
+      true
+    ]
+  ]
+}

@@ -1,0 +1,28 @@
+const nodeAssert=require('node:assert/strict');const crypto=require('node:crypto'); const fs=require('node:fs');
+const path=require('node:path').resolve(process.argv[2]||'first-core.cjs');const I=require(path);
+const rows=[];
+function run(name, test){try{test();rows.push({name,passed:true})}catch(e){rows.push({name,passed:false,detail:e.message})}}
+const id=()=>I.ledger({session:'independent-ium3',clock:()=> '2026-12-15T10:24:00.000Z'});
+const fixture=()=>{const l=id();l.choose('c');return {l,e:l.make()}};
+const rejects=(row,error)=>{nodeAssert.equal(row.status,'REJECTED');if(error)nodeAssert.equal(row.error,error)};
+run('fresh select receipt records before/after, no external claim',()=>{const {l,e}=fixture();const r=l.submit(e);nodeAssert.equal(r.event.selectionId,'c');nodeAssert.equal(r.event.label,'円グラフ');nodeAssert.equal(r.event.before.selected,'a');nodeAssert.equal(r.event.after.selected,'c');nodeAssert.equal(r.evidence.external,false);nodeAssert.equal(l.context().state.selected,'a');const done=l.execute(e.eventId);nodeAssert.equal(done.status,'LOCAL');nodeAssert.equal(l.context().state.selected,'c');nodeAssert.equal(done.evidence.aiCalls,0)});
+run('id and label mismatch',()=>{const {l,e}=fixture();rejects(l.submit({...e,label:'棒グラフ'}),'SELECTION_MISMATCH')});
+run('duplicate and count stable',()=>{const {l,e}=fixture();l.submit(e);rejects(l.submit(e),'DUPLICATE');nodeAssert.equal(l.trace().filter(x=>x.status==='VERIFIED_LOCAL_REQUEST').length,1)});
+run('cross session and turn',()=>{const {l,e}=fixture();rejects(l.submit({...e,sessionId:'outside'}),'WRONG_CONVERSATION');l.promote();rejects(l.submit(e),'WRONG_CONVERSATION')});
+run('generation changed by UI edit',()=>{const {l,e}=fixture();l.editYear(2025);rejects(l.submit(e),'STALE')});
+run('reversed order',()=>{const {l,e}=fixture();const next=l.make();l.submit(next);rejects(l.submit(e),'OUT_OF_ORDER')});
+run('cancelled receipt cannot execute',()=>{const {l,e}=fixture();l.submit(e);l.cancel(e.eventId);rejects(l.execute(e.eventId),'CANCELLED_EXPIRED_OR_ALREADY_HANDLED')});
+run('unissued request cannot execute',()=>rejects(id().execute('unissued')));
+run('foreign state injection through after snapshot',()=>{const {l,e}=fixture();rejects(l.submit({...e,after:{...e.after,year:2025}}),'SELECTION_MISMATCH')});
+run('live route makes no calls and does not commit state',()=>{const {l,e}=fixture();l.submit(e);const r=l.execute(e.eventId,'live');nodeAssert.equal(r.status,'HOLD');nodeAssert.equal(r.evidence,null);nodeAssert.equal(l.context().state.selected,'a')});
+run('mock failure does not advance state, then recover',()=>{const {l,e}=fixture();l.submit(e);nodeAssert.equal(l.execute(e.eventId,'mock','prior',true).status,'FAILED');nodeAssert.equal(l.context().state.selected,'a');nodeAssert.equal(l.execute(e.eventId,'mock','prior').status,'MOCK');nodeAssert.deepEqual(l.context().state.panels,['prior'])});
+run('invalid restored snapshot cannot poison old state',()=>{const l=id(),state=l.context().state;rejects(l.restore({...state,panels:['prior','prior']}));nodeAssert.deepEqual(l.context().state,state)});
+run('mutation of returned event or trace cannot alter prior stored receipt',()=>{const {l,e}=fixture();const r=l.submit(e);r.event.label='modified';const t=l.trace();t[0].event.label='changed';nodeAssert.equal(l.trace()[0].event.label,'円グラフ')});
+run('link does not claim content from unconfirmed network scenarios',()=>{for(const x of ['cancelled','missing','offline','unknown'])nodeAssert.ok(I.scenario[x].count<6&&!I.scenario[x].marker)});
+run('component type mismatch is rejected',()=>{const {l,e}=fixture();rejects(l.submit({...e,componentType:'TextLink-like'}))});
+run('fabricated component identity is rejected',()=>{const {l,e}=fixture();rejects(l.submit({...e,componentId:'third-party-service'}))});
+run('malformed event timestamp is rejected',()=>{const {l,e}=fixture();rejects(l.submit({...e,issuedAt:'not-a-date'}))});
+run('arbitrary private-data field is rejected or omitted',()=>{const {l,e}=fixture();const r=l.submit({...e,userEmail:'private@example.invalid'});nodeAssert.ok(r.status==='REJECTED'||!JSON.stringify(l.trace()).includes('private@example.invalid'))});
+run('superseded accepted request cannot execute',()=>{const {l,e}=fixture();l.submit(e);const latest=l.make();l.submit(latest);rejects(l.execute(e.eventId));nodeAssert.equal(l.execute(latest.eventId).status,'LOCAL')});
+console.log(JSON.stringify({reviewer:'ium3review',at:new Date().toISOString(),node:process.version,sha256:crypto.createHash('sha256').update(fs.readFileSync(path)).digest('hex'),rows},null,2));
+process.exitCode=rows.some(x=>!x.passed)?1:0;

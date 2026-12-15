@@ -1,0 +1,177 @@
+{'v2_members': 32, 'v2_manifest': 31}
+{'embedded_sha256': '92ad0f3f00b303c0ade1fbcbd73c3e7b92fd1a2f9ecc9e8b58cfcfd3add66807'}
+Traceback (most recent call last):
+  File "/tmp/ium3/catalog/verify-catalog.py", line 58, in <module>
+    expect(x.frame_locator('#sdk-frame').get_by_text('SelectControl',exact=True).first).to_be_visible(timeout=14000);score+=1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 23332, in to_be_visible
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 852, in to_be_visible
+    await self._expect_impl(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 128, in _expect_impl
+    _record_soft_or_raise(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_assertions.py", line 60, in _record_soft_or_raise
+    raise error
+AssertionError: Locator expected to be visible
+Actual value: None
+Error: element(s) not found 
+Call log:
+  - Expect "to_be_visible" with timeout 14000ms
+  - waiting for locator("#sdk-frame").content_frame.get_by_text("SelectControl", exact=True).first
+
+Aria snapshot:
+- link "一覧へスキップ":
+  - /url: "#main"
+- banner:
+  - text: INTELLIGENT UI MUSEUM · RESEARCH V3
+  - heading "公式SDK比較図鑑 第3次" [level=1]
+  - paragraph: OpenAI Apps SDK UI 0.2.2 とMuseumの定義・展示を比較します。29系統は本研究の整理単位です。
+  - paragraph: A 実観測UI ／ B 公式SDK ／ C Museum独自開発。似た見た目でも、実装・操作契約・対話との接続は別です。
+- main:
+  - paragraph:
+    - text: SDKパッケージ
+    - strong: "@openai/apps-sdk-ui 0.2.2"
+    - text: は展示系列とは別の版です。固定ソース上の公式SDK直接利用は
+    - strong: v10の6部品・v11の0部品
+    - text: 。公式の実物見本はこの数に含めません。
+  - paragraph: 確認日：2026年12月15日（固定ソース・台帳の照合）。研究候補と未観測は公式SDK利用・同等性を意味しません。
+  - group: 7つの実装区分・判定基準
+  - paragraph: 対応台帳は246記録：第1次の系統比較29、部品ごとの研究候補40、v10の直接利用6、R1の展示観測171。246件の同等性を意味しません。
+  - navigation "閲覧体系":
+    - button "SDK 29系統"
+    - button "SDK 40部品" [pressed]
+    - button "Museum 17定義"
+    - button "展示 171件"
+    - button "Hooks"
+    - button "SVGアイコン"
+  - search:
+    - text: 検索
+    - searchbox "検索": TextLink
+    - text: 分類
+    - combobox "分類":
+      - option "すべて" [selected]
+      - option "入力・選択"
+      - option "内容"
+      - option "動き"
+      - option "基盤"
+      - option "操作"
+      - option "状態"
+      - option "表示"
+    - text: 対応状況
+    - combobox "対応状況":
+      - option "すべて" [selected]
+      - option "Museum独自・教材あり"
+      - option "Museum独自・部分対応"
+      - option "公式SDK直接利用"
+      - option "基本定義への直接対応なし"
+      - option "専用展示未確認"
+      - option "研究上の対応候補"
+    - text: 比較する実装区分
+    - combobox "比較する実装区分":
+      - option "すべて" [selected]
+      - option "公式SDK直接利用"
+      - option "判定不能"
+      - option "未観測"
+    - button "解除"
+  - status: 1件 / 40件
+  - group:
+    - text: TextLink ｜ テキストリンク ｜ 操作
+    - term: source
+    - definition:
+      - link "出典を開く":
+        - /url: https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TextLink
+    - term: version
+    - definition: 0.2.2
+    - term: module
+    - definition: "@openai/apps-sdk-ui/components/TextLink"
+    - term: family
+    - definition: TextLink
+    - term: id
+    - definition: TextLink
+    - term: japanese
+    - definition: テキストリンク
+    - term: description
+    - definition: リンク契約が類似。R1のlink観測0。研究用SDK見本あり
+    - term: import_example
+    - definition: "import { TextLink } from \"@openai/apps-sdk-ui/components/TextLink\""
+    - term: definition
+    - definition: ./TextLink
+    - term: module_type_exports
+    - definition: "[]"
+    - term: members
+    - definition: "[]"
+    - term: accessibility
+    - definition: 公式ソース・既存実物見本参照。部品ごとの全設定・VoiceOver未検証。
+    - term: status
+    - definition: 専用展示未確認
+    - term: implementation
+    - definition: 公式SDK見本あり／Museumは別判定
+    - term: v10_direct
+    - definition: "false"
+    - term: 実装区分
+    - definition: 未観測
+    - term: 公式見本
+    - definition: 固定見本のソースで公式部品を確認
+    - term: 展示系列
+    - definition: 公式固定見本／Museum v10・v11を別判定
+    - term: 展示ID
+    - definition: v11 専用展示の証拠未取得
+    - term: SDKパッケージ
+    - definition: "@openai/apps-sdk-ui（公式）"
+    - term: SDKバージョン
+    - definition: 0.2.2
+    - term: コンポーネント名
+    - definition: TextLink
+    - term: 確認日
+    - definition: 2026-12-15
+    - term: 参照資料
+    - definition:
+      - link "出典を開く":
+        - /url: https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TextLink
+    - term: 実装根拠
+    - definition:
+      - link "出典を開く":
+        - /url: https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TextLink
+    - term: v10直接利用
+    - definition: 未観測
+    - term: v11比較
+    - definition: 未観測
+    - term: 使用例
+    - definition: リンク表示、押下、遷移要求、到達を分ける。行先の内容を確認できない場合はUNKNOWN。
+    - strong: SDK 29系統
+    - link "TextLink":
+      - /url: "#main"
+    - strong: Museum 17定義
+    - link "link":
+      - /url: "#main"
+    - strong: 展示 171件
+    - paragraph: 該当する対応記録なし
+    - paragraph: 判定不能 ｜ 研究上の対応候補 ｜ リンク契約が類似。R1のlink観測0。研究用SDK見本あり
+  - paragraph:
+    - button "統合JSONを取得"
+    - button "表示体系のCSVを取得"
+  - heading "操作見本・比較" [level=2]
+  - group:
+    - text: 公式SDK 0.2.2 実物見本（第1次の固定成果）
+    - iframe
+    - paragraph: 公式 SDK 見本を読み込みました。
+  - paragraph: Museum独自方式は各カードの実装・展示リンクを参照。
+  - group: 公式SDKのライセンス（MIT／Copyright 2025 OpenAI）
+  - group: 同梱依存ライセンス（第1次実SDK見本）
+  - heading "一般GUIと対話型UI" [level=2]
+  - paragraph: SelectControlは表示ラベルと機械が受け取るIDを分けて観察します。TextLinkではクリック、遷移完了、次の応答への反映を別々に確かめます。ライブラリの採用だけでは対話連携や実行結果の信頼性は成立しません。
+  - text: B 公式SDK：固定版実装のイベントを観察 C Museum：展示自体の挙動やソースから判断 A 実観測・拡張研究：根拠がない組み合わせは未確認
+  - strong: 操作結果の違いを試す（模擬・外部送信なし）
+  - text: 対象と契約
+  - combobox "対象と契約":
+    - option "SelectControl：対象のIDを次へ渡す" [selected]
+    - option "TextLink：固定記事への移動を確認"
+  - navigation "模擬操作":
+    - button "提案"
+    - button "実行" [disabled]
+    - button "結果を確認" [disabled]
+    - button "別対象という反例" [disabled]
+  - status: 未提案

@@ -1,0 +1,74 @@
+{
+  "file": "Unified-Crosswalk.json",
+  "sha256": "ba9d04de288f688f1f997b456746c5d20d47fbfac3940e3ca7cda44d3c1d6ee8",
+  "tests": [
+    [
+      "families exact identity and ordering",
+      true
+    ],
+    [
+      "components exact identity and ordering",
+      true
+    ],
+    [
+      "definitions exact identity and ordering",
+      true
+    ],
+    [
+      "exhibits exact identity and ordering",
+      true
+    ],
+    [
+      "hooks exact identity and ordering",
+      true
+    ],
+    [
+      "icons exact identity and ordering",
+      true
+    ],
+    [
+      "compounds exact identity and ordering",
+      true
+    ],
+    [
+      "7 approved classification slots",
+      true
+    ],
+    [
+      "exact pinned SDK in JS package lock",
+      true
+    ],
+    [
+      "v10 direct names equal independent set",
+      true
+    ],
+    [
+      "v11 direct 0 and every reviewed display is independent",
+      true
+    ],
+    [
+      "v2 246 relationships preserved after removing extra V3 fields",
+      true
+    ],
+    [
+      "Component CSV indexed to exact fixed IDs",
+      true
+    ],
+    [
+      "Exhibit CSV indexed to exact fixed IDs",
+      true
+    ],
+    [
+      "Family CSV indexed to exact fixed IDs",
+      true
+    ],
+    [
+      "Museum-Definition CSV indexed to exact fixed IDs",
+      true
+    ],
+    [
+      "official links point to OpenAI source rather than display similarity",
+      true
+    ]
+  ]
+}

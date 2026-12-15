@@ -1,0 +1,206 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Intelligent UI Museum｜第3次</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08171c;color:#e9f1ef;font:16px/1.6 system-ui,sans-serif}main{width:min(100% - 28px,1050px);margin:auto;padding:2rem 0 4rem}header{padding:1.5rem 0 1rem;border-bottom:1px solid #375459}h1,h2,h3{line-height:1.25;margin:.4em 0}h1{font-size:clamp(1.85rem,5vw,3.5rem);letter-spacing:-.04em}h2{font-size:1.35rem}p{margin:.55em 0;color:#cbdcd8}a{color:#9ef1ca}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffd888;outline-offset:2px}
+.tag,.status{color:#adf7d4;font-size:.87rem;letter-spacing:.06em;font-weight:700}.status{letter-spacing:0;border-left:3px solid #77d5b2;padding:.4rem .6rem;overflow-wrap:anywhere}.status.warn{border-color:#f3c37b;color:#f9d496}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.6rem 0}nav a{background:#132b32;padding:.4em .7em;border-radius:8px}section{background:#10252b;border:1px solid #35515a;border-radius:14px;padding:clamp(.8rem,2.6vw,1.5rem);margin:1rem 0;scroll-margin-top:.7rem}button,select,input,textarea{font:inherit;color:inherit;background:#234149;border:1px solid #668b8b;border-radius:7px;padding:.3rem .55rem;min-width:0;max-width:100%}button{cursor:pointer;min-height:42px}button:hover{background:#31565c}button.accent{background:#a2eec9;color:#082f25;border-color:#a2eec9;font-weight:700}button:disabled{opacity:.6;cursor:default}textarea{width:100%;overflow-wrap:anywhere}label input[type=checkbox],label input[type=radio]{accent-color:#89e7be}input[type=number]{width:6rem}iframe{width:100%;background:#ecf5ef;color:#14332a;border:1px solid #5f8b86;border-radius:8px;min-height:94px}svg{width:min(100%,480px);height:auto;display:block}ol{padding-inline-start:1.6rem}code{overflow-wrap:anywhere}.small{font-size:.9rem}pre{max-width:100%;overflow:auto;background:#0b1d23;padding:.6rem}fieldset{min-width:0;border:1px solid #547477;border-radius:8px;margin:.5rem 0}table{border-collapse:collapse;max-width:100%;width:100%;table-layout:fixed}th,td{padding:.38rem;border-bottom:1px solid #35555f;text-align:left;overflow-wrap:anywhere}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:.7rem}.cards article{background:#182f35;padding:.8em;border-radius:8px}.danger{color:#f9d496}#chart{min-height:110px}
+</style></head><body><main>
+<header><span class="tag">RESEARCH / A–R · OFFLINE WORKSHOP</span><h1>操作の先まで、<br>届いたことを確かめる。</h1><p>Intelligent UI Museum 第3次。操作・伝達・到達・次の応答を、別々に観測する。</p><p id="boot" role="status">初期化前。操作できない場合は静的版を開いてください。</p><noscript>JavaScriptは未実行。この画面の操作試験はできません。</noscript></header>
+<nav aria-label="研究工房"><a href="IUM-V3-Catalog.html">SDK図鑑</a><a href="#select">Select</a><a href="#link">TextLink</a><a href="#analysis">分析室</a><a href="#approval">一括承認</a><a href="#failure">故障・デバッグ</a><a href="IUM-V3-Static.html">静的版</a></nav>
+<section id="comparison"><h2>3方式の境界</h2><div class="cards"><article><b>A｜ChatGPTの実観測</b><p>円グラフのIDと表示名がユーザーメッセージに届き、次の実AI応答が円グラフの構造化出力を生成。元のSDKイベントや物理描画は未確認。</p></article><article><b>B｜公式SDK表示</b><p>図鑑から公式実物と固定版を比較。実AIを使うMCPホストでの送受信はHOLD。部品を描画できることとは別。</p></article><article><b>C｜Museumの隔離UI</b><p>この工房はHTML・ローカル処理。通信なし。見た目が似ていても公式SDKとは表示しない。</p></article></div></section>
+<section id="select"><h2>01｜Select／SelectControl</h2><p>選ぶだけでは結果欄は変わりません。「選択を確定」でID、表示名、変更前後の状態を記録します。</p>
+<label>選択一覧 <select id="pick"><option value="a">棒グラフ</option><option value="b">折れ線グラフ</option><option value="c">円グラフ</option></select></label>
+<div id="control" role="group" aria-label="個別選択ボタン（独自表示）"><button data-id="a" aria-pressed="true">棒</button> <button data-id="b" aria-pressed="false">折れ線</button> <button data-id="c" aria-pressed="false">円</button></div>
+<div class="row"><button id="confirm" class="accent">選択を確定</button><button id="present-only">表示だけの対照</button><button id="receipt">手動連携用の選択票</button></div>
+<p id="select-result" class="status" role="status">確認済み結果なし</p><label>選択票（ローカル・自動送信なし）<textarea id="selection-receipt" readonly rows="4"></textarea></label><small>実AIの追試では、選択票を自分でChatGPTへ送る操作と、応答に届くことを別々に記録します。</small>
+</section>
+<section id="link"><h2>02｜TextLinkの到達確認</h2><p>合成リンク専用。押下、要求、描画、目的情報の一致、AI伝達を混ぜません。正常とリダイレクトでは隔離フレーム内の目的マーカーを検査します。</p>
+<div class="row"><label>条件 <select id="link-mode"><option value="exact">正常</option><option value="redirect">リダイレクト相当</option><option value="cancelled">取消</option><option value="missing">目的コンテンツなし</option><option value="offline">通信失敗（合成）</option><option value="unknown">到達観測なし</option></select></label> <a id="test-link" href="#synthetic-destination">合成リンクを開く</a></div>
+<p id="link-state" class="status" role="status">提示のみ。到達は未確認。</p><ol id="link-ledger"></ol><iframe title="隔離された合成リンク先" id="synthetic-destination" sandbox="allow-same-origin" hidden></iframe>
+</section>
+<section id="analysis"><h2>03｜非AI・模擬AI・実AI／対話型データ分析室</h2><div class="row"><label>年度 <select id="year"><option value="2025">2025</option><option value="2026" selected>2026</option></select></label><label>各値の補正 <input id="threshold" type="number" min="-30" max="50" value="0"></label><label>課題 <select id="prompt"><option value="prior">前年と比較</option><option value="threshold">条件の影響</option><option value="other">規則外の依頼</option></select></label><label>方式 <select id="mode"><option value="local">AIなし</option><option value="mock">模擬AI</option><option value="live">実AI（HOLD）</option></select></label></div>
+<div class="row"><button id="run" class="accent">同じ課題を実行</button><button id="save-snapshot">比較点を記録</button><button id="restore-snapshot">元の状態に戻す</button></div>
+<p id="analysis-result" role="status" class="status">ローカル編集で即時再計算</p><p id="vals"></p><svg id="chart" viewBox="0 0 420 180" role="img" aria-label="合成データのグラフ"></svg><div id="panels"></div><p class="small" id="history"></p>
+<p class="small">表示する時間は機械観測のローカル処理時間。人の理解時間、実AI速度、実運用費用との比較ではありません。</p></section>
+<section id="approval"><h2>04｜複合操作・一括承認</h2><p>合成意思決定の下書きです。項目別の承認・否認・保留・条件付き・修正を残します。外部送信・権限変更なし。</p><div id="approval-items"></div><div class="row"><button id="bulk-on">全件を承認候補に</button><button id="bulk-off">全件を保留に</button><button id="bulk-check">確認票を作る</button><button id="bulk-submit" disabled>合成確定</button></div><pre id="bulk-record"></pre><p id="bulk-state" class="status" role="status"></p></section>
+<section id="failure"><h2>05｜故障・デバッグ・共通試験</h2><div class="row"><label>故障 <select id="fault-kind"><option value="missing">結果欠落</option><option value="duplicate">重複</option><option value="reverse">順序逆転</option><option value="stale">旧UI</option><option value="label">IDと表示名の不一致</option><option value="invalid">不正値</option><option value="network">通信切断</option><option value="ai">模擬AI失敗</option><option value="state">状態継承失敗</option><option value="cancel">取消後の遅延</option><option value="wrong">別対話</option></select></label><button id="inject">隔離故障を実行</button><button id="export">イベントJSONを書き出す</button></div><p id="fault-result" class="status" role="status"></p><p id="environment"></p><label>記録（合成、保存は手動）<textarea id="debug" rows="7" readonly></textarea></label></section>
+</main><script>'use strict';
+const InteractionLab=(()=>{
+ const labels=Object.freeze({a:'棒グラフ',b:'折れ線グラフ',c:'円グラフ'}), base=Object.freeze({2025:[28,44,28],2026:[40,35,25]});
+ const plain=x=>x&&Object.getPrototypeOf(x)===Object.prototype;
+ const code=(s,n=64)=>typeof s==='string'&&new RegExp('^[a-zA-Z0-9_-]{1,'+n+'}$').test(s);
+ const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+ const own=(x,k)=>Object.hasOwn(x,k);
+ const envelope='after,before,componentId,componentType,environment,eventId,generation,issuedAt,label,operation,origin,selectionId,seq,sessionId,turnId';
+ const stamp=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
+ const uuid=()=>typeof globalThis.crypto?.randomUUID==='function'?globalThis.crypto.randomUUID():Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+ const clone=structuredClone;
+ const initial=()=>({year:2026,selected:'a',threshold:0,panels:[]});
+ const validState=x=>plain(x)&&Object.keys(x).sort().join(',')==='panels,selected,threshold,year'&&own(base,x.year)&&own(labels,x.selected)&&int(x.threshold,-30,50)&&Array.isArray(x.panels)&&x.panels.length<=2&&new Set(x.panels).size===x.panels.length&&x.panels.every(p=>['prior','threshold'].includes(p));
+ const valueOf=s=>{if(!validState(s))throw Error('state');return base[s.year].map(x=>Math.max(0,x+s.threshold))};
+ function route(s,prompt,mode,simulateFail=false){
+  if(!validState(s))return {ok:false,state:'INVALID',calls:0};
+  if(mode==='live')return {ok:false,state:'HOLD',calls:0,detail:'正式ホスト・認証・利用条件が未成立。何も送信していません。'};
+  if(!['local','mock'].includes(mode))return {ok:false,state:'INVALID',calls:0};
+  if(simulateFail&&mode==='mock')return {ok:false,state:'FAILED',calls:0,detail:'合成の模擬AI障害'};
+  const values=valueOf(s);if(mode==='local')return {ok:true,state:'LOCAL',calls:0,values,detail:'年度・補正の計算。対話解析は実行しない。'};
+  const panel=prompt==='prior'?'prior':prompt==='threshold'?'threshold':null;
+  if(!panel)return {ok:false,state:'UNSUPPORTED',calls:0,detail:'規則に一致する課題だけを扱います。'};
+  const next=clone(s);if(!next.panels.includes(panel))next.panels.push(panel);
+  return {ok:true,state:'MOCK',calls:0,values,next,detail:'規則による模擬応答。実AI呼出なし。'};
+ }
+ const stages=['presented','activated','requested','started','rendered','content','delivered','interpreted'];
+ const scenario=Object.freeze({
+  exact:{count:6,dest:'catalog-target',marker:true},
+  redirect:{count:6,dest:'catalog-target',marker:true,via:'alias'},
+  cancelled:{count:3,fail:'CANCELLED'},
+  missing:{count:5,fail:'MISSING_CONTENT',dest:'empty-page'},
+  offline:{count:4,fail:'NETWORK'},
+  unknown:{count:3},
+ });
+ function ledger({session=uuid(),clock=()=>new Date().toISOString()}={}){
+  if(!code(session))throw Error('session');let turn=1,generation=1,seq=0,usedSeq=0,actual=clone(initial()),selectedDraft=actual.selected,rows=[],seen=new Set(),requests=new Map();
+  const trim=()=>{if(rows.length>160)rows.shift()};
+  const put=(event,phase,status,evidence=null,error=null)=>{
+   const snap=clone({schema:'0.1',event,phase,status,evidence,error,at:clock()});rows.push(snap);trim();return clone(snap);
+  };
+  const context=()=>({session,turn,generation,state:clone(actual),draft:selectedDraft});
+  function make(kind='select',over={}){
+   const selected=selectedDraft,e={eventId:uuid(),sessionId:session,turnId:turn,seq:++seq,generation,componentId:kind==='select'?'museum-select':'museum-textlink',componentType:kind==='select'?'SelectControl-like':'TextLink-like',operation:kind,issuedAt:clock(),origin:'museum-offline',environment:'synthetic-local',selectionId:kind==='select'?selected:null,label:kind==='select'?labels[selected]:null,before:clone(actual),after:kind==='select'?{...clone(actual),selected}:clone(actual),...over};
+   return e;
+  }
+  function submit(e){
+   let error=null;
+   if(!plain(e)||Object.keys(e).sort().join(',')!==envelope||!code(e.eventId)||!code(e.sessionId)||!int(e.turnId,1,1000000)||!int(e.generation,1,1000000)||!int(e.seq,1,1000000)||!['select','link'].includes(e.operation)||!validState(e.before)||!validState(e.after)||e.origin!=='museum-offline'||e.environment!=='synthetic-local'||!stamp(e.issuedAt)||(e.operation==='select'?(e.componentId!=='museum-select'||e.componentType!=='SelectControl-like'):(e.componentId!=='museum-textlink'||e.componentType!=='TextLink-like')))error='INVALID';
+   else if(e.sessionId!==session||e.turnId!==turn)error='WRONG_CONVERSATION';
+   else if(e.generation!==generation)error='STALE';
+   else if(seen.has(e.eventId))error='DUPLICATE';
+   else if(e.seq<=usedSeq||e.seq>seq)error='OUT_OF_ORDER';
+   else if(JSON.stringify(e.before)!==JSON.stringify(actual))error='BEFORE_MISMATCH';
+   else if(e.operation==='select'&&(!own(labels,e.selectionId)||e.selectionId!==e.after.selected||labels[e.selectionId]!==e.label||JSON.stringify(e.after)!==JSON.stringify({...actual,selected:e.selectionId})))error='SELECTION_MISMATCH';
+   else if(e.operation==='link'&&(e.selectionId!==null||e.label!==null||JSON.stringify(e.after)!==JSON.stringify(actual)))error='INVALID_LINK';
+   if(error)return put(plain(e)&&code(e.eventId)?{eventId:e.eventId}:null,'verify','REJECTED',null,error);
+   seen.add(e.eventId);usedSeq=e.seq;
+   const stored=clone(e);requests.set(e.eventId,{e:stored,cancelled:false,executed:false});
+   return put(stored,'request','VERIFIED_LOCAL_REQUEST',{classification:'synthetic-local',external:false});
+  }
+  function execute(id,mode='local',prompt='prior',fail=false){
+   const q=requests.get(id);
+   if(!q||q.cancelled||q.executed||q.e.generation!==generation||q.e.turnId!==turn||q.e.seq!==usedSeq||JSON.stringify(q.e.before)!==JSON.stringify(actual))return put({eventId:id},'execute','REJECTED',null,'CANCELLED_EXPIRED_OR_ALREADY_HANDLED');
+   const out=route(q.e.after,prompt,mode,fail);if(!out.ok)return put(q.e,'execute',out.state,null,out.detail??out.state);
+   q.executed=true;actual=out.next??clone(q.e.after);selectedDraft=actual.selected;
+   const t=put(q.e,'execute',out.state,{state:actual,values:out.values,aiCalls:0});
+   return t;
+  }
+  return {context,make,submit,execute,choose(id){if(!own(labels,id))throw Error('option');selectedDraft=id},
+   editYear(year){if(!own(base,year))throw Error('year');actual={...actual,year:Number(year)};generation++},
+   editThreshold(threshold){if(!int(threshold,-30,50))throw Error('threshold');actual={...actual,threshold};generation++},
+   cancel(id){const q=requests.get(id);if(q&&!q.executed)q.cancelled=true;return put({eventId:id},'cancel',q&&!q.executed?'CANCELLED':'UNKNOWN')},
+   revise(){generation++;return context()},
+   promote(){turn++;generation++;return context()},
+   restore(s){if(!validState(s))return put(null,'restore','REJECTED',null,'INVALID_SNAPSHOT');actual=clone(s);selectedDraft=s.selected;generation++;return put(null,'restore','LOCAL',{state:actual})},
+   trace:()=>clone(rows)};
+ }
+ return Object.freeze({labels,base,initial,valueOf,validState,route,ledger,stages,scenario});
+})();
+if(typeof module!=='undefined')module.exports=InteractionLab;
+
+(()=>{
+ const I=InteractionLab,$=n=>document.getElementById(n), L=I.ledger();
+ const NS='http://www.w3.org/2000/svg';let snapshot=null,history=[],receiptable=null,logs=[],linkGeneration=0,candidate=null,operatorActions=0;
+ const rand=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>x.toString(16).padStart(2,'0')).join('');
+ const tx=(k,s)=>{$(k).textContent=s};
+ function render(){
+  const {state:s,draft}=L.context(),v=I.valueOf(s),svg=$('chart');
+  $('pick').value=draft;$('year').value=s.year;$('threshold').value=s.threshold;
+  $('control').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===draft)));
+  tx('vals',s.year+'年｜'+I.labels[s.selected]+'｜A: '+v[0]+'、B: '+v[1]+'、C: '+v[2]+'（合成）');
+  svg.replaceChildren();
+  const add=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const [k,val] of Object.entries(attrs))e.setAttribute(k,val);svg.append(e);return e};
+  const colors=['#8de7ba','#eabd70','#83c0f6'], scale=Math.max(...v,1);let sum=v.reduce((a,b)=>a+b,0);
+  if(s.selected==='a')v.forEach((n,i)=>add('rect',{x:45+i*120,y:140-100*n/scale,width:75,height:100*n/scale,fill:colors[i]}));
+  if(s.selected==='b'){add('polyline',{points:v.map((n,i)=>(65+i*140)+','+(148-105*n/scale)).join(' '),fill:'none',stroke:colors[0],'stroke-width':'4'});v.forEach((n,i)=>add('circle',{cx:65+i*140,cy:148-105*n/scale,r:6,fill:colors[i]}))}
+  if(s.selected==='c'&&sum){let a=-Math.PI/2;v.forEach((n,i)=>{if(!n)return;if(n===sum){add('circle',{cx:210,cy:87,r:73,fill:colors[i]});return}const b=a+n/sum*Math.PI*2;add('path',{d:'M210 87 L'+(210+73*Math.cos(a))+' '+(87+73*Math.sin(a))+' A73 73 0 '+(n/sum>.5?1:0)+' 1 '+(210+73*Math.cos(b))+' '+(87+73*Math.sin(b))+' Z',fill:colors[i]});a=b})}
+  if(s.selected==='c'&&!sum)add('text',{x:12,y:75,fill:'white'}).textContent='全値が0のため比率なし';
+  s.panels.length?$('panels').replaceChildren(...s.panels.map(p=>{const d=document.createElement('p');if(p==='prior'){const o=I.valueOf({...s,year:s.year===2025?2026:2025});d.textContent='追加パネル：他年度との差 '+v.map((n,i)=>n-o[i]).join(' / ')}else{d.textContent='追加パネル：補正 '+s.threshold+' の合計 '+v.reduce((a,b)=>a+b,0)}return d})): $('panels').replaceChildren();
+  tx('history',history.length?'比較履歴：'+history.map(x=>x.year+'年／'+I.labels[x.selected]+'／補正'+x.threshold).join(' → '):'比較履歴なし');
+ }
+ function invalidateReceipt(message){receiptable=null;$('selection-receipt').value='';if(message)tx('select-result',message)}
+ function choose(id){operatorActions++;L.choose(id);invalidateReceipt();tx('select-result','下書き：'+I.labels[id]+'（未送信）');render()}
+ $('pick').onchange=e=>choose(e.target.value);
+ $('control').onclick=e=>{if(e.target.dataset.id)choose(e.target.dataset.id)};
+ function receipt(e,got){
+  const nonce=rand(),localId='opt-'+rand(),alternative='opt-'+rand();receiptable={
+   transport:'manual-owner-handoff-only',nonce,pair:[{displayName:e.label,id:localId},{displayName:e.label,id:alternative}],
+   selectionId:localId,displayName:e.label,museumId:e.selectionId,localEvent:e.eventId,before:e.before,after:got.evidence.state
+  };
+ }
+ $('confirm').onclick=()=>{
+  operatorActions++;invalidateReceipt();const e=L.make();const q=L.submit(e);if(q.status!=='VERIFIED_LOCAL_REQUEST'){tx('select-result',q.error);return}
+  const got=L.execute(e.eventId);if(got.status!=='LOCAL'){tx('select-result','未確認');return}
+  tx('select-result','ローカル確認：'+e.selectionId+' / '+e.label+' ｜ 前 '+e.before.selected+' → 後 '+got.evidence.state.selected+' ｜ 実AI未送信');
+  receipt(e,got);render();
+ };
+ $('present-only').onclick=()=>{invalidateReceipt();tx('select-result','提示のみ：操作結果の送信もAIの受信もありません。')};
+ $('receipt').onclick=()=>{if(receiptable){$('selection-receipt').value=JSON.stringify(receiptable,null,2);return}tx('select-result','新しい選択を確定してから選択票を取得してください。')};
+ function linkStep(steps){$('link-ledger').replaceChildren(...steps.map(x=>{const li=document.createElement('li');li.textContent=x;return li}))}
+ $('test-link').onclick=e=>{
+  e.preventDefault();operatorActions++;const gen=++linkGeneration,m=$('link-mode').value,f=$('synthetic-destination'),def=I.scenario[m],marker=rand();
+  const s=['提示','押下','要求'];f.onload=null;f.hidden=true;linkStep(s);
+  const finish=(status)=>{tx('link-state',status+'｜AIへの伝達と解釈は未実施');linkStep(s);logs.push({operation:'link',mode:m,steps:[...s],result:status,transport:'local-synthetic',ai:'NOT_SENT',expectedMarkerPresent:def.marker===true})};
+  if(m==='cancelled'){finish('取消：開始なし');return}if(m==='unknown'){finish('UNKNOWN：遷移開始・到達を観測できない');return}
+  s.push('処理開始（隔離）');linkStep(s);
+  if(m==='offline'){finish('合成通信失敗：目的未到達');return}
+  if(def.via)s.push('合成リダイレクト：別名 → 目的地');
+  f.onload=()=>{
+   if(gen!==linkGeneration)return;
+   const node=f.contentDocument?.querySelector('main[data-receipt]');
+   if(node?.dataset.receipt!==marker)return;
+   s.push('遷移先のDOMを確認');
+   const arrived=node?.querySelector('[data-destination]')?.dataset.destination==='catalog-target';
+   if(arrived)s.push('目的コンテンツのマーカー照合');
+   finish(arrived?'目的到達をDOMで確認済み（合成）':'ページ表示、目的コンテンツなし');
+  };
+  f.hidden=false;tx('link-state','隔離フレームの確認待ち');
+  f.srcdoc='<!doctype html><html lang="ja"><meta charset="utf-8"><main data-receipt="'+marker+'">'+(m==='missing'?'<p>ページは開いたが目的はない</p>':'<p data-destination="catalog-target">比較標本に到達（合成）</p>')+'</main></html>';
+  setTimeout(()=>{if(gen===linkGeneration&&!s.includes('遷移先のDOMを確認'))finish('UNKNOWN：確認時間を超過')},1600);
+ };
+ $('year').onchange=e=>{operatorActions++;L.editYear(Number(e.target.value));invalidateReceipt('状態変更：以前の選択票は失効しました。');render()};
+ $('threshold').onchange=e=>{const n=e.target.valueAsNumber;if(Number.isInteger(n)&&n>=-30&&n<=50){operatorActions++;L.editThreshold(n);invalidateReceipt('状態変更：以前の選択票は失効しました。');render()}else{render();tx('analysis-result','範囲外の値を拒否。状態を維持。')}};
+ $('run').onclick=()=>{
+  operatorActions++;const mode=$('mode').value,e=L.make(),start=performance.now();const accepted=L.submit(e),res=accepted.status==='VERIFIED_LOCAL_REQUEST'?L.execute(e.eventId,mode,$('prompt').value):accepted;
+  tx('analysis-result',res.status+'｜操作 '+operatorActions+'回（このページ）｜測定 '+(performance.now()-start).toFixed(2)+' ms｜実AI呼出 0・API費用なし');
+  if(res.status==='MOCK'||res.status==='LOCAL'){invalidateReceipt('処理後の状態変更：以前の選択票は失効しました。');history.push(L.context().state);history=history.slice(-8)} render();
+ };
+ $('save-snapshot').onclick=()=>{snapshot=L.context().state;tx('analysis-result','比較点をこのセッション内に記録')};
+ $('restore-snapshot').onclick=()=>{if(!snapshot){tx('analysis-result','比較点なし');return}L.restore(snapshot);invalidateReceipt('状態復元：以前の選択票は失効しました。');tx('analysis-result','記録した状態を復元。旧要求は無効');render()};
+ const items=['分類を変更','解説を追記','候補を比較'];
+ const states=['保留','承認','否認','条件付き','修正'];
+ for(const [i,name] of items.entries()){
+  const f=document.createElement('fieldset'), lg=document.createElement('legend'), sl=document.createElement('select'), input=document.createElement('input');
+  lg.textContent=name;sl.setAttribute('aria-label',name+'の判断');input.setAttribute('aria-label',name+'の条件または修正文');input.maxLength=200;for(const v of states)sl.add(new Option(v));f.append(lg,sl,input);f.addEventListener('input',()=>invalidate());f.addEventListener('change',()=>invalidate());$('approval-items').append(f)
+ }
+ function readBulk(){return [...$('approval-items').querySelectorAll('fieldset')].map((f,i)=>({item:items[i],judgment:f.querySelector('select').value,note:f.querySelector('input').value.trim()}))}
+ function invalidate(){candidate=null;$('bulk-submit').disabled=true;tx('bulk-state','確認票は未確定。変更後は再確認してください。')}
+ for(const [id,v] of [['bulk-on','承認'],['bulk-off','保留']])$(id).onclick=()=>{$('approval-items').querySelectorAll('select').forEach(s=>s.value=v);invalidate()};
+ $('bulk-check').onclick=()=>{const next=readBulk();if(next.some(x=>['修正','条件付き'].includes(x.judgment)&&!x.note)){invalidate();tx('bulk-state','条件や修正内容の入力が必要です');return}candidate=JSON.stringify(next);tx('bulk-record',JSON.stringify(next,null,2));$('bulk-submit').disabled=false;tx('bulk-state','下書きを確認できます。外部送信なし。')};
+ $('bulk-submit').onclick=()=>{if(!candidate||candidate!==JSON.stringify(readBulk())){invalidate();return}candidate=null;$('bulk-submit').disabled=true;tx('bulk-state','合成記録を確定。実操作なし。')};
+ $('inject').onclick=()=>{
+  const kind=$('fault-kind').value,d=I.ledger(),e=d.make();let out;
+  if(kind==='duplicate'){d.submit(e);out=d.submit(e)}
+  else if(kind==='reverse'){d.submit(d.make());out=d.submit(e)}
+  else if(kind==='stale'){d.revise();out=d.submit(e)}
+  else if(kind==='label')out=d.submit({...e,label:'違う表示名'});
+  else if(kind==='invalid')out=d.submit({...e,after:{...e.after,threshold:999}});
+  else if(kind==='wrong')out=d.submit({...e,sessionId:'different-room'});
+  else if(kind==='state')out=d.restore({year:2026,selected:'missing'});
+  else if(kind==='cancel'){d.submit(e);d.cancel(e.eventId);out=d.execute(e.eventId)}
+  else if(kind==='ai'){d.submit(e);out=d.execute(e.eventId,'mock','prior',true)}
+  else if(kind==='network')out={status:'FAILED',error:'SYNTHETIC_TRANSPORT_DISCONNECTED'};
+  else out={status:'UNKNOWN',error:'NO_RESULT_RECEIVED'};
+  logs.push({fault:kind,result:out,original:d.trace()});tx('fault-result',out.status+'｜'+(out.error??'–')+'｜本番データ・AIなし');
+ };
+ $('export').onclick=()=>{$('debug').value=JSON.stringify({classification:'synthetic-local',liveBridge:false,physicalDevice:'NOT_TESTED',rows:L.trace(),checks:logs.slice(-40)},null,2)};
+ tx('environment','この画面はJavaScript初期化済み。実機名称・実AIの到達・永続保全はこの観測器から判定しません。');
+ tx('boot','操作可能：オフラインの合成試験。実AIと外部送信なし。');render();
+})();
+</script></body></html>

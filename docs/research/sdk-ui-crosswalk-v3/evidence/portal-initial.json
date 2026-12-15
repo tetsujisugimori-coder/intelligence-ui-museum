@@ -1,0 +1,837 @@
+{
+  "sha256": "a20b3284b75b4ccbec92f34d75d92ef4491cf92131a59fd4286f0cbf8c4b66d1",
+  "rows": [
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "init and no wrap overflow",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "render-only path hides/withholds receipt; no sent",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "keyboard SelectControl marks draft without modifying committed values",
+      false,
+      "Locator.focus: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator(\"#c\")\n"
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "confirmed ID with same-label decoys and held AI send",
+      false,
+      ""
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "named synthetic expected destination DOM marker verified",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "redirect explicitly synthetic and marker checked",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "cancel is not a load",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "404-like destination does not equal purpose content",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "network failure is synthetic and no destination",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "unknown does not manufacture arrival",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "mock creates panel, preserves year and synthetic data",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "real-mode HOLD and no history advance nor AI call",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "snapshot restore independent of current form",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "bulk confirmation stale after edit, condition needed, no external",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault duplicate",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault reverse",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault stale",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault label",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault invalid",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault wrong",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault state",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault cancel",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault ai",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault network",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "fault missing",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "debug no fabricated actual AI/physical proof nor external attempts",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "init and no wrap overflow",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "render-only path hides/withholds receipt; no sent",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "keyboard SelectControl marks draft without modifying committed values",
+      false,
+      "Locator.focus: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator(\"#c\")\n"
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "confirmed ID with same-label decoys and held AI send",
+      false,
+      ""
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "named synthetic expected destination DOM marker verified",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "redirect explicitly synthetic and marker checked",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "cancel is not a load",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "404-like destination does not equal purpose content",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "network failure is synthetic and no destination",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "unknown does not manufacture arrival",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "mock creates panel, preserves year and synthetic data",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "real-mode HOLD and no history advance nor AI call",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "snapshot restore independent of current form",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "bulk confirmation stale after edit, condition needed, no external",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault duplicate",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault reverse",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault stale",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault label",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault invalid",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault wrong",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault state",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault cancel",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault ai",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault network",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "fault missing",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "debug no fabricated actual AI/physical proof nor external attempts",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "init and no wrap overflow",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "render-only path hides/withholds receipt; no sent",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "keyboard SelectControl marks draft without modifying committed values",
+      false,
+      "Locator.focus: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator(\"#c\")\n"
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "confirmed ID with same-label decoys and held AI send",
+      false,
+      ""
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "named synthetic expected destination DOM marker verified",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "redirect explicitly synthetic and marker checked",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "cancel is not a load",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "404-like destination does not equal purpose content",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "network failure is synthetic and no destination",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "unknown does not manufacture arrival",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "mock creates panel, preserves year and synthetic data",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "real-mode HOLD and no history advance nor AI call",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "snapshot restore independent of current form",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "bulk confirmation stale after edit, condition needed, no external",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault duplicate",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault reverse",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault stale",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault label",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault invalid",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault wrong",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault state",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault cancel",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault ai",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault network",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "fault missing",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "debug no fabricated actual AI/physical proof nor external attempts",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "init and no wrap overflow",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "render-only path hides/withholds receipt; no sent",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "keyboard SelectControl marks draft without modifying committed values",
+      false,
+      "Locator.focus: Timeout 2500ms exceeded.\nCall log:\n  - waiting for locator(\"#c\")\n"
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "confirmed ID with same-label decoys and held AI send",
+      false,
+      ""
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "named synthetic expected destination DOM marker verified",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "redirect explicitly synthetic and marker checked",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "cancel is not a load",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "404-like destination does not equal purpose content",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "network failure is synthetic and no destination",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "unknown does not manufacture arrival",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "mock creates panel, preserves year and synthetic data",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "real-mode HOLD and no history advance nor AI call",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "snapshot restore independent of current form",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "bulk confirmation stale after edit, condition needed, no external",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault duplicate",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault reverse",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault stale",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault label",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault invalid",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault wrong",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault state",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault cancel",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault ai",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault network",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "fault missing",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "debug no fabricated actual AI/physical proof nor external attempts",
+      true,
+      null
+    ]
+  ]
+}

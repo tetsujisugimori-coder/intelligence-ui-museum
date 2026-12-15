@@ -1,0 +1,328 @@
+{
+  "fixed": {
+    "IUM-Component-Crosswalk-V3.html": "6b9476fdcf36551bcfb38be2b0285d7a4558ff7154a5986cf383505394f7e6e5",
+    "IUM-Component-Crosswalk-V3-Static.html": "3a2ff0dfae419351a9316ea70fd7ea106cdb5882b21903f074211bec83afa5aa"
+  },
+  "rows": [
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "reacquired V1 SDK kiosk renders a real component collection offline",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      390,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "reacquired V1 SDK kiosk renders a real component collection offline",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "Chromium",
+      "141.0.7390.0",
+      1280,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "reacquired V1 SDK kiosk renders a real component collection offline",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      390,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence SDK 29=29",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence SDK 40=40",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence Museum 17=17",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "incidence 展示 171=171",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "SelectControl search and keyed entry",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "TextLink keyboard opened, no dedicated observation claimed",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "direct-only filter shows the fixed six, not visual lookalikes",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "reacquired V1 SDK kiosk renders a real component collection offline",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "no horizontal overflow, uncaught event errors or web requests",
+      true,
+      null
+    ],
+    [
+      "WPE",
+      "26.5",
+      1280,
+      "static exact 29/40/17/171 and no JS",
+      true,
+      null
+    ]
+  ]
+}
