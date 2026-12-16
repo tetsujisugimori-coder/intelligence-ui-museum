@@ -1,0 +1,3 @@
+[{"id":"x","decision":"conditional","condition":""}]
+[{"id":"x","decision":"banana","condition":null}]
+[{"id":"x","decision":"hold","condition":null},{"id":"x","decision":"reject","condition":null}]

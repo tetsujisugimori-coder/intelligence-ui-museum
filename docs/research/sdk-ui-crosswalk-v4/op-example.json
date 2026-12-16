@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.2",
+  "sessionId": "demo",
+  "turnId": "turn-1",
+  "uiId": "round",
+  "componentId": "select",
+  "actionId": "commit",
+  "selectedId": "b",
+  "displayLabel": "円グラフ",
+  "value": null,
+  "condition": null,
+  "revision": 1,
+  "eventId": "event-1",
+  "sequence": 1,
+  "confirmationStatus": "confirmed",
+  "executionStatus": "not-executed",
+  "verificationStatus": "not-verified",
+  "source": "offline-synthetic",
+  "timestamp": "2026-12-16T10:28:54.119Z"
+}

@@ -1,0 +1,89 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Intelligent UI Museum 第4次</title><style>*,*::before,*::after{box-sizing:border-box}button,select,input,output,label{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}main,section,header,h1,h2{min-inline-size:0;overflow-wrap:anywhere}input[type=text],input:not([type]){width:min(100%,22ch)}select{width:auto}body{font:1rem/1.6 system-ui;color:#172536;background:#edf3f6;margin:0}main,header{max-width:68rem;margin:auto;padding:1rem}header{background:#10273a;color:white}section{background:white;padding:1rem;margin:1rem 0;border-radius:.75rem}a{color:#075d77}header a{color:#9af2de}button,select,input{font:inherit;max-width:100%;margin:.25rem;min-height:2.4rem}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ce4919}pre,code{white-space:pre-wrap;overflow-wrap:anywhere}iframe{width:100%;box-sizing:border-box;border:1px solid #789}label{display:inline-block}table{display:block;overflow:auto;border-collapse:collapse}th,td{border:1px solid #bcc;padding:.4rem}a,summary{overflow-wrap:anywhere}strong{color:#185865}header strong{color:white}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}</style><header><a href="#main">本文へ</a><h1>Intelligent UI Museum 第4次</h1><p>研究専用・隔離試作 | 正式受入ではありません</p></header><main id="main"><section><h2>観測と試作の区別</h2><p>表示名だけの既報の実対話は、AIが確定IDを推測せず生成を保留した範囲で限定PASS（所有者提供）。SDK直結・内部状態・今回の正常ID反復は未確認。V4の円グラフ値はすべて合成試験条件です。</p><p>公式SDK直接連携、公式CI、正式保全、正式受入はHOLD。物理iPhone、Windows Edge、VoiceOverは未試験。試作のデータは送信しません。</p></section><nav><a href="#select">選択・比較</a> ｜ <a href="#dynamic">動的UI</a> ｜ <a href="#approval">一括承認</a> ｜ <a href="#timeline">状態履歴</a> ｜ <a href="IUM-Diagnostics-V4.html">HTML診断</a> ｜ <a href="IUM-Component-Crosswalk-V4.html">操作図鑑</a></nav>
+<section id="select"><h2>No.002 合成・同名確定ID</h2><p>同一課題「選んだデータセットの円グラフ値を確認」。補助の試験記号は選択肢の横に表示し、送信ラベルはすべて同じ。</p>
+<label for="pick">試験選択</label><select id="pick" size="3"></select><div id="legend"></div>
+<button id="reorder">候補を逆順</button><button id="commit">選択を確定</button><button id="cancel">取消</button><button id="turn">別ターン</button>
+<label for="mode">方式</label><select id="mode"><option value="manual">AIなし</option><option value="rules">固定ルール</option><option value="mock">模擬AI</option><option value="real">実AI（未接続）</option></select>
+<label for="case">故障対照</label><select id="case"><option value="ok">通常</option><option value="label">表示名だけ</option><option value="name">IDとラベル矛盾</option><option value="invalid">存在しないID</option><option value="old">旧版</option><option value="other">別セッション</option><option value="gap">欠落・順序逆転</option><option value="broken">破損JSON</option><option value="late">遅着</option><option value="mismatch">応答とUIの不一致</option></select><button id="send">合成送信</button><pre id="result" role="status"></pre></section>
+<section id="textlink"><h2>TextLink：同一文書内の故障対照</h2><p>この合成検査は公式SDK・外部ブラウザー・実AIとは接続しません。</p><label>対照 <select id="link-case"><option value="good">目的の内容</option><option value="missing">目的の内容なし</option><option value="redirect">別内容に変更</option><option value="failure">通信断（合成）</option></select></label><button id="launch-link">模擬リンクを開く</button><iframe id="link-frame" title="リンク到達の隔離標本" sandbox="allow-same-origin"></iframe><pre id="link-state" role="status">提示済み。その他はUNKNOWN。</pre></section><section id="dynamic"><h2>動的UI比較</h2><label>場面<select id="scenario"><option value="single">単一選択</option><option value="multi">複数選択</option><option value="few">二択・三択</option><option value="number">数値調整</option><option value="date">日付・期間</option><option value="compare">比較</option><option value="order">並べ替え</option><option value="text">自由記述</option><option value="graph">グラフ</option><option value="compound">複合操作</option><option value="none">説明のみ</option></select></label><label>提示方式<select id="pattern"><option value="text">文章のみ</option><option value="fixed">固定UI</option><option value="generated">生成UI（固定規則）</option><option value="adaptive">適応型UI（固定規則）</option></select></label><div id="generated"></div></section>
+<section id="approval"><h2>架空の一括承認</h2><p>押下しても外部に送信せず、GitHubや実案件を変更しません。</p><button id="all">全選択</button><button id="none">全解除</button><div id="rows"></div><label>追加指示（送信しない）<input id="extra" maxlength="100"></label><output id="count"></output><button id="snapshot">確認票</button><button id="approve">合成確定</button><button id="void">取消</button><pre id="ticket" role="status"></pre></section>
+<section id="timeline"><h2>履歴と最終状態</h2><p>再読み込みで破棄。保存・AI送信は行いません。最初の拒否を時系列から特定できます。</p><pre id="log"></pre></section><section><h2>6段階は独立した研究仮説</h2><dl><dt><b>L1 UI表示</b></dt><dd>画面の部品と版を特定。表示なし → 未成立。原票がなければUNKNOWN。</dd><dt><b>L2 操作受付</b></dt><dd>操作ログと変更前後。非操作図形 → 受付なし。原票がなければUNKNOWN。</dd><dt><b>L3 AIへの伝達</b></dt><dd>AI側で確定IDを含む受信を確認。表示名のみ → ID伝達の証拠なし。原票がなければUNKNOWN。</dd><dt><b>L4 AIによる解釈</b></dt><dd>確定ID・版と返答を照合。推測で埋める → 失敗。原票がなければUNKNOWN。</dd><dt><b>L5 結果への反映</b></dt><dd>データ各項目・順序・IDを照合。合計だけ一致 → 未検証。原票がなければUNKNOWN。</dd><dt><b>L6 結果の検証</b></dt><dd>独立した基準と観測を照合。表示／リンク起動だけ → 到達UNKNOWN。原票がなければUNKNOWN。</dd></dl><p>Execution Trust LabのIIE・既存レベルは変更しない。</p></section></main><script>(function(root){
+'use strict';
+const data=Object.freeze({a:Object.freeze([40,35,25]),b:Object.freeze([20,30,50]),c:Object.freeze([60,25,15])});
+const fields='schemaVersion sessionId turnId uiId componentId actionId selectedId displayLabel value condition revision eventId sequence confirmationStatus executionStatus verificationStatus source timestamp'.split(' ');
+const mk=(id='a',context={})=>({schemaVersion:'0.2',sessionId:'demo',turnId:'turn-1',uiId:'round',componentId:'select',actionId:'commit',selectedId:id,displayLabel:'円グラフ',value:null,condition:null,revision:1,eventId:'event-1',sequence:1,confirmationStatus:'confirmed',executionStatus:'not-executed',verificationStatus:'not-verified',source:'offline-synthetic',timestamp:new Date().toISOString(),...context});
+function accept(state,e){
+ const no=(reason)=>({ok:false,reason,state});
+ if(!e||typeof e!=='object'||Array.isArray(e)||Object.keys(e).length!==fields.length||!fields.every(k=>Object.hasOwn(e,k)))return no('shape');
+ if(e.schemaVersion!=='0.2'||e.source!=='offline-synthetic'||e.uiId!=='round'||e.componentId!=='select'||e.actionId!=='commit'||e.value!==null||e.condition!==null)return no('contract');
+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(e.timestamp)||Number.isNaN(Date.parse(e.timestamp))||new Date(e.timestamp).toISOString()!==e.timestamp)return no('timestamp');
+ if(e.sessionId!==state.sessionId||e.turnId!==state.turnId||e.revision!==state.revision)return no('context');
+ if(state.cancelled)return no('cancelled');
+ if(e.confirmationStatus!=='confirmed'||e.executionStatus!=='not-executed'||e.verificationStatus!=='not-verified')return no('stage');
+ if(typeof e.eventId!=='string'||!/^[a-z0-9-]{1,64}$/.test(e.eventId))return no('eventId');
+ if(state.seen.includes(e.eventId))return no('duplicate');
+ if(!Number.isSafeInteger(e.sequence)||e.sequence!==state.sequence+1)return no('sequence');
+ if(typeof e.selectedId!=='string'||!Object.hasOwn(data,e.selectedId)||e.displayLabel!=='円グラフ')return no('identity');
+ return {ok:true,state:{...state,selectedId:e.selectedId,sequence:e.sequence,seen:[...state.seen,e.eventId]},allocation:[...data[e.selectedId]]};
+}
+const initial=()=>({sessionId:'demo',turnId:'turn-1',revision:1,sequence:0,seen:[],selectedId:null,cancelled:false});
+function compare(mode,choice){
+ if(mode==='real')return {status:'HOLD',reason:'実AIに送信しません'};
+ if(!Object.hasOwn(data,choice))return {status:'HOLD',reason:'確定IDがない'};
+ if(mode==='manual')return {status:'REFERENCE',reason:'人が照合する基準',values:[...data[choice]]};
+ if(!['rules','mock'].includes(mode))return {status:'UNKNOWN'};
+ return {status:'SYNTHETIC',reason:mode==='mock'?'模擬AIの定型応答（モデル未接続）':'固定ルール',values:[...data[choice]]};
+}
+function migrate(old,context){if(!old||old.schemaVersion!=='0.1'||old.selectionId==null||typeof old.label!=='string')return null;if(!context||!context.sessionId||!context.turnId||!Number.isSafeInteger(context.revision))return null;return mk(old.selectionId,{sessionId:context.sessionId,turnId:context.turnId,revision:context.revision,displayLabel:old.label,confirmationStatus:'unanswered'});}
+function approval(rows,ids){
+ if(!Array.isArray(rows)||rows.some(r=>!r||typeof r.id!=='string'||!/^[a-z0-9-]{1,64}$/.test(r.id)||!['conditional','hold','reject','approve'].includes(r.decision))||new Set(rows.map(r=>r.id)).size!==rows.length)return null;
+ if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>!rows.some(r=>r.id===id)))return null;
+ if(rows.some(r=>ids.includes(r.id)&&r.decision==='conditional'&&(typeof r.condition!=='string'||!r.condition.trim()||r.condition.length>100)))return null;
+ return rows.map(r=>({id:r.id,decision:ids.includes(r.id)?r.decision:'unanswered',condition:ids.includes(r.id)&&r.decision==='conditional'?r.condition:null}));
+}
+const api={data,fields,mk,accept,initial,compare,migrate,approval};if(typeof module!=='undefined')module.exports=api;else root.IUM4=api;
+})(globalThis);
+const q=id=>document.getElementById(id),c=IUM4;let s=c.initial(),selected=null,active=null,order=['a','b','c'],log=[],serial=1,cancelled=null;
+function record(text){log.push(text);q('log').textContent=log.join('\n')+'\n最終状態 '+JSON.stringify(s);q('result').textContent=text;}
+function options(){q('pick').replaceChildren(...order.map(id=>new Option('円グラフ',''+id)));q('pick').value=selected??'';q('legend').textContent='上から試験ID '+order.join(' / ');}
+options();q('pick').onchange=()=>{selected=q('pick').value||null;active=null;record('選択中・未確定');};
+q('reorder').onclick=()=>{order.reverse();options();record('行の入替：選択IDは不変');};
+q('commit').onclick=()=>{if(!selected)return record('未回答');active=c.mk(selected,{revision:s.revision,turnId:s.turnId,eventId:'event-'+serial++,sequence:s.sequence+1});record('確定ID '+selected+'（未送信）');};
+q('cancel').onclick=()=>{cancelled=active;active=null;selected=null;q('pick').value='';s={...s,cancelled:true};record('取消済み');};
+q('turn').onclick=()=>{s={...c.initial(),turnId:'turn-'+serial++,revision:s.revision+1};active=null;selected=null;options();record('旧確定票を破棄し別ターンを開始');};
+q('send').onclick=()=>{const type=q('case').value, mode=q('mode').value;if(mode==='real')return record('HOLD：実AI未接続／送信なし');let e=active;
+if(type==='broken'){try{JSON.parse('{bad');}catch{return record('拒否：JSON破損');}}
+if(type==='late')e=cancelled;
+if(!e)return record('拒否：未確定または取消済み');
+const patches={label:{selectedId:null},name:{displayLabel:'棒グラフ'},invalid:{selectedId:'z'},old:{revision:0},other:{sessionId:'別'},gap:{sequence:e.sequence+2}};
+const r=c.accept(s,{...e,...(patches[type]||{})});
+if(!r.ok)return record('拒否：'+r.reason);
+s=r.state;
+const m=c.compare(mode,s.selectedId);if(type==='mismatch')return record('操作は受付・結果検証FAIL：応答IDが違う');
+return record(m.status+'｜確定ID '+s.selectedId+'｜値 '+m.values.join('・')+'｜'+m.reason);};
+const tags={single:'radio',multi:'checkbox',few:'radio',number:'range',date:'date',compare:'checkbox',order:'number',text:'text',graph:'radio',compound:'checkbox'};
+function generated(){const mode=q('pattern').value,kind=q('scenario').value,out=q('generated');out.replaceChildren();const p=document.createElement('p');p.textContent='選択理由: '+kind+' ｜ '+mode+'。AI未接続。';out.append(p);
+if(mode==='text'||kind==='none'){const x=document.createElement('p');x.textContent='文章だけで伝える。装飾には操作を示す外観を使わない。';out.append(x);return;}
+const types=mode==='fixed'?['text']:kind==='compound'?['checkbox','date','number']:kind==='date'?['date','date']:['single','multi','few','compare','order','graph'].includes(kind)?[tags[kind],tags[kind],tags[kind]]:[tags[kind]];types.forEach((type,i)=>{const l=document.createElement('label'),el=document.createElement('input');el.type=type;el.name='compare-control';l.append('入力 '+(i+1),el);out.append(l);});if(mode==='adaptive'){const p2=document.createElement('p');p2.textContent='適応型：入力後に状態を文章でも表示。';out.append(p2);out.oninput=e=>{p2.textContent='入力状態：'+(e.target.type==='checkbox'||e.target.type==='radio'?e.target.checked:e.target.value);};}else out.oninput=null;}
+q('scenario').onchange=q('pattern').onchange=generated;generated();
+let ticket=null;
+for(const id of ['research','preview','reading']){const row=document.createElement('div');const box=document.createElement('input');box.type='checkbox';box.id='approval-'+id;box.dataset.id=id;const lab=document.createElement('label');lab.htmlFor=box.id;lab.textContent=id;const st=document.createElement('select');st.setAttribute('aria-label',id+' の判定');['approve','conditional','hold','reject'].forEach(v=>st.add(new Option({approve:'承認',conditional:'条件付き',hold:'保留',reject:'却下'}[v],v)));const cond=document.createElement('input');cond.placeholder='条件（任意）';cond.maxLength=100;cond.setAttribute('aria-label',id+' の条件');row.append(box,lab,st,cond);q('rows').append(row);}
+const allBoxes=()=>[...q('rows').querySelectorAll('[data-id]')];
+function invalidate(){ticket=null;q('ticket').textContent='未確定。変更前の確認票は無効。';q('count').textContent=allBoxes().filter(x=>x.checked).length+'項目選択';}
+q('rows').oninput=q('extra').oninput=invalidate;
+q('all').onclick=()=>{allBoxes().forEach(x=>x.checked=true);invalidate();};
+q('none').onclick=()=>{allBoxes().forEach(x=>x.checked=false);invalidate();};
+q('void').onclick=()=>{invalidate();q('ticket').textContent='取消済み。';};
+q('snapshot').onclick=()=>{const b=allBoxes(),rows=b.map(x=>({id:x.dataset.id,decision:x.parentElement.querySelector('select').value,condition:x.parentElement.querySelector('input[type=text],input:not([type])').value}));const ids=b.filter(x=>x.checked).map(x=>x.dataset.id);
+if(!ids.length||rows.some(x=>ids.includes(x.id)&&x.decision==='conditional'&&!x.condition.trim())){invalidate();q('ticket').textContent='選択と条件の入力を確認してください。';return;}
+ticket={decisions:c.approval(rows,ids),extra:q('extra').value};q('ticket').textContent='確認票（テキスト代替）\n'+JSON.stringify(ticket,null,2);};
+q('approve').onclick=()=>{if(!ticket){q('ticket').textContent='拒否：未確定・取消・二重送信';return;}q('ticket').textContent='合成確定・外部送信なし\n'+JSON.stringify(ticket,null,2);ticket=null;};invalidate();
+
+let linkGen=0;
+q('launch-link').onclick=()=>{const frame=q('link-frame'),type=q('link-case').value,gen=++linkGen;
+if(type==='failure'){frame.onload=null;frame.srcdoc='';q('link-state').textContent='操作受付PASS／起動要求PASS／合成通信FAIL／目的URLと内容UNKNOWN／AI確認NOT_TESTED';return;}
+q('link-state').textContent='操作受付PASS／起動要求PASS／対象未確認';
+frame.onload=()=>{if(gen!==linkGen)return;const doc=frame.contentDocument;if(doc?.body?.getAttribute('data-generation')!==String(gen))return;
+const marker=doc.getElementById('local-target');
+q('link-state').textContent='操作受付PASS／起動要求PASS／文書表示PASS／実URL遷移NOT_TESTED／目的内容'+(marker?'PASS':'FAIL')+'／情報取得'+(marker?'PASS（合成マーカー）':'UNKNOWN')+'／AI確認NOT_TESTED';};
+frame.srcdoc='<body data-generation="'+gen+'">'+(type==='good'?'<p id="local-target">目的例 IUM4-LINK</p>':type==='redirect'?'<p>合成：別の内容へ</p>':'<p>目的内容なし</p>')+'</body>';};
+</script></html>

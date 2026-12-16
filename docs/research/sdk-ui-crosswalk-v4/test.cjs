@@ -1,0 +1,10 @@
+const {strict:a}=require('node:assert'),{test}=require('node:test'),c=require('./core.cjs');
+for(const [id,values] of Object.entries(c.data))test('exact exact ID/values '+id,()=>{const r=c.accept(c.initial(),c.mk(id));a.equal(r.state.selectedId,id);a.deepEqual(r.allocation,values)});
+for(const [name,patch,reason] of [
+ ['label only',{selectedId:null},'identity'],['not committed',{confirmationStatus:'unanswered'},'stage'],['label mismatch',{displayLabel:'棒'},'identity'],['unknown id',{selectedId:'z'},'identity'],['old version',{schemaVersion:'0.1'},'contract'],['old rev',{revision:0},'context'],['wrong session',{sessionId:'else'},'context'],['wrong turn',{turnId:'else'},'context'],['future event',{sequence:3},'sequence'],['already verified',{verificationStatus:'verified'},'stage'],['invalid timestamp',{timestamp:'2026-02-31T00:00:00.000Z'},'timestamp']
+])test(name,()=>{let s=c.initial(),r=c.accept(s,c.mk('a',patch));a.equal(r.reason,reason);a.equal(r.state,s)});
+test('duplicate and cancelled',()=>{let e=c.mk(),s=c.accept(c.initial(),e).state;a.equal(c.accept(s,e).reason,'duplicate');a.equal(c.accept({...s,cancelled:true},c.mk('b',{sequence:2,eventId:'event-2'})).reason,'cancelled')});
+test('migration does not invent confirmation',()=>{let e=c.migrate({schemaVersion:'0.1',selectionId:'b',label:'円グラフ'},c.initial());a.equal(c.accept(c.initial(),e).reason,'stage');a.equal(c.migrate(null,c.initial()),null)});
+test('real isolation',()=>{a.equal(c.compare('real','b').status,'HOLD');a.deepEqual(c.compare('rules','b').values,[20,30,50]);a.equal(c.compare('huh','b').status,'UNKNOWN')});
+test('approval closed list',()=>{const rows=[{id:'x',decision:'conditional',condition:'after-readback'},{id:'y',decision:'hold'}];a.equal(c.approval(rows,['z']),null);a.deepEqual(c.approval(rows,['x']),[{id:'x',decision:'conditional',condition:'after-readback'},{id:'y',decision:'unanswered',condition:null}]);});
+for(const rows of [[{id:'x',decision:'conditional',condition:''}],[{id:'x',decision:'banana'}],[{id:'x',decision:'hold'},{id:'x',decision:'reject'}]])test('reject malformed approval '+JSON.stringify(rows),()=>a.equal(c.approval(rows,['x']),null));

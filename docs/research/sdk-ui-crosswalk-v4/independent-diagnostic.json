@@ -1,0 +1,134 @@
+[
+  {
+    "sha256": "a1ef830b44b7e61c62ebe4c6570b7a2f3e8582612c3fe4b60f59de2bcc493da2",
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "js": true,
+    "rows": [
+      [
+        "static-marker",
+        true
+      ],
+      [
+        "CSS marker",
+        true
+      ],
+      [
+        "JS-state matches enabled",
+        true
+      ],
+      [
+        "keyboard event and state",
+        true
+      ],
+      [
+        "storage records readback or explicit environment block",
+        true
+      ],
+      [
+        "anchor URL and marker separable",
+        true
+      ]
+    ],
+    "storageText": "読み戻し一致（永続性未検証）"
+  },
+  {
+    "sha256": "a1ef830b44b7e61c62ebe4c6570b7a2f3e8582612c3fe4b60f59de2bcc493da2",
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "js": false,
+    "rows": [
+      [
+        "static-marker",
+        true
+      ],
+      [
+        "CSS marker",
+        true
+      ],
+      [
+        "JS-state matches enabled",
+        true
+      ],
+      [
+        "keyboard event and state",
+        true
+      ],
+      [
+        "no-JS storage unknown",
+        true
+      ],
+      [
+        "anchor URL and marker separable",
+        true
+      ]
+    ],
+    "storageText": "保存: UNKNOWN"
+  },
+  {
+    "sha256": "a1ef830b44b7e61c62ebe4c6570b7a2f3e8582612c3fe4b60f59de2bcc493da2",
+    "browser": "WPE",
+    "version": "26.5",
+    "js": true,
+    "rows": [
+      [
+        "static-marker",
+        true
+      ],
+      [
+        "CSS marker",
+        true
+      ],
+      [
+        "JS-state matches enabled",
+        true
+      ],
+      [
+        "keyboard event and state",
+        true
+      ],
+      [
+        "storage records readback or explicit environment block",
+        true
+      ],
+      [
+        "anchor URL and marker separable",
+        true
+      ]
+    ],
+    "storageText": "読み戻し一致（永続性未検証）"
+  },
+  {
+    "sha256": "a1ef830b44b7e61c62ebe4c6570b7a2f3e8582612c3fe4b60f59de2bcc493da2",
+    "browser": "WPE",
+    "version": "26.5",
+    "js": false,
+    "rows": [
+      [
+        "static-marker",
+        true
+      ],
+      [
+        "CSS marker",
+        true
+      ],
+      [
+        "JS-state matches enabled",
+        true
+      ],
+      [
+        "keyboard event and state",
+        true
+      ],
+      [
+        "no-JS storage unknown",
+        true
+      ],
+      [
+        "anchor URL and marker separable",
+        true
+      ]
+    ],
+    "storageText": "保存: UNKNOWN"
+  }
+]

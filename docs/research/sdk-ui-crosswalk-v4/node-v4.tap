@@ -1,0 +1,29 @@
+✔ exact exact ID/values a (2.374996ms)
+✔ exact exact ID/values b (0.211639ms)
+✔ exact exact ID/values c (0.110236ms)
+✔ label only (0.173501ms)
+✔ not committed (0.128353ms)
+✔ label mismatch (0.137557ms)
+✔ unknown id (0.102384ms)
+✔ old version (0.092419ms)
+✔ old rev (0.132529ms)
+✔ wrong session (0.223687ms)
+✔ wrong turn (0.142294ms)
+✔ future event (0.12615ms)
+✔ already verified (0.095134ms)
+✔ invalid timestamp (0.07304ms)
+✔ duplicate and cancelled (0.155965ms)
+✔ migration does not invent confirmation (0.157137ms)
+✔ real isolation (0.187983ms)
+✔ approval closed list (0.263197ms)
+✔ reject malformed approval [{"id":"x","decision":"conditional","condition":""}] (0.109965ms)
+✔ reject malformed approval [{"id":"x","decision":"banana"}] (0.0535ms)
+✔ reject malformed approval [{"id":"x","decision":"hold"},{"id":"x","decision":"reject"}] (0.049475ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.848858

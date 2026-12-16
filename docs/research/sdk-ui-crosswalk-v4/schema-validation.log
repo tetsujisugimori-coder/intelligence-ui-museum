@@ -1,0 +1,11 @@
+PASS example
+PASS reject selectedId
+PASS reject displayLabel
+PASS reject sequence
+PASS reject sequence
+PASS reject confirmationStatus
+PASS reject timestamp
+PASS reject verificationStatus
+PASS reject extra
+PASS reject schemaVersion
+PASS reject condition

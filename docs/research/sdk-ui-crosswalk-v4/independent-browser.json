@@ -1,0 +1,602 @@
+[
+  {
+    "sha": "17f8ee43e048645c3de7a78c3459787abe78387f8100ad8d60ac5355f7fd0f9e",
+    "width": 320,
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "rows": [
+      [
+        "fit normal",
+        true
+      ],
+      [
+        "unconfirmed",
+        true
+      ],
+      [
+        "reorder exact a",
+        true
+      ],
+      [
+        "reorder exact b",
+        true
+      ],
+      [
+        "reorder exact c",
+        true
+      ],
+      [
+        "reject duplicate",
+        true
+      ],
+      [
+        "old ticket invalidated",
+        true
+      ],
+      [
+        "real HOLD",
+        true
+      ],
+      [
+        "label only rejected",
+        true
+      ],
+      [
+        "cancelled late rejected",
+        true
+      ],
+      [
+        "all count",
+        true
+      ],
+      [
+        "ticket exact IDs",
+        true
+      ],
+      [
+        "stale ticket rejected",
+        true
+      ],
+      [
+        "blank condition rejected",
+        true
+      ],
+      [
+        "confirmed condition present",
+        true
+      ],
+      [
+        "repeat batch rejected",
+        true
+      ],
+      [
+        "synthetic link good",
+        true
+      ],
+      [
+        "synthetic link missing",
+        true
+      ],
+      [
+        "synthetic link redirect",
+        true
+      ],
+      [
+        "synthetic link failure",
+        true
+      ],
+      [
+        "fit 200%",
+        true
+      ],
+      [
+        "no page error",
+        true
+      ],
+      [
+        "no network",
+        true
+      ]
+    ]
+  },
+  {
+    "sha": "17f8ee43e048645c3de7a78c3459787abe78387f8100ad8d60ac5355f7fd0f9e",
+    "width": 390,
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "rows": [
+      [
+        "fit normal",
+        true
+      ],
+      [
+        "unconfirmed",
+        true
+      ],
+      [
+        "reorder exact a",
+        true
+      ],
+      [
+        "reorder exact b",
+        true
+      ],
+      [
+        "reorder exact c",
+        true
+      ],
+      [
+        "reject duplicate",
+        true
+      ],
+      [
+        "old ticket invalidated",
+        true
+      ],
+      [
+        "real HOLD",
+        true
+      ],
+      [
+        "label only rejected",
+        true
+      ],
+      [
+        "cancelled late rejected",
+        true
+      ],
+      [
+        "all count",
+        true
+      ],
+      [
+        "ticket exact IDs",
+        true
+      ],
+      [
+        "stale ticket rejected",
+        true
+      ],
+      [
+        "blank condition rejected",
+        true
+      ],
+      [
+        "confirmed condition present",
+        true
+      ],
+      [
+        "repeat batch rejected",
+        true
+      ],
+      [
+        "synthetic link good",
+        true
+      ],
+      [
+        "synthetic link missing",
+        true
+      ],
+      [
+        "synthetic link redirect",
+        true
+      ],
+      [
+        "synthetic link failure",
+        true
+      ],
+      [
+        "fit 200%",
+        true
+      ],
+      [
+        "no page error",
+        true
+      ],
+      [
+        "no network",
+        true
+      ]
+    ]
+  },
+  {
+    "sha": "17f8ee43e048645c3de7a78c3459787abe78387f8100ad8d60ac5355f7fd0f9e",
+    "width": 1280,
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "rows": [
+      [
+        "fit normal",
+        true
+      ],
+      [
+        "unconfirmed",
+        true
+      ],
+      [
+        "reorder exact a",
+        true
+      ],
+      [
+        "reorder exact b",
+        true
+      ],
+      [
+        "reorder exact c",
+        true
+      ],
+      [
+        "reject duplicate",
+        true
+      ],
+      [
+        "old ticket invalidated",
+        true
+      ],
+      [
+        "real HOLD",
+        true
+      ],
+      [
+        "label only rejected",
+        true
+      ],
+      [
+        "cancelled late rejected",
+        true
+      ],
+      [
+        "all count",
+        true
+      ],
+      [
+        "ticket exact IDs",
+        true
+      ],
+      [
+        "stale ticket rejected",
+        true
+      ],
+      [
+        "blank condition rejected",
+        true
+      ],
+      [
+        "confirmed condition present",
+        true
+      ],
+      [
+        "repeat batch rejected",
+        true
+      ],
+      [
+        "synthetic link good",
+        true
+      ],
+      [
+        "synthetic link missing",
+        true
+      ],
+      [
+        "synthetic link redirect",
+        true
+      ],
+      [
+        "synthetic link failure",
+        true
+      ],
+      [
+        "fit 200%",
+        true
+      ],
+      [
+        "no page error",
+        true
+      ],
+      [
+        "no network",
+        true
+      ]
+    ]
+  },
+  {
+    "sha": "17f8ee43e048645c3de7a78c3459787abe78387f8100ad8d60ac5355f7fd0f9e",
+    "width": 320,
+    "browser": "WPE",
+    "version": "26.5",
+    "rows": [
+      [
+        "fit normal",
+        true
+      ],
+      [
+        "unconfirmed",
+        true
+      ],
+      [
+        "reorder exact a",
+        true
+      ],
+      [
+        "reorder exact b",
+        true
+      ],
+      [
+        "reorder exact c",
+        true
+      ],
+      [
+        "reject duplicate",
+        true
+      ],
+      [
+        "old ticket invalidated",
+        true
+      ],
+      [
+        "real HOLD",
+        true
+      ],
+      [
+        "label only rejected",
+        true
+      ],
+      [
+        "cancelled late rejected",
+        true
+      ],
+      [
+        "all count",
+        true
+      ],
+      [
+        "ticket exact IDs",
+        true
+      ],
+      [
+        "stale ticket rejected",
+        true
+      ],
+      [
+        "blank condition rejected",
+        true
+      ],
+      [
+        "confirmed condition present",
+        true
+      ],
+      [
+        "repeat batch rejected",
+        true
+      ],
+      [
+        "synthetic link good",
+        true
+      ],
+      [
+        "synthetic link missing",
+        true
+      ],
+      [
+        "synthetic link redirect",
+        true
+      ],
+      [
+        "synthetic link failure",
+        true
+      ],
+      [
+        "fit 200%",
+        true
+      ],
+      [
+        "no page error",
+        true
+      ],
+      [
+        "no network",
+        true
+      ]
+    ]
+  },
+  {
+    "sha": "17f8ee43e048645c3de7a78c3459787abe78387f8100ad8d60ac5355f7fd0f9e",
+    "width": 390,
+    "browser": "WPE",
+    "version": "26.5",
+    "rows": [
+      [
+        "fit normal",
+        true
+      ],
+      [
+        "unconfirmed",
+        true
+      ],
+      [
+        "reorder exact a",
+        true
+      ],
+      [
+        "reorder exact b",
+        true
+      ],
+      [
+        "reorder exact c",
+        true
+      ],
+      [
+        "reject duplicate",
+        true
+      ],
+      [
+        "old ticket invalidated",
+        true
+      ],
+      [
+        "real HOLD",
+        true
+      ],
+      [
+        "label only rejected",
+        true
+      ],
+      [
+        "cancelled late rejected",
+        true
+      ],
+      [
+        "all count",
+        true
+      ],
+      [
+        "ticket exact IDs",
+        true
+      ],
+      [
+        "stale ticket rejected",
+        true
+      ],
+      [
+        "blank condition rejected",
+        true
+      ],
+      [
+        "confirmed condition present",
+        true
+      ],
+      [
+        "repeat batch rejected",
+        true
+      ],
+      [
+        "synthetic link good",
+        true
+      ],
+      [
+        "synthetic link missing",
+        true
+      ],
+      [
+        "synthetic link redirect",
+        true
+      ],
+      [
+        "synthetic link failure",
+        true
+      ],
+      [
+        "fit 200%",
+        true
+      ],
+      [
+        "no page error",
+        true
+      ],
+      [
+        "no network",
+        true
+      ]
+    ]
+  },
+  {
+    "sha": "17f8ee43e048645c3de7a78c3459787abe78387f8100ad8d60ac5355f7fd0f9e",
+    "width": 1280,
+    "browser": "WPE",
+    "version": "26.5",
+    "rows": [
+      [
+        "fit normal",
+        true
+      ],
+      [
+        "unconfirmed",
+        true
+      ],
+      [
+        "reorder exact a",
+        true
+      ],
+      [
+        "reorder exact b",
+        true
+      ],
+      [
+        "reorder exact c",
+        true
+      ],
+      [
+        "reject duplicate",
+        true
+      ],
+      [
+        "old ticket invalidated",
+        true
+      ],
+      [
+        "real HOLD",
+        true
+      ],
+      [
+        "label only rejected",
+        true
+      ],
+      [
+        "cancelled late rejected",
+        true
+      ],
+      [
+        "all count",
+        true
+      ],
+      [
+        "ticket exact IDs",
+        true
+      ],
+      [
+        "stale ticket rejected",
+        true
+      ],
+      [
+        "blank condition rejected",
+        true
+      ],
+      [
+        "confirmed condition present",
+        true
+      ],
+      [
+        "repeat batch rejected",
+        true
+      ],
+      [
+        "synthetic link good",
+        true
+      ],
+      [
+        "synthetic link missing",
+        true
+      ],
+      [
+        "synthetic link redirect",
+        true
+      ],
+      [
+        "synthetic link failure",
+        true
+      ],
+      [
+        "fit 200%",
+        true
+      ],
+      [
+        "no page error",
+        true
+      ],
+      [
+        "no network",
+        true
+      ]
+    ]
+  }
+]

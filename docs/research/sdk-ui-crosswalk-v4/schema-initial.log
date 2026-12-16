@@ -1,0 +1,17 @@
+PASS example
+PASS reject selectedId
+PASS reject displayLabel
+PASS reject sequence
+PASS reject sequence
+PASS reject confirmationStatus
+PASS example
+PASS reject selectedId
+PASS reject displayLabel
+PASS reject sequence
+PASS reject sequence
+PASS reject confirmationStatus
+Traceback (most recent call last):
+  File "/tmp/ium4-v4/validate-schema.py", line 12, in <module>
+    assert not v.is_valid(dict(e,**{k:x})),k
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: timestamp

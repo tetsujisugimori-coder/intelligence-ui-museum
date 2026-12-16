@@ -1,0 +1,504 @@
+type,id,name,source,links
+families,Alert,Alert,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Alert,
+families,AppsSDKUIProvider,AppsSDKUIProvider,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/AppsSDKUIProvider,
+families,Avatar,Avatar,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Avatar,
+families,Badge,Badge,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Badge,
+families,Button,Button,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Button,
+families,Checkbox,Checkbox,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Checkbox,
+families,CodeBlock,CodeBlock,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/CodeBlock,
+families,DatePicker,DatePicker,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/DatePicker,
+families,DateRangePicker,DateRangePicker,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/DateRangePicker,
+families,EmptyMessage,EmptyMessage,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/EmptyMessage,
+families,Icon,Icon,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Icon,
+families,Image,Image,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Image,
+families,Indicator,Indicator,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Indicator,
+families,Input,Input,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Input,
+families,Markdown,Markdown,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Markdown,
+families,Menu,Menu,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Menu,
+families,Popover,Popover,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Popover,
+families,RadioGroup,RadioGroup,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/RadioGroup,
+families,SegmentedControl,SegmentedControl,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/SegmentedControl,
+families,Select,Select,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Select,
+families,SelectControl,SelectControl,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/SelectControl,
+families,ShimmerText,ShimmerText,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/ShimmerText,
+families,Slider,Slider,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Slider,
+families,Switch,Switch,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Switch,
+families,TagInput,TagInput,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TagInput,
+families,TextLink,TextLink,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TextLink,
+families,Textarea,Textarea,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Textarea,
+families,Tooltip,Tooltip,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Tooltip,
+families,Transition,Transition,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Transition,
+components,Alert,Alert,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Alert,./Alert;Alert
+components,AppsSDKUIProvider,AppsSDKUIProvider,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/AppsSDKUIProvider,./AppsSDKUIProvider;AppsSDKUIProvider
+components,Avatar,Avatar,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Avatar,./Avatar;Avatar
+components,AvatarGroup,AvatarGroup,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Avatar,./AvatarGroup;Avatar
+components,Badge,Badge,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Badge,Badge
+components,Button,Button,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Button,./Button;Button
+components,ButtonLink,ButtonLink,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Button,./Button;Button
+components,CopyButton,CopyButton,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Button,./CopyButton;Button
+components,Checkbox,Checkbox,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Checkbox,./Checkbox;Checkbox
+components,CodeBlock,CodeBlock,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/CodeBlock,./CodeBlock;CodeBlock
+components,CodeBlockBase,CodeBlockBase,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/CodeBlock,./CodeBlock;CodeBlock
+components,DatePicker,DatePicker,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/DatePicker,./DatePicker;DatePicker
+components,DateRangePicker,DateRangePicker,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/DateRangePicker,./DateRangePicker;DateRangePicker
+components,EmptyMessage,EmptyMessage,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/EmptyMessage,./EmptyMessage;EmptyMessage
+components,Image,Image,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Image,./Image;Image
+components,CircularProgress,CircularProgress,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Indicator,./CircularProgress;Indicator
+components,LoadingDots,LoadingDots,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Indicator,./LoadingDots;Indicator
+components,LoadingIndicator,LoadingIndicator,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Indicator,./LoadingIndicator;Indicator
+components,Input,Input,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Input,./Input;Input
+components,Markdown,Markdown,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Markdown,./Markdown;Markdown
+components,Menu,Menu,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Menu,./Menu;Menu
+components,Popover,Popover,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Popover,./Popover;Popover
+components,RadioGroup,RadioGroup,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/RadioGroup,./RadioGroup;RadioGroup
+components,SegmentedControl,SegmentedControl,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/SegmentedControl,./SegmentedControl;SegmentedControl
+components,Select,Select,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Select,./Select;Select
+components,SelectControl,SelectControl,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/SelectControl,./SelectControl;SelectControl
+components,ShimmerText,ShimmerText,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/ShimmerText,./ShimmerText;ShimmerText
+components,ShimmerableText,ShimmerableText,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/ShimmerText,./ShimmerText;ShimmerText
+components,Slider,Slider,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Slider,./Slider;Slider
+components,Switch,Switch,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Switch,./Switch;Switch
+components,TagInput,TagInput,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TagInput,./TagInput;TagInput
+components,TextLink,TextLink,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/TextLink,./TextLink;TextLink
+components,Textarea,Textarea,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Textarea,./Textarea;Textarea
+components,CopyTooltip,CopyTooltip,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Tooltip,./CopyTooltip;Tooltip
+components,Tooltip,Tooltip,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Tooltip,./Tooltip;Tooltip
+components,Animate,Animate,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Transition,./Animate;Transition
+components,AnimateLayout,AnimateLayout,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Transition,./AnimateLayout;Transition
+components,AnimateLayoutGroup,AnimateLayoutGroup,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Transition,./AnimateLayoutGroup;Transition
+components,SlotTransitionGroup,SlotTransitionGroup,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Transition,./SlotTransitionGroup;Transition
+components,TransitionGroup,TransitionGroup,https://github.com/openai/apps-sdk-ui/blob/5a30ccba75283dd826ee99dfc506d87fde420a9f/src/components/Transition,./TransitionGroup;Transition
+definitions,text,text,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,button,button,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,text-input,text-input,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,multiline,multiline,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,select,select,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,checkbox,checkbox,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,radio,radio,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,slider,slider,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,number,number,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,date-time,date-time,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,file-input,file-input,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,color-picker,color-picker,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,link,link,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,badge,badge,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,summary,summary,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,status-text,status-text,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+definitions,progress-control,progress-control,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/b3a3469c03ffad9d4d3af0a457a0e65941f80c4e/docs/research/r1/taxonomy.json,
+exhibits,1,Primary,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,2,Outline,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,3,Icon,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,4,Danger,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,5,Pill,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,6,Toggle,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,7,Favorite,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,8,Copy,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,9,Counter,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,10,Split,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,11,Floating,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,12,Disabled,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,13,Slider,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,14,Checkbox,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,15,Radio,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,16,Select,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,17,Text,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,18,Textarea,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,19,Date,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,20,Color,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,21,Number,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,22,Password,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,23,Search,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,24,File,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,25,Hover,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,26,Expandable,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,27,Status,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,28,Selectable,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,29,Metric,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,30,Profile,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,31,Flip,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,32,Detail,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,33,Tabs,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,34,Breadcrumbs,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,35,Pagination,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,36,Accordion,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,37,Segmented,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,38,Menu,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,39,Sidebar,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,40,Stepper,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,41,Toast,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,42,Modal,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,43,Success,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,44,Warning,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,45,Error,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,46,Validation,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,47,Tooltip,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,48,Confirmation,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,49,Progress,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,50,Table,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,51,Timeline,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,52,Rating,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,53,Tags,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,54,Stat,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,55,Meter,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,56,Tree,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,57,Fade,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,58,Pulse,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,59,Hover lift,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,60,Scale,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,61,Slide,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,62,Spinner,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,63,Dots,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,64,Skeleton,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,65,Progress indicator,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,66,Streaming text,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,67,Thinking indicator,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,68,Tool status,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,69,Citation,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,70,Prompt chips,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,71,Regenerate,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,72,Ripple,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,73,Long press,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,74,Drag reorder,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,75,Swipe,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,76,Shake,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,77,Confetti,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,78,Spring,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,79,Carousel,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,80,Morph,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,81,Spotlight,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L119,
+exhibits,82,SDK Button styles,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,83,SDK TagInput,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,84,SDK SegmentedControl,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,85,SDK Switch,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,86,SDK Alert,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,87,SDK CodeBlock,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,88,ChatGPT Inline Card,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,89,ChatGPT Inline Carousel,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,90,ChatGPT Fullscreen,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,91,ChatGPT Picture-in-Picture,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,92,ChatGPT Widget State,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,93,ChatGPT Tool Approval,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L87,
+exhibits,94,Command Palette,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,95,Combobox,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,96,Multi-select,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,97,Resizable Panels,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,98,Virtual List,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,99,Context Menu,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,100,SDK DateRangePicker,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,101,SDK Popover,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,102,SDK ShimmerText,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,103,SDK Markdown,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,104,SDK EmptyMessage,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,105,SDK Transition,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L447,
+exhibits,106,Dual Range Slider,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,107,OTP Input,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,108,Dropzone,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,109,Inline Edit,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,110,Undo / Redo,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,111,Sortable Table,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,112,Bulk Selection,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,113,Scroll Spy,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,114,Form Wizard,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,115,Contrast Checker,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,116,AI Answer Diff,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,117,JSON Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L639,
+exhibits,118,Time Picker,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L2,
+exhibits,119,Transfer List,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L2,
+exhibits,120,Kanban Board,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L2,
+exhibits,121,Heatmap,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L2,
+exhibits,122,Keyboard Shortcut Recorder,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L2,
+exhibits,123,Notification Center,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L2,
+exhibits,124,Query Builder,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L47,
+exhibits,125,Permission Matrix,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L47,
+exhibits,126,Pivot Table,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L47,
+exhibits,127,Tree Grid,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L43,
+exhibits,128,Visual Rule Editor,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L43,
+exhibits,129,Dependency Graph,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L43,
+exhibits,130,Editable Data Grid,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L109,
+exhibits,131,Schema Form,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L109,
+exhibits,132,Gantt Editor,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L109,
+exhibits,133,Calendar Scheduler,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L16,
+exhibits,134,Faceted Search,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L16,
+exhibits,135,Master–Detail Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L16,
+exhibits,136,Flow Canvas Editor,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L13,
+exhibits,137,Semantic Zoom Explorer,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L13,
+exhibits,138,Branching History Explorer,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L13,
+exhibits,139,Linked Views Explorer,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L20,
+exhibits,140,Conflict Resolution Editor,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L20,
+exhibits,141,Provenance Explorer,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L20,
+exhibits,142,Dependency Impact Explorer,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L22,
+exhibits,143,What-if Scenario Workbench,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L22,
+exhibits,144,Interaction Replay Timeline,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L22,
+exhibits,145,Streaming Result Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L39,
+exhibits,146,Approval Gate Workbench,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L39,
+exhibits,147,Partial Failure Recovery Console,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L39,
+exhibits,148,Structured Output Validator,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L62,
+exhibits,149,Evidence Coverage Matrix,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L62,
+exhibits,150,Evaluation Rubric Comparator,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L62,
+exhibits,151,Context Budget Workbench,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L97,
+exhibits,152,Tool Call Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L97,
+exhibits,153,Prompt Regression Comparator,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L97,
+exhibits,154,Retrieval Ranking Explorer,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L72,
+exhibits,155,Memory Scope Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L72,
+exhibits,156,Agent Handoff Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L72,
+exhibits,157,Uncertainty & Abstention Workbench,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L49,
+exhibits,158,Disclosure Boundary Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L49,
+exhibits,159,Correction & Re-evaluation Studio,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L49,
+exhibits,160,Evidence Freshness Timeline,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L85,
+exhibits,161,Repeated Output Consistency,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L85,
+exhibits,162,Evaluation Slice Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L85,
+exhibits,163,Data Mapping Workbench,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L140,
+exhibits,164,Parallel Join Visualizer,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L60,
+exhibits,165,Variable Scope Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L61,
+exhibits,166,Event Trigger Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L174,
+exhibits,167,Retry & Backoff Simulator,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L174,
+exhibits,168,Idempotency Workbench,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L174,
+exhibits,169,Error Routing Workbench,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L106,
+exhibits,170,Compensation Flow Simulator,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L106,
+exhibits,171,Dead Letter Queue Inspector,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v11/index.html#L106,
+relations,Alert,,,43;44;45;86;Alert
+relations,Alert,,,Alert;status-text
+relations,Alert,,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx,Alert
+relations,AppsSDKUIProvider,,,AppsSDKUIProvider
+relations,AppsSDKUIProvider,,,AppsSDKUIProvider
+relations,Avatar,,,30;Avatar
+relations,Avatar,,,Avatar
+relations,Avatar,,,Avatar;AvatarGroup
+relations,Badge,,,Badge
+relations,Badge,,,Badge;badge
+relations,Badge,,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx,Badge
+relations,Button,,,1;10;11;12;2;3;4;5;6;7;8;82;9;Button
+relations,Button,,,Button;button
+relations,Button,,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx,Button
+relations,Button,,,Button;ButtonLink;link
+relations,Button,,,Button;CopyButton;button
+relations,Checkbox,,,119;14;Checkbox
+relations,Checkbox,,,Checkbox;checkbox
+relations,CodeBlock,,,103;87;CodeBlock
+relations,CodeBlock,,,CodeBlock;text
+relations,CodeBlock,,,CodeBlock;CodeBlockBase;text
+relations,DatePicker,,,133;19;DatePicker
+relations,DatePicker,,,DatePicker;date-time
+relations,DateRangePicker,,,100;DateRangePicker
+relations,DateRangePicker,,,DateRangePicker;date-time
+relations,EmptyMessage,,,104;EmptyMessage
+relations,EmptyMessage,,,EmptyMessage;status-text;text
+relations,Icon,,,3;Icon
+relations,Image,,,Image
+relations,Image,,,Image
+relations,Indicator,,,27;49;58;62;63;65;67;68;Indicator
+relations,Indicator,,,CircularProgress;Indicator;progress-control
+relations,Indicator,,,Indicator;LoadingDots;status-text
+relations,Indicator,,,Indicator;LoadingIndicator;status-text
+relations,Input,,,107;17;21;22;23;Input
+relations,Input,,,Input;number;text-input
+relations,Markdown,,,103;Markdown
+relations,Markdown,,,Markdown;link;text
+relations,Menu,,,38;99;Menu
+relations,Menu,,,Menu;button;link
+relations,Popover,,,101;Popover
+relations,Popover,,,Popover;button
+relations,RadioGroup,,,15;28;RadioGroup
+relations,RadioGroup,,,RadioGroup;radio
+relations,SegmentedControl,,,37;84;SegmentedControl
+relations,SegmentedControl,,,SegmentedControl;button;radio
+relations,Select,,,16;95;96;Select
+relations,Select,,,Select;select
+relations,Select,,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx,Select
+relations,SelectControl,,,16;95;SelectControl
+relations,SelectControl,,,SelectControl;button
+relations,ShimmerText,,,102;64;ShimmerText
+relations,ShimmerText,,,ShimmerText;text
+relations,ShimmerText,,,ShimmerText;ShimmerableText;text
+relations,Slider,,,106;13;Slider
+relations,Slider,,,Slider;slider
+relations,Switch,,,6;85;Switch
+relations,Switch,,,Switch;checkbox
+relations,Switch,,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx,Switch
+relations,TagInput,,,53;83;TagInput
+relations,TagInput,,,TagInput;text-input
+relations,TextLink,,,TextLink
+relations,TextLink,,,TextLink;link
+relations,Textarea,,,103;18;Textarea
+relations,Textarea,,,Textarea;multiline
+relations,Tooltip,,,47;8;Tooltip
+relations,Tooltip,,,CopyTooltip;Tooltip;text
+relations,Tooltip,,,Tooltip;text
+relations,Tooltip,,https://github.com/tetsujisugimori-coder/intelligence-ui-museum/blob/ba962407121d68c26efcc00efda21d125a171979/apps/v10/src/main.tsx,Tooltip
+relations,Transition,,,105;57;60;61;Transition
+relations,Transition,,,Animate;Transition
+relations,Transition,,,AnimateLayout;Transition
+relations,Transition,,,AnimateLayoutGroup;Transition
+relations,Transition,,,SlotTransitionGroup;Transition
+relations,Transition,,,Transition;TransitionGroup
+relations,,,,1;button;text
+relations,,,,2;button;text
+relations,,,,3;button;text
+relations,,,,4;button;text
+relations,,,,5;button;text
+relations,,,,6;button;text
+relations,,,,7;button;text
+relations,,,,8;button;text
+relations,,,,9;button;text
+relations,,,,10;button;summary;text
+relations,,,,11;button;text
+relations,,,,12;button;checkbox;text
+relations,,,,13;slider;status-text;text
+relations,,,,14;checkbox;text
+relations,,,,15;radio;text
+relations,,,,16;select;status-text;text
+relations,,,,17;status-text;text;text-input
+relations,,,,18;multiline;status-text;text
+relations,,,,19;date-time;status-text;text
+relations,,,,20;color-picker;status-text;text
+relations,,,,21;number;status-text;text
+relations,,,,22;button;text;text-input
+relations,,,,23;status-text;text;text-input
+relations,,,,24;file-input;status-text;text
+relations,,,,25;button;text
+relations,,,,26;summary;text
+relations,,,,27;button;text
+relations,,,,28;badge;button;radio;text
+relations,,,,29;button;text
+relations,,,,30;summary;text
+relations,,,,31;button;text
+relations,,,,32;summary;text
+relations,,,,33;button;text
+relations,,,,34;button;text
+relations,,,,35;button;text
+relations,,,,36;summary;text
+relations,,,,37;button;text
+relations,,,,38;button;summary;text
+relations,,,,39;button;text
+relations,,,,40;button;text
+relations,,,,41;button;text
+relations,,,,42;button;text
+relations,,,,43;button;text
+relations,,,,44;button;text
+relations,,,,45;button;text
+relations,,,,46;status-text;text;text-input
+relations,,,,47;button;text
+relations,,,,48;button;text
+relations,,,,49;button;progress-control;status-text;text
+relations,,,,50;button;text
+relations,,,,51;button;text
+relations,,,,52;button;text
+relations,,,,53;badge;button;text
+relations,,,,54;button;text
+relations,,,,55;progress-control;slider;status-text;text
+relations,,,,56;summary;text
+relations,,,,57;button;text
+relations,,,,58;button;text
+relations,,,,59;button;text
+relations,,,,60;button;text
+relations,,,,61;button;text
+relations,,,,62;button;text
+relations,,,,63;button;text
+relations,,,,64;button;text
+relations,,,,65;button;progress-control;status-text;text
+relations,,,,66;button;text
+relations,,,,67;button;text
+relations,,,,68;button;text
+relations,,,,69;button;text
+relations,,,,70;button;text
+relations,,,,71;button;text
+relations,,,,72;button;text
+relations,,,,73;button;text
+relations,,,,74;button;text
+relations,,,,75;button;text
+relations,,,,76;button;text
+relations,,,,77;button;text
+relations,,,,78;button;text
+relations,,,,79;button;status-text;text
+relations,,,,80;button;text
+relations,,,,81;button;text
+relations,,,,82;button;text
+relations,,,,83;button;text;text-input
+relations,,,,84;button;text
+relations,,,,85;button;text
+relations,,,,86;button;status-text;text
+relations,,,,87;button;text
+relations,,,,88;button;text
+relations,,,,89;button;text
+relations,,,,90;button;text
+relations,,,,91;button;text
+relations,,,,92;button;text
+relations,,,,93;button;text
+relations,,,,94;button;text
+relations,,,,95;select;text
+relations,,,,96;button;checkbox;text
+relations,,,,97;button;text
+relations,,,,98;button;text
+relations,,,,99;button;text
+relations,,,,100;button;date-time;text
+relations,,,,101;button;text;text-input
+relations,,,,102;button;text
+relations,,,,103;button;multiline;text
+relations,,,,104;button;text
+relations,,,,105;button;text
+relations,,,,106;button;slider;status-text;text
+relations,,,,107;button;text;text-input
+relations,,,,108;button;file-input;text
+relations,,,,109;button;text;text-input
+relations,,,,110;button;text
+relations,,,,111;button;text
+relations,,,,112;button;checkbox;text
+relations,,,,113;button;text
+relations,,,,114;button;text
+relations,,,,115;color-picker;text
+relations,,,,116;checkbox;text
+relations,,,,117;text
+relations,,,,118;button;date-time;select;status-text;text
+relations,,,,119;button;status-text;text
+relations,,,,120;button;status-text;text
+relations,,,,121;select;slider;status-text;text
+relations,,,,122;button;checkbox;select;status-text;text
+relations,,,,123;button;status-text;text
+relations,,,,124;button;status-text;summary;text
+relations,,,,125;button;status-text;summary;text
+relations,,,,126;button;status-text;summary;text
+relations,,,,127;button;status-text;summary;text
+relations,,,,128;button;status-text;summary;text
+relations,,,,129;button;status-text;summary;text
+relations,,,,130;button;status-text;text
+relations,,,,131;button;status-text;text
+relations,,,,132;button;status-text;text;text-input
+relations,,,,133;button;status-text;text
+relations,,,,134;button;status-text;text
+relations,,,,135;button;status-text;text
+relations,,,,136;button;select;status-text;text
+relations,,,,137;button;status-text;text
+relations,,,,138;button;status-text;text
+relations,,,,139;button;checkbox;select;status-text;text
+relations,,,,140;button;status-text;text
+relations,,,,141;button;status-text;text
+relations,,,,142;button;status-text;text
+relations,,,,143;button;status-text;text
+relations,,,,144;button;status-text;text
+relations,,,,145;button;status-text;text
+relations,,,,146;button;status-text;text
+relations,,,,147;button;status-text;text
+relations,,,,148;button;status-text;summary;text
+relations,,,,149;button;status-text;summary;text
+relations,,,,150;button;status-text;summary;text
+relations,,,,151;button;status-text;summary;text
+relations,,,,152;button;status-text;summary;text
+relations,,,,153;button;status-text;summary;text
+relations,,,,154;button;status-text;summary;text
+relations,,,,155;button;status-text;summary;text
+relations,,,,156;button;status-text;summary;text
+relations,,,,157;button;multiline;select;status-text;text
+relations,,,,158;button;multiline;select;status-text;text
+relations,,,,159;button;multiline;select;status-text;text
+relations,,,,160;button;select;status-text;text;text-input
+relations,,,,161;button;select;status-text;text
+relations,,,,162;button;select;status-text;text
+relations,,,,163;button;status-text;text
+relations,,,,164;button;select;status-text;text
+relations,,,,165;button;select;status-text;text;text-input
+relations,,,,166;button;select;status-text;text;text-input
+relations,,,,167;button;select;status-text;text;text-input
+relations,,,,168;button;select;status-text;text;text-input
+relations,,,,169;button;select;status-text;text
+relations,,,,170;button;select;status-text;text
+relations,,,,171;button;select;status-text;text;text-input

@@ -1,0 +1,356 @@
+[
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 320,
+    "file": "IUM-Component-Crosswalk-V4.html",
+    "sha256": "7e2b436d995eafc6479b2c95424523a6dfac17e6b609f7dc3150a45cdd8477b5",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "search narrows and keeps SelectControl",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 320,
+    "file": "IUM-Component-Crosswalk-V4-Static.html",
+    "sha256": "d4f6d7e4f13cda5e66a48ca6cfb4b8c919db834292f91afd1241504131c1e829",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "static has no script",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 320,
+    "file": "IUM-V4-Static.html",
+    "sha256": "5b79c63d406701ad6a948719cfef77fa3022e3e2ea720cc757b4284a4e8d6337",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "static evidence distinctions",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 390,
+    "file": "IUM-Component-Crosswalk-V4.html",
+    "sha256": "7e2b436d995eafc6479b2c95424523a6dfac17e6b609f7dc3150a45cdd8477b5",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "search narrows and keeps SelectControl",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 390,
+    "file": "IUM-Component-Crosswalk-V4-Static.html",
+    "sha256": "d4f6d7e4f13cda5e66a48ca6cfb4b8c919db834292f91afd1241504131c1e829",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "static has no script",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 390,
+    "file": "IUM-V4-Static.html",
+    "sha256": "5b79c63d406701ad6a948719cfef77fa3022e3e2ea720cc757b4284a4e8d6337",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "static evidence distinctions",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 1280,
+    "file": "IUM-Component-Crosswalk-V4.html",
+    "sha256": "7e2b436d995eafc6479b2c95424523a6dfac17e6b609f7dc3150a45cdd8477b5",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "search narrows and keeps SelectControl",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 1280,
+    "file": "IUM-Component-Crosswalk-V4-Static.html",
+    "sha256": "d4f6d7e4f13cda5e66a48ca6cfb4b8c919db834292f91afd1241504131c1e829",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "static has no script",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "Chromium",
+    "version": "141.0.7390.0",
+    "width": 1280,
+    "file": "IUM-V4-Static.html",
+    "sha256": "5b79c63d406701ad6a948719cfef77fa3022e3e2ea720cc757b4284a4e8d6337",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "static evidence distinctions",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 320,
+    "file": "IUM-Component-Crosswalk-V4.html",
+    "sha256": "7e2b436d995eafc6479b2c95424523a6dfac17e6b609f7dc3150a45cdd8477b5",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "search narrows and keeps SelectControl",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 320,
+    "file": "IUM-Component-Crosswalk-V4-Static.html",
+    "sha256": "d4f6d7e4f13cda5e66a48ca6cfb4b8c919db834292f91afd1241504131c1e829",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "static has no script",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 320,
+    "file": "IUM-V4-Static.html",
+    "sha256": "5b79c63d406701ad6a948719cfef77fa3022e3e2ea720cc757b4284a4e8d6337",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "static evidence distinctions",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 390,
+    "file": "IUM-Component-Crosswalk-V4.html",
+    "sha256": "7e2b436d995eafc6479b2c95424523a6dfac17e6b609f7dc3150a45cdd8477b5",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "search narrows and keeps SelectControl",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 390,
+    "file": "IUM-Component-Crosswalk-V4-Static.html",
+    "sha256": "d4f6d7e4f13cda5e66a48ca6cfb4b8c919db834292f91afd1241504131c1e829",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "static has no script",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 390,
+    "file": "IUM-V4-Static.html",
+    "sha256": "5b79c63d406701ad6a948719cfef77fa3022e3e2ea720cc757b4284a4e8d6337",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "static evidence distinctions",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 1280,
+    "file": "IUM-Component-Crosswalk-V4.html",
+    "sha256": "7e2b436d995eafc6479b2c95424523a6dfac17e6b609f7dc3150a45cdd8477b5",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "search narrows and keeps SelectControl",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 1280,
+    "file": "IUM-Component-Crosswalk-V4-Static.html",
+    "sha256": "d4f6d7e4f13cda5e66a48ca6cfb4b8c919db834292f91afd1241504131c1e829",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "catalog counts",
+        true
+      ],
+      [
+        "static has no script",
+        true
+      ]
+    ]
+  },
+  {
+    "browser": "WPE",
+    "version": "26.5",
+    "width": 1280,
+    "file": "IUM-V4-Static.html",
+    "sha256": "5b79c63d406701ad6a948719cfef77fa3022e3e2ea720cc757b4284a4e8d6337",
+    "rows": [
+      [
+        "portal not overflow",
+        true
+      ],
+      [
+        "static evidence distinctions",
+        true
+      ]
+    ]
+  }
+]
