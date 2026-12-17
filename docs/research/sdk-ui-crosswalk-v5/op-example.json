@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "0.3-research",
+  "sessionId": "test-5",
+  "generation": 1,
+  "revision": 1,
+  "turnId": "t1",
+  "uiId": "selection",
+  "componentId": "chart",
+  "actionId": "choose",
+  "displayLabel": "円グラフ",
+  "selectedId": "a",
+  "value": [
+    10,
+    20,
+    70
+  ],
+  "eventId": "e1",
+  "sequence": 1,
+  "confirmationStatus": "confirmed",
+  "transmissionStatus": "not_sent",
+  "executionStatus": "not_run",
+  "verificationStatus": "not_verified",
+  "source": "isolated"
+}
