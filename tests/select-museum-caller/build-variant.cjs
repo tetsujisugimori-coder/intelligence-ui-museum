@@ -18,16 +18,13 @@ const resolvedSource = mode => source.replace(originalCall,
   counter + '\n' + (mode === 'active' ? originalCall : '      void trigger;'));
 const workPath = path.join(work, 'src/select-focus-return.ts');
 const current = fs.readFileSync(workPath, 'utf8');
-const build = path.join(work, 'dist');
 const storedBuild = path.join(work, 'diagnostic-' + variant);
 
-assert.ok(!fs.existsSync(storedBuild));
 if (operation === 'source') {
-  assert.ok(!fs.existsSync(build));
+  assert.ok(!fs.existsSync(storedBuild));
   assert.equal(current, variant === 'active' ? source : resolvedSource('active'));
   fs.writeFileSync(workPath, resolvedSource(variant));
 } else {
   assert.equal(current, resolvedSource(variant));
-  assert.ok(fs.statSync(path.join(build, 'index.html')).isFile());
-  fs.renameSync(build, storedBuild);
+  assert.ok(fs.statSync(path.join(storedBuild, 'index.html')).isFile());
 }

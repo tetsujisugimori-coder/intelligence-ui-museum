@@ -39,7 +39,7 @@ jobs:
           npm --prefix .work/v10 ci --ignore-scripts --no-audit --no-fund
           for variant in active suppressed; do
             node tests/select-museum-caller/build-variant.cjs source "$variant"
-            npm --prefix .work/v10 run build
+            npm --prefix .work/v10 run build -- --outDir "diagnostic-$variant"
             node tests/select-museum-caller/build-variant.cjs freeze "$variant"
           done
           npm --prefix tools/stage-a-browser ci --ignore-scripts --no-audit --no-fund
