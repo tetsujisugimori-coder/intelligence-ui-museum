@@ -1,0 +1,93 @@
+name: Select round 15 timing pilot
+on:
+  push:
+    branches: [test/select-round15-timing-pilot]
+    paths:
+      - .github/workflows/select-round15-timing-pilot.yml
+      - docs/select-round15/**
+      - tests/select-round15/**
+permissions:
+  contents: read
+concurrency:
+  group: select-round15-timing-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  timing-pilot:
+    name: Timing pilot (${{ matrix.os }}, ${{ matrix.engine }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+        engine: [webkit, chromium]
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      ROUND14_ENGINE: ${{ matrix.engine }}
+      ROUND14_EXPECT_HEAD: ${{ github.sha }}
+      ROUND14_PHASE: pilot
+      FROZEN_HEAD: 8a8146001b2ac22c09eb624831b4a53e8ca48639
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify fixed input and prepare browsers
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$FROZEN_HEAD" -- apps archive reviews legacy evidence tools scripts package.json tests docs/select-round14 .github/workflows/select-round14.yml ':!tests/select-round15'
+          python scripts/prepare-work.py
+          npm --prefix .work/v10 ci --ignore-scripts --no-audit --no-fund
+          npm --prefix .work/v10 run build
+          npm --prefix tools/stage-a-browser ci --ignore-scripts --no-audit --no-fund
+          if [ "$RUNNER_OS" = Linux ]; then
+            (cd tools/stage-a-browser && npx playwright install --with-deps "$ROUND14_ENGINE")
+          else
+            (cd tools/stage-a-browser && npx playwright install "$ROUND14_ENGINE")
+          fi
+          node --test tests/select-round14/privacy.test.cjs tests/select-round14/ci-gate.test.cjs
+          python tests/select-round14/archive-privacy.test.py
+      - name: Execute and audit three fresh pilot replicates
+        id: pilot
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=.work/round15-timing
+          mkdir "$root"
+          export ROUND14_EXPECT_PLATFORM
+          ROUND14_EXPECT_PLATFORM="$(node -p 'process.platform')"
+          for replicate in 1 2 3; do
+            export ROUND14_OUT="$root/$replicate" ROUND14_EVIDENCE="$root/$replicate"
+            printf 'Replicate %s: runner\n' "$replicate"
+            node tests/select-round14/run.cjs > "$root/$replicate-runner.log" 2>&1
+            export ROUND14_RUNNER_EXIT=0
+            printf 'Replicate %s: auditor and initial privacy gate\n' "$replicate"
+            node tests/select-round14/audit.cjs "$ROUND14_OUT" > "$root/$replicate-audit.log" 2>&1
+            node tests/select-round14/privacy-check.cjs "$ROUND14_OUT"
+            printf 'Replicate %s: fault controls and final privacy gate\n' "$replicate"
+            node --test tests/select-round14/evidence.test.cjs > "$root/$replicate-contracts.log" 2>&1
+            node tests/select-round14/privacy-check.cjs "$ROUND14_OUT"
+          done
+          node tests/select-round15/summarize.cjs "$root" "$ROUND14_ENGINE" "$ROUND14_EXPECT_PLATFORM" "$ROUND14_EXPECT_HEAD" > "$root/summary.json"
+          cat "$root/summary.json"
+      - name: Preserve approved synthetic evidence
+        if: steps.prepare.outcome == 'success' && steps.pilot.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: select-round15-timing-${{ matrix.os }}-${{ matrix.engine }}
+          path: |
+            .work/round15-timing/1/
+            .work/round15-timing/2/
+            .work/round15-timing/3/
+            .work/round15-timing/summary.json
+          retention-days: 90
+          if-no-files-found: error
