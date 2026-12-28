@@ -1,0 +1,52 @@
+name: Select Museum fallback isolation on Windows Chromium
+on:
+  push:
+    branches: [test/select-museum-fallback-windows-chromium]
+    paths:
+      - '.github/workflows/select-museum-fallback-windows.yml'
+      - 'tests/select-museum-caller/**'
+      - 'docs/select-round15/MUSEUM-CALLER-PLAN.md'
+permissions:
+  contents: read
+concurrency:
+  group: select-museum-caller-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows-chromium:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      MUSEUM_CALLER_OUT: .work/select-museum-caller
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare frozen input and two isolated builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code ca5b02ad1c153e0af1634f305c35d12c5f0c0b82 -- apps archive reviews legacy evidence tools scripts package.json tests/select-round12 tests/select-round14 tests/select-path-pilot
+          python scripts/prepare-work.py
+          npm --prefix .work/v10 ci --ignore-scripts --no-audit --no-fund
+          for variant in active suppressed; do
+            node tests/select-museum-caller/build-variant.cjs source "$variant"
+            npm --prefix .work/v10 run build
+            node tests/select-museum-caller/build-variant.cjs freeze "$variant"
+          done
+          npm --prefix tools/stage-a-browser ci --ignore-scripts --no-audit --no-fund
+          (cd tools/stage-a-browser && npx playwright install chromium)
+      - name: Probe fixed active and suppressed variants
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/select-museum-caller/run.cjs > .work/select-museum-caller.log 2>&1
+          grep '^{"scope":"real select museum caller"' .work/select-museum-caller.log
