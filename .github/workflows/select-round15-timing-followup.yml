@@ -1,0 +1,34 @@
+name: Select timing followup on Windows Chromium
+on:
+  push:
+    branches: [test/select-round15-windows-timing-followup]
+    paths:
+      - .github/workflows/select-round15-timing-followup.yml
+      - docs/select-round15/TIMING-FOLLOWUP.md
+      - tests/select-round15/timer-followup.cjs
+permissions:
+  contents: read
+concurrency:
+  group: select-timing-followup-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows-chromium:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm --prefix tools/stage-a-browser ci --ignore-scripts --no-audit --no-fund
+          (cd tools/stage-a-browser && npx playwright install chromium)
+      - name: Measure Windows Chromium timer callback and deadline error
+        shell: bash
+        run: node tests/select-round15/timer-followup.cjs
