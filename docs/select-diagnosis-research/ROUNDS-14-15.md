@@ -106,8 +106,8 @@ trace OFFの反復6では、単発タイマーの登録8.661ms、目標200ms、c
 
 ## 旧FAIL、証拠、受入範囲
 
-- 第14回の初回 [run 42974208038](https://github.com/tetsujisugimori-coder/intelligence-ui-museum/actions/runs/42974208038) は原票取得時のredirectに関する問題を検出して中断した。対象jobの処理実行は観測されていない。[run 42975032724](https://github.com/tetsujisugimori-coder/intelligence-ui-museum/actions/runs/42975032724) はredirect修正後に成功したが、schema1の時間分類P2はこの版で発見された。元の中断・FAILと、後のschema2の成立を独立して保持する。
-- 第14回の診断rawは artifact 13836232292、13835523916、13836212545、13836795441。正本runのraw、status、audit計12点は独立復元まで成立した。原証拠は既存保全先と照合記録を参照し、私的パスや媒体の固有値を本資料に含めない。 [Issue #47の正式記録](https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/47#issuecomment-8132141602)
+- 第14回の初回 [run 42974208038](https://github.com/tetsujisugimori-coder/intelligence-ui-museum/actions/runs/42974208038) は原票取得時のredirectに関する問題を検出して中断した。対象の取得job 130372228188はrunner未割当・steps空で未実行。診断ジョブはChromium 2件成功、WebKit 2件中断だった。[run 42975032724](https://github.com/tetsujisugimori-coder/intelligence-ui-museum/actions/runs/42975032724) はredirect修正後に成功したが、schema1の時間分類P2はこの版で発見された。元の中断・FAILと、後のschema2の成立を独立して保持する。
+- 第14回の診断rawは artifact 13836232292、13835523916、13836212545、13836795441。正本runのraw、status、audit計12点は内蔵ディスク単体故障に備えて別物理のSSDに保存し、独立復元まで確認した。取得・照合は別担当・別プロセス・別の本人限定作業領域で、Windowsホストと所有者資格は共通。切離し後、再起動後、他ホスト・他資格での復元と同一建物の障害は未検証。原証拠は既存保全先と照合記録を参照し、私的パスや媒体の固有値を本資料に含めない。 [Issue #47の正式記録](https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/47#issuecomment-8132141602)
 - 第15回の正式原ZIPは以下の4点。Actions上の失効予定は2027年3月28日13:16:24 JST。Windows Chromiumの既存原ZIPの所在とサイズを再確認し、従前の直接取得・SHA-256・CRC 381項目・内部manifest 379項目・72行の照合を再利用した。残る3点は第15回実施担当とは別担当が同じWindows・所有者資格でActionsから直接取得した。各点でサイズとSHA-256、CRC 381/381、内部manifest 379/379、入れ子trace CRC 9/9、固定run・版と72行の一致を確認。全4点44,047,050 Bを既存受領票による暫定受付とした。今回の受領票SHA-256は `2c4462bd387291919b7ab593df28a85f1e97eec278931b24c35f41e74621a3fd`。長期保全と別保全先からの独立復元はHOLD。第14回の既存承認は、正式保全した12点に適用する。 [第15回原票の従前照合記録](https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/144#issuecomment-8139979336)
 
 | 第15回正式原ZIP | サイズ（B） | SHA-256 |
